@@ -57,16 +57,33 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    VStack(alignment: .leading) {
-                        Text("Response strength")
-                        Slider(value: $settings.responseStrength, in: 0.25...2) {
-                            Text("Response strength")
-                        } minimumValueLabel: {
-                            Image(systemName: "circle.dotted")
-                        } maximumValueLabel: {
-                            Image(systemName: "circle.hexagongrid.fill")
-                        }
+                    strength("Listen", value: $settings.listenStrength)
+                    strength("My music", value: $settings.libraryStrength)
+                } header: {
+                    Text("Response strength")
+                } footer: {
+                    Text("How strongly sound moves the particles. Turn Listen down for a voice, up for a live set.")
+                }
+
+                Section {
+                    Picker("Camera", selection: $settings.cameraFacing) {
+                        Text("Front").tag("user")
+                        Text("Back").tag("environment")
                     }
+                } header: {
+                    Text("Camera particles")
+                } footer: {
+                    Text("The camera image becomes live particles. Frames stay on this device and are never recorded.")
+                }
+
+                Section {
+                    Text("Open Control Centre and choose Screen Mirroring to show Universalis on an Apple TV or AirPlay display. The visuals fill the TV and this device becomes the remote.")
+                        .font(.footnote)
+                } header: {
+                    Text("Show on a TV")
+                }
+
+                Section {
                     Stepper("Each artwork: \(settings.artworkSeconds) s", value: $settings.artworkSeconds, in: 15...300, step: 15)
                     Toggle("Keep screen on while listening", isOn: $settings.keepScreenAwake)
                 } header: {
@@ -84,6 +101,19 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+    }
+
+    private func strength(_ title: String, value: Binding<Double>) -> some View {
+        VStack(alignment: .leading) {
+            Text(title)
+            Slider(value: value, in: 0.25...2) {
+                Text("\(title) strength")
+            } minimumValueLabel: {
+                Image(systemName: "circle.dotted")
+            } maximumValueLabel: {
+                Image(systemName: "circle.hexagongrid.fill")
             }
         }
     }

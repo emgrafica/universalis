@@ -242,6 +242,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Universalis;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Universalis turns the camera image into live particles. Frames stay on this device and are never recorded, stored or sent.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Universalis listens to the music playing around you so the visuals can move with it. Sound is analysed on this device and is never recorded, stored or sent.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -281,6 +282,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Universalis;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Universalis turns the camera image into live particles. Frames stay on this device and are never recorded, stored or sent.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Universalis listens to the music playing around you so the visuals can move with it. Sound is analysed on this device and is never recorded, stored or sent.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

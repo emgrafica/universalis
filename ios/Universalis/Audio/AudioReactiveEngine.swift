@@ -42,8 +42,9 @@ final class AudioReactiveEngine: ObservableObject {
     @Published private(set) var isPlaying = false
     @Published var lastError: String?
 
-    /// Multiplier from Settings.
-    var strength = 1.0
+    /// Multipliers from Settings, one for each source.
+    var listenStrength = 1.0
+    var libraryStrength = 1.0
     /// Receives every smoothed level, about 45 times a second while a source is on.
     var levelHandler: (@MainActor (Double) -> Void)?
     private(set) var level = 0.0
@@ -282,6 +283,7 @@ final class AudioReactiveEngine: ObservableObject {
         lastUpdate = now
         // A file is a clean, close signal; the microphone hears a quieter room.
         let gain = source == .listen ? 7.0 : 4.0
+        let strength = source == .listen ? listenStrength : libraryStrength
         let target = min(1, max(0, (Double(rms) - 0.006) * gain * strength))
         let time = target > level ? 0.026 : 0.115
         var next = level + (target - level) * (1 - exp(-elapsed / time))

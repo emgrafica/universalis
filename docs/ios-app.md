@@ -42,11 +42,21 @@ Direct integrations need partner agreements with Spotify or Apple. These are wor
 - Premium: StoreKit 2 subscription or one-time purchase, removing ads.
 - App Privacy: the microphone is analysed on the device. Ads will add data collection, which must be declared.
 
+## Who the app is for
+
+The web build stays the product for branded listening rooms and commissions. Labels, DJs, stations and galleries publish their own programmes there, including their own SoundCloud content. The app is for performances, live particle portraits and home listening. That puts three things first:
+
+- **Show on a TV:** with Screen Mirroring to an Apple TV, or a display plugged in, the renderer moves to that screen full size and the phone becomes the remote.
+- **Camera particles:** a native camera button, with a choice of front or back camera. The camera points at the room or at a performer while the TV shows the result.
+- **Separate strength settings:** one for Listen and one for My music. Listen can be subtle for a voice and strong for a DJ set.
+
+All three are built. They need checking on a device.
+
 ## Next steps
 
 1. Device testing (see `ios/README.md`), then a TestFlight build.
-2. Apple TV output: an external-display scene so the TV shows the visuals full screen while the phone shows controls.
-3. Frequency bands, beyond overall loudness, to drive more of the renderer.
+2. Frequency bands, beyond overall loudness, to drive more of the renderer.
+3. The interactive previews (the Beta orb and the Cassiopeia pentagon) as the app's home screen and scene picker.
 4. Premium and ads.
 5. Mac (Catalyst or native), then tvOS and visionOS.
-6. A gallery licensing tier: a curated collection plus licensed music, managed by the gallery.
+6. A gallery licensing tier: a curated collection plus licensed music, managed by the gallery, with the tuning tools as the curator's editor.

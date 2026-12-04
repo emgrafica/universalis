@@ -24,6 +24,21 @@ struct ContentView: View {
             RendererView(controller: renderer, onTap: revealControls)
                 .ignoresSafeArea()
 
+            if renderer.onExternalDisplay {
+                VStack(spacing: 12) {
+                    Image(systemName: "tv").font(.system(size: 44, weight: .light))
+                    Text("Showing on your TV").font(.title3)
+                    Text("Use the controls below. Stop Screen Mirroring in Control Centre to bring the visuals back here.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(32)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.black)
+                .ignoresSafeArea()
+            }
+
             VStack(spacing: 10) {
                 if let hint {
                     Text(hint)
@@ -75,7 +90,17 @@ struct ContentView: View {
             updateIdleTimer()
             if source == .listen { showHint("Listening. Play music in any app or on a speaker nearby.") }
         }
-        .onChange(of: settings.responseStrength) { _, value in audio.strength = value }
+        .onChange(of: settings.listenStrength) { _, value in audio.listenStrength = value }
+        .onChange(of: settings.libraryStrength) { _, value in audio.libraryStrength = value }
+        .onChange(of: settings.cameraFacing) { _, facing in renderer.setCameraFacing(facing) }
+        .onChange(of: renderer.onExternalDisplay) { _, external in
+            if external { withAnimation { controlsVisible = true } } else { scheduleHide() }
+        }
+        .onChange(of: renderer.cameraProblem) { _, problem in
+            guard problem else { return }
+            renderer.cameraProblem = false
+            showHint("The camera didn’t start. Check camera access for Universalis in Settings.")
+        }
         .onChange(of: settings.keepScreenAwake) { _, _ in updateIdleTimer() }
         .onChange(of: settings.artworkSeconds) { _, seconds in
             renderer.configure(artwork: gallery.shownWorks, seconds: seconds)
@@ -128,6 +153,11 @@ struct ContentView: View {
             }
             .accessibilityLabel("Scenes")
 
+            button(renderer.cameraActive ? "camera.fill" : "camera",
+                   renderer.cameraActive ? "Stop camera particles" : "Camera particles") {
+                renderer.setCamera(!renderer.cameraActive)
+            }
+
             button("photo.on.rectangle", "Gallery") { sheet = .gallery }
             button("music.note.list", "My music") { sheet = .library }
             button("gearshape", "Settings") { sheet = .settings }
@@ -154,7 +184,9 @@ struct ContentView: View {
     // MARK: Behaviour
 
     private func start() {
-        audio.strength = settings.responseStrength
+        audio.listenStrength = settings.listenStrength
+        audio.libraryStrength = settings.libraryStrength
+        renderer.setCameraFacing(settings.cameraFacing)
         audio.levelHandler = { [weak renderer = renderer] level in renderer?.setLevel(level) }
         renderer.configure(artwork: gallery.shownWorks, seconds: settings.artworkSeconds)
         scheduleHide()
@@ -185,7 +217,7 @@ struct ContentView: View {
         hideTask?.cancel()
         hideTask = Task {
             try? await Task.sleep(for: .seconds(5))
-            guard !Task.isCancelled, sheet == nil else { return }
+            guard !Task.isCancelled, sheet == nil, !renderer.onExternalDisplay else { return }
             withAnimation(.easeIn(duration: 0.4)) { controlsVisible = false }
         }
     }

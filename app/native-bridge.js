@@ -42,16 +42,65 @@
     return true;
   }
 
+  // Camera particles: the app chooses front or back; the renderer asks for video only.
+  let facing = 'user';
+  const media = navigator.mediaDevices;
+  if (media?.getUserMedia) {
+    const request = media.getUserMedia.bind(media);
+    media.getUserMedia = constraints => {
+      if (constraints?.video && typeof constraints.video === 'object') {
+        constraints = { ...constraints, video: { ...constraints.video, facingMode: { ideal: facing } } };
+      }
+      return request(constraints);
+    };
+  }
+  const cameraButton = () => document.querySelector('.mu-camera-toggle');
+  const cameraOn = () => cameraButton()?.getAttribute('aria-pressed') === 'true';
+
+  function camera(on) {
+    const button = cameraButton();
+    if (!button) return false;
+    const toggle = () => {
+      if (on) click('.mu-introduction button');
+      if (Boolean(on) !== cameraOn()) cameraButton()?.click();
+    };
+    if (on && !cameraOn() && !/^#?listen$/.test(location.hash || '#listen')) {
+      // Changing scene closes the camera, so start it once the listening room is showing.
+      addEventListener('hashchange', () => setTimeout(toggle, 400), { once: true });
+      go('listen');
+    } else {
+      toggle();
+    }
+    return true;
+  }
+
+  function setCameraFacing(value) {
+    const next = value === 'environment' ? 'environment' : 'user';
+    if (next === facing) return;
+    facing = next;
+    if (cameraOn()) { cameraButton().click(); cameraButton().click(); }
+  }
+
+  let reportedCamera = false;
+  new MutationObserver(() => {
+    const on = cameraOn();
+    if (on === reportedCamera) return;
+    reportedCamera = on;
+    post({ type: 'camera', active: on });
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+
   function go(route) {
     const name = String(route || 'listen').replace(/[^a-z0-9-]/gi, '');
     if (location.hash !== '#' + name) location.hash = name;
   }
 
   window.UniversalisNative = Object.freeze({
-    version: 1,
+    version: 2,
     setLevel,
     setActive,
     go,
+    camera,
+    setCameraFacing,
     nextArtwork: () => click('.ssc-artwork-next'),
     skipIntroduction: () => click('.mu-introduction button'),
   });

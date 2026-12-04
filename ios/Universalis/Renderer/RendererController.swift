@@ -5,7 +5,10 @@ import WebKit
 /// Owns the web view that runs the Musica Universalis renderers and talks to the
 /// page through `window.UniversalisNative` (app/native-bridge.js).
 @MainActor
-final class RendererController: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate {
+final class RendererController: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
+    /// One renderer for the whole app; it moves to an external display when one connects.
+    static let shared = RendererController()
+
     struct Stage: Identifiable, Hashable {
         let id: String
         let title: String
@@ -23,6 +26,10 @@ final class RendererController: NSObject, ObservableObject, WKScriptMessageHandl
 
     let webView: WKWebView
     @Published private(set) var route = "listen"
+    @Published private(set) var onExternalDisplay = false
+    @Published private(set) var cameraActive = false
+    /// Set when the camera was asked for but didn't start, cleared after it is read.
+    @Published var cameraProblem = false
 
     private var ready = false
     private var loaded = false
@@ -31,6 +38,11 @@ final class RendererController: NSObject, ObservableObject, WKScriptMessageHandl
     private var lastLevel = -1.0
     private var configJSON = ""
     private var rotation: Timer?
+    private var cameraRequested = false
+    private var cameraRequestedAt: Date?
+    private var cameraFacing = "user"
+    private weak var phoneHost: UIView?
+    private weak var externalHost: UIView?
 
     override init() {
         let configuration = WKWebViewConfiguration()
@@ -41,6 +53,7 @@ final class RendererController: NSObject, ObservableObject, WKScriptMessageHandl
         super.init()
         webView.configuration.userContentController.add(WeakScriptMessageHandler(self), name: "universalis")
         webView.navigationDelegate = self
+        webView.uiDelegate = self
         webView.isOpaque = false
         webView.backgroundColor = .black
         webView.scrollView.backgroundColor = .black
@@ -100,7 +113,47 @@ final class RendererController: NSObject, ObservableObject, WKScriptMessageHandl
         }
     }
 
+    // MARK: Where the renderer is shown
+
+    /// The phone's full-screen container. The renderer returns here when the TV disconnects.
+    func attachToPhone(_ host: UIView) {
+        phoneHost = host
+        if !onExternalDisplay { move(to: host) }
+    }
+
+    func attachToExternalDisplay(_ host: UIView) {
+        externalHost = host
+        onExternalDisplay = true
+        move(to: host)
+    }
+
+    func externalDisplayDisconnected() {
+        externalHost = nil
+        onExternalDisplay = false
+        if let phoneHost { move(to: phoneHost) }
+    }
+
+    private func move(to host: UIView) {
+        guard webView.superview !== host else { return }
+        webView.removeFromSuperview()
+        webView.frame = host.bounds
+        webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        host.addSubview(webView)
+    }
+
     // MARK: Commands
+
+    func setCamera(_ on: Bool) {
+        cameraRequested = on
+        cameraRequestedAt = on ? Date() : nil
+        if on { route = "listen" }
+        evaluate("window.UniversalisNative?.camera(\(on))")
+    }
+
+    func setCameraFacing(_ facing: String) {
+        cameraFacing = facing == "environment" ? "environment" : "user"
+        evaluate("window.UniversalisNative?.setCameraFacing('\(cameraFacing)')")
+    }
 
     func setLevel(_ level: Double) {
         guard ready, active else { return }
@@ -134,12 +187,24 @@ final class RendererController: NSObject, ObservableObject, WKScriptMessageHandl
             ready = true
             route = body["route"] as? String ?? "listen"
             evaluate("window.UniversalisNative?.setActive(\(active))")
+            evaluate("window.UniversalisNative?.setCameraFacing('\(cameraFacing)')")
+            cameraActive = false
+            cameraRequested = false
             if skipIntroductionOnReady {
                 skipIntroductionOnReady = false
                 evaluate("window.UniversalisNative?.skipIntroduction()")
             }
         case "route":
             route = body["route"] as? String ?? route
+        case "camera":
+            let active = body["active"] as? Bool ?? false
+            // The renderer marks the camera on while it waits for permission and turns it off
+            // again if the camera fails; an off soon after the request means it didn't start.
+            if !active, cameraRequested, let asked = cameraRequestedAt, Date().timeIntervalSince(asked) < 20 {
+                cameraProblem = true
+            }
+            cameraActive = active
+            if !active { cameraRequested = false }
         case "error":
             #if DEBUG
             print("Renderer error:", body["message"] ?? "")
@@ -159,6 +224,15 @@ final class RendererController: NSObject, ObservableObject, WKScriptMessageHandl
             _ = await UIApplication.shared.open(url)
         }
         return .cancel
+    }
+
+    // MARK: Camera permission
+
+    /// The page may use the camera for camera particles. The microphone stays with the
+    /// app's own audio engine, so the page never gets it.
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType) async -> WKPermissionDecision {
+        origin.protocol == BundleSchemeHandler.scheme && type == .camera ? .grant : .deny
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
@@ -181,24 +255,26 @@ private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
     }
 }
 
-/// Full-screen host for the controller's web view. A tap anywhere reveals the controls
-/// without stopping the page from receiving the same touch.
+/// The phone's full-screen host. A tap anywhere reveals the controls without stopping
+/// the page from receiving the same touch.
 struct RendererView: UIViewRepresentable {
     let controller: RendererController
     var onTap: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(onTap: onTap) }
 
-    func makeUIView(context: Context) -> WKWebView {
-        let view = controller.webView
+    func makeUIView(context: Context) -> UIView {
+        let host = UIView()
+        host.backgroundColor = .black
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped))
         tap.cancelsTouchesInView = false
         tap.delegate = context.coordinator
-        view.addGestureRecognizer(tap)
-        return view
+        host.addGestureRecognizer(tap)
+        controller.attachToPhone(host)
+        return host
     }
 
-    func updateUIView(_ view: WKWebView, context: Context) {
+    func updateUIView(_ host: UIView, context: Context) {
         context.coordinator.onTap = onTap
     }
 

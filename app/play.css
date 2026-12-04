@@ -1,0 +1,151 @@
+/* Universalis browser player controls. */
+.up-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.up-idle { cursor: none; }
+.up-idle .up-dock { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+
+.up-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(20, 20, 24, .62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.up-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.up-button[hidden] { display: none; }
+.up-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.up-button:hover, .up-button:focus-visible { background: rgba(255, 255, 255, .12); outline: none; }
+.up-button[aria-pressed="true"] { color: #0da3ff; }
+
+.up-caption, .up-hint { margin: 0; text-align: center; }
+.up-caption { font-size: 13px; color: rgba(255, 255, 255, .7); max-width: 60ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-caption:empty { display: none; }
+.up-hint {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 20, 24, .7);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.up-hint.up-visible { opacity: 1; }
+.up-hint:empty { display: none; }
+
+.up-menu {
+  position: fixed;
+  z-index: 2147483001;
+  color: #fff;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  bottom: 72px;
+  min-width: 190px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(28, 28, 32, .92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+.up-menu[hidden] { display: none; }
+.up-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px 10px 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+.up-menu button:hover, .up-menu button:focus-visible { background: rgba(255, 255, 255, .1); outline: none; }
+.up-menu button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 10px; color: #0da3ff; }
+
+.up-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  background: #16161a;
+  color: #fff;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.up-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.up-dialog h2 { margin: 0 0 16px; font-size: 22px; font-weight: 600; }
+.up-dialog h3 { margin: 20px 0 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: rgba(255, 255, 255, .6); }
+.up-dialog label { display: grid; gap: 6px; margin: 14px 0; }
+.up-dialog input[type="range"] { width: 100%; accent-color: #0da3ff; }
+.up-dialog select { padding: 8px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .2); background: #222; color: #fff; font: inherit; }
+.up-note { font-size: 13px; color: rgba(255, 255, 255, .62); }
+.up-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  margin: 4px 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .06);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.up-row:hover, .up-row:focus-visible { background: rgba(255, 255, 255, .12); outline: none; }
+.up-row span { grid-column: 1; font-size: 13px; color: rgba(255, 255, 255, .62); }
+.up-row em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 13px; color: #0da3ff; }
+.up-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; max-height: 50vh; overflow: auto; }
+.up-grid figure { margin: 0; }
+.up-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: #222; display: block; }
+.up-grid figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.up-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.up-primary, .up-secondary {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.up-primary { background: #0da3ff; color: #000; }
+.up-secondary { background: rgba(255, 255, 255, .1); color: #fff; }
+form > .up-primary, form > .up-secondary { margin-top: 12px; }
+
+/* The renderer's experience mode hides every other element on the page; the player's own
+   controls stay visible. The :not(#…) parts only raise specificity above that rule. */
+body.mu-experience-active > .up-dock:not(#up-a):not(#up-b),
+body.mu-experience-active > .up-menu:not(#up-a):not(#up-b),
+body.mu-experience-active > .up-dialog:not(#up-a):not(#up-b) {
+  visibility: visible !important;
+}

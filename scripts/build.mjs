@@ -9,13 +9,15 @@ const browserFiles = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '
 const plugin = 'plugins/studio-persistent-soundcloud';
 const localImage = /^\d+\.(?:png|jpg|webp|gif)$/;
 
-// target 'web' builds the public site. Target 'ios' builds the renderer bundle that the
-// native app hosts: no editing tools, no third-party catalogue, no SoundCloud playback,
-// and a bridge through which the app supplies audio levels and gallery artwork.
+// target 'web' builds the original listening room. Target 'ios' builds the renderer bundle
+// that the native app hosts: no editing tools, no third-party catalogue, no SoundCloud
+// playback, and a bridge through which the app supplies audio levels and gallery artwork.
+// Target 'play' is the same bundle with a browser host in place of the app, served at
+// universalis.music/play.
 export async function build({ output, optionalMedia = true, target = 'web' } = {}) {
-  if (target !== 'web' && target !== 'ios') throw Error('Unknown build target ' + target);
-  const ios = target === 'ios';
-  output ??= resolve(root, ios ? 'ios/Web' : 'dist');
+  if (!['web', 'ios', 'play'].includes(target)) throw Error('Unknown build target ' + target);
+  const ios = target !== 'web';
+  output ??= resolve(root, { web: 'dist', ios: 'ios/Web', play: 'site/play' }[target]);
   if (ios) optionalMedia = false;
   const settings = await json('config/settings.json');
   for (const key of ['playlist', 'profile']) {
@@ -68,7 +70,7 @@ export async function build({ output, optionalMedia = true, target = 'web' } = {
     // The app injects UniversalisNativeConfig before any page script runs.
     'window.UniversalisNativeConfig?.artwork && Object.assign(window.StudioSoundCloudConfig.artwork,' +
     ' window.UniversalisNativeConfig.artwork);\n' : settingsCode);
-  if (ios) await nativeHost(output);
+  if (ios) await nativeHost(output, target === 'play');
 
   const cover = images[0].url;
   const viewer = resolve(output, plugin, 'cassiopeia/index.html');
@@ -80,12 +82,20 @@ export async function build({ output, optionalMedia = true, target = 'web' } = {
   return { output, artworkCount: images.length, imported: manifest.length };
 }
 
-async function nativeHost(output) {
+async function nativeHost(output, play) {
   const page = resolve(output, 'index.html');
   let html = await readFile(page, 'utf8');
   const bridge = '  <link rel="stylesheet" href="app/native.css">\n' +
-    '  <script defer src="app/native-bridge.js"></script>\n</head>';
-  if (!html.includes('</head>')) throw Error('Host page has no head');
+    '  <script defer src="app/native-bridge.js"></script>\n' +
+    (play ? '  <link rel="stylesheet" href="app/play.css">\n  <script defer src="app/play-host.js"></script>\n' : '') +
+    '</head>';
+  if (!html.includes('</head>') || !html.includes('<script defer src="settings.js">')) throw Error('Host page has changed');
+  if (play) {
+    // Runs before settings.js so the listener's gallery choice reaches the renderer.
+    html = html.replace('<script defer src="settings.js">', '<script src="app/play-config.js"></script>\n  <script defer src="settings.js">')
+      .replace(/<title>[^<]*<\/title>/, '<title>Universalis · Play</title>')
+      .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="Universalis turns the music around you into live particle art.">');
+  }
   html = html.replace('</head>', bridge)
     .replace('initial-scale=1">', 'initial-scale=1, viewport-fit=cover">').replace('<body class="mu-standalone">', '<body class="mu-standalone mu-native">');
   await writeFile(page, html);
@@ -106,7 +116,7 @@ async function nativeHost(output) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const target = process.argv.includes('--ios') ? 'ios' : 'web';
+  const target = process.argv.includes('--ios') ? 'ios' : process.argv.includes('--play') ? 'play' : 'web';
   const result = await build({ target });
-  console.log(`Built ${target === 'ios' ? 'iOS renderer bundle' : 'standalone site'} with ${result.artworkCount} selected artwork file(s).`);
+  console.log(`Built ${{ web: 'standalone site', ios: 'iOS renderer bundle', play: 'browser player' }[target]} with ${result.artworkCount} selected artwork file(s).`);
 }

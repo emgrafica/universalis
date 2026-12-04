@@ -7,7 +7,7 @@ Musica Universalis is Emgrafica’s standalone listening room and interactive pa
 With Node.js 22 or newer:
 
 ```sh
-npm start
+npm run serve
 ```
 
 Open [localhost:4173](http://127.0.0.1:4173). The app runs without a database, WordPress, or npm dependencies. `npm run build` creates a static `dist/` directory that can be served from the root of an HTTPS site. Serve it over HTTP on loopback or HTTPS elsewhere for browser microphone and camera permissions. `HOST` and `PORT` configure the development server.
@@ -32,6 +32,10 @@ The listening room opens with the original introduction. Close the listening roo
 `plugins/studio-persistent-soundcloud/` preserves the deployed WordPress plugin byte for byte, including its PHP integration, the shipped GPU bundles, the Buddhabrot and Vitruvian assets, and the licence notices. The standalone build copies browser assets into `dist/` and omits PHP. `landscapes/wordpress/` preserves the related WordPress integrations for reference.
 
 `renderer-source/v1.18.3/` contains the newest editable GPU renderer source recovered from the original publication archive. The live renderer includes subsequent changes and runs from the shipped `gpu-evolution.js` bundle. Rebuilding the exact live bundle from equivalent unbundled source has not been verified. See the [renderer source notes](renderer-source/README.md) for scope.
+
+## universalis.music
+
+`npm start` runs the product site, accounts and the browser player (see [docs/site.md](docs/site.md)). Build the player first with `npm run build:play`.
 
 ## iPhone and iPad app
 

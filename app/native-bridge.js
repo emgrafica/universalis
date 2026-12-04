@@ -7,8 +7,10 @@
   if (window.UniversalisNative) return;
   const clamp = value => Math.max(0, Math.min(1, Number(value) || 0));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Messages go to the iOS app when present, and to the browser host (play-host.js) as events.
   const post = message => {
     try { window.webkit?.messageHandlers?.universalis?.postMessage(message); } catch {}
+    dispatchEvent(new CustomEvent('universalis:native', { detail: message }));
   };
 
   let active = false;

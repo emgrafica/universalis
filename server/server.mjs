@@ -1,0 +1,346 @@
+// universalis.music: product site, accounts and the browser player.
+// No dependencies: node:http, node:crypto and node:sqlite (Node 22.13+).
+import { createServer as createHttpServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openDatabase } from './db.mjs';
+import { verifyAppleToken } from './apple.mjs';
+import { createMailer } from './mail.mjs';
+import { createGallery } from './gallery.mjs';
+import * as pages from './pages.mjs';
+
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const types = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
+  '.bin': 'application/octet-stream', '.glb': 'model/gltf-binary',
+};
+const emailPattern = /^[^\s@<>()",;:]{1,64}@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+
+export function configFromEnvironment(env = process.env) {
+  const port = Number(env.PORT) || 3000;
+  const config = {
+    port,
+    publicUrl: (env.PUBLIC_URL || `http://localhost:${port}`).replace(/\/$/, ''),
+    databasePath: env.DATABASE_PATH || resolve(root, 'data/universalis.db'),
+    resendApiKey: env.RESEND_API_KEY || '',
+    mailFrom: env.MAIL_FROM || 'Universalis <hello@universalis.music>',
+    appleServicesId: env.APPLE_SERVICES_ID || '',
+    appleBundleId: env.APPLE_BUNDLE_ID || 'studio.emgrafica.universalis',
+    controller: env.DATA_CONTROLLER || '',
+    production: env.NODE_ENV === 'production',
+  };
+  if (config.production) {
+    const missing = ['DATA_CONTROLLER', 'RESEND_API_KEY', 'PUBLIC_URL'].filter(key => !env[key]);
+    if (missing.length) throw Error('Missing required settings: ' + missing.join(', '));
+  }
+  return config;
+}
+
+export function createServer(config, { fetchImpl = fetch, log = console.log } = {}) {
+  const db = openDatabase(config.databasePath);
+  const sendLink = createMailer({ apiKey: config.resendApiKey, from: config.mailFrom, fetchImpl, log });
+  const gallery = createGallery({ fetchImpl });
+  const origin = new URL(config.publicUrl).origin;
+  const secure = origin.startsWith('https:');
+  const sessionCookie = secure ? '__Host-session' : 'session';
+  const appleEnabled = Boolean(config.appleServicesId);
+  const controller = config.controller || 'the operator of universalis.music (details to follow)';
+  const purge = setInterval(() => db.purge(), 36e5);
+  purge.unref();
+
+  // ---------- Small helpers ----------
+  const limits = new Map();
+  function allowed(key, max, windowMs) {
+    const now = Date.now();
+    const hits = (limits.get(key) || []).filter(time => now - time < windowMs);
+    if (hits.length >= max) {
+      limits.set(key, hits);
+      return false;
+    }
+    hits.push(now);
+    limits.set(key, hits);
+    if (limits.size > 10000) limits.clear();
+    return true;
+  }
+  const clientIp = request => String(request.headers['x-forwarded-for'] || request.socket.remoteAddress || '')
+    .split(',')[0].trim();
+  const cookies = request => Object.fromEntries(String(request.headers.cookie || '').split(';')
+    .map(pair => pair.trim().split('=')).filter(([key]) => key).map(([key, ...value]) => [key, value.join('=')]));
+  const cookie = (name, value, { maxAge, sameSite = 'Lax', path = '/' } = {}) =>
+    `${name}=${value}; Path=${path}; HttpOnly; SameSite=${sameSite}${secure ? '; Secure' : ''}` +
+    (maxAge === undefined ? '' : `; Max-Age=${maxAge}`);
+  const safeNext = value => {
+    const next = String(value || '');
+    return next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/play/';
+  };
+
+  const securityHeaders = (play = false) => ({
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    ...(secure ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}),
+    ...(play
+      ? { 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(self), microphone=(self), fullscreen=(self)' }
+      : {
+          'X-Frame-Options': 'DENY',
+          'Permissions-Policy': 'camera=(), microphone=()',
+          'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; " +
+            "form-action 'self' https://appleid.apple.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+        }),
+  });
+
+  function send(response, status, body, headers = {}) {
+    response.writeHead(status, { ...securityHeaders(), ...headers });
+    response.end(body);
+  }
+  function html(response, status, page, extraHeaders = {}) {
+    send(response, status, pages.layout(page), {
+      'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders,
+    });
+  }
+  function redirect(response, location, headers = {}) {
+    send(response, 303, '', { Location: location, 'Cache-Control': 'no-store', ...headers });
+  }
+  function json(response, status, value) {
+    send(response, status, JSON.stringify(value), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+  }
+
+  async function body(request) {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of request) {
+      size += chunk.length;
+      if (size > 65536) throw Object.assign(Error('Too large'), { status: 413 });
+      chunks.push(chunk);
+    }
+    const text = Buffer.concat(chunks).toString('utf8');
+    if (String(request.headers['content-type'] || '').includes('application/json')) {
+      try { return JSON.parse(text || '{}'); } catch { throw Object.assign(Error('Bad JSON'), { status: 400 }); }
+    }
+    return Object.fromEntries(new URLSearchParams(text));
+  }
+
+  async function serveFile(response, base, relative, play) {
+    const directory = resolve(root, base);
+    let file = resolve(directory, '.' + decodeURIComponent(relative));
+    if (file !== directory && !file.startsWith(directory + sep)) return false;
+    try {
+      if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
+      const data = await readFile(file);
+      response.writeHead(200, {
+        ...securityHeaders(play),
+        'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream',
+        'Cache-Control': extname(file) === '.html' ? 'no-cache' : 'public, max-age=3600',
+      });
+      response.end(data);
+      return true;
+    } catch (error) {
+      if (error.code === 'ENOENT' || error.code === 'EISDIR' || error.code === 'ENOTDIR') return false;
+      throw error;
+    }
+  }
+
+  function signIn(response, user, next, extraCookies = []) {
+    const session = db.createSession(user.id, 'web');
+    redirect(response, safeNext(next), {
+      'Set-Cookie': [cookie(sessionCookie, session.value, { maxAge: session.maxAge }), ...extraCookies],
+    });
+  }
+
+  // ---------- Routes ----------
+  async function handle(request, response) {
+    const url = new URL(request.url, origin);
+    const path = url.pathname;
+    const method = request.method;
+    const jar = cookies(request);
+    const user = db.userForSession(jar[sessionCookie]);
+    const bearer = String(request.headers.authorization || '').match(/^Bearer (\S+)$/)?.[1];
+    const page = (status, name, options) => html(response, status, { ...options, user, page: name });
+
+    if (method === 'POST' && !path.startsWith('/api/') && path !== '/auth/apple/callback') {
+      // Forms must come from this site.
+      if (request.headers.origin !== origin) return send(response, 403, 'Forbidden', { 'Content-Type': 'text/plain' });
+    }
+
+    if (method === 'GET' || method === 'HEAD') {
+      if (path === '/healthz') return send(response, 200, 'ok', { 'Content-Type': 'text/plain' });
+      if (path === '/') return page(200, 'home', { body: pages.home({ user, appleEnabled }) });
+      if (path === '/signup' || path === '/signin') {
+        if (user) return redirect(response, '/account');
+        const mode = path.slice(1);
+        const error = url.searchParams.get('error') === 'apple' ? 'Sign in with Apple didn’t complete. Please try again.' : '';
+        return page(200, mode, {
+          title: mode === 'signup' ? 'Sign up' : 'Sign in',
+          body: pages.authPage({ mode, next: safeNext(url.searchParams.get('next')), appleEnabled, error }),
+        });
+      }
+      if (path === '/auth/email') {
+        const value = url.searchParams.get('token') || '';
+        // A page with a button, so email scanners that open links don't use up the token.
+        if (!db.peekEmailToken(value)) return page(410, 'auth', { title: 'Link expired', body: pages.linkExpired() });
+        return page(200, 'auth', { title: 'Sign in', body: pages.confirmEmail(value) });
+      }
+      if (path === '/account') {
+        if (!user) return redirect(response, '/signin?next=/account');
+        return page(200, 'account', { title: 'Account', body: pages.account({ user }) });
+      }
+      if (path === '/privacy') return page(200, 'prose', { title: 'Privacy', body: pages.privacy({ controller }) });
+      if (path === '/support') return page(200, 'prose', { title: 'Support', body: pages.support() });
+      if (path.startsWith('/assets/') && await serveFile(response, 'site/public', path.slice('/assets'.length))) return;
+      if (path === '/play') return redirect(response, '/play/');
+      if (path.startsWith('/play/')) {
+        if (!user) return redirect(response, '/signin?next=/play/');
+        if (await serveFile(response, 'site/play', path.slice('/play'.length) || '/', true)) return;
+      }
+      if (path.startsWith('/api/gallery/')) {
+        if (!user) return json(response, 401, { error: 'Sign in first' });
+        if (!allowed('gallery:' + user.id, 30, 6e4)) return json(response, 429, { error: 'Too many requests' });
+        try {
+          const works = await gallery(path.slice('/api/gallery/'.length));
+          return works ? json(response, 200, { works }) : json(response, 404, { error: 'Unknown collection' });
+        } catch {
+          return json(response, 502, { error: 'Art Institute unavailable' });
+        }
+      }
+      if (path === '/api/me') {
+        const account = db.userForSession(bearer);
+        if (!account) return json(response, 401, { error: 'Not signed in' });
+        return json(response, 200, { id: account.id, email: account.email, plan: account.plan });
+      }
+      return page(404, 'auth', { title: 'Not found', body: pages.notFound() });
+    }
+
+    if (method !== 'POST') return send(response, 405, 'Method not allowed', { Allow: 'GET, HEAD, POST' });
+    const form = await body(request);
+
+    if (path === '/auth/email') {
+      const email = String(form.email || '').trim().toLowerCase();
+      const next = safeNext(form.next);
+      const mode = String(request.headers.referer || '').includes('/signup') ? 'signup' : 'signin';
+      if (!emailPattern.test(email) || email.length > 254) {
+        return page(400, mode, { title: 'Sign in', body: pages.authPage({ mode, next, appleEnabled, email, error: 'Please enter a valid email address.' }) });
+      }
+      if (!allowed('ip:' + clientIp(request), 10, 9e5) || !allowed('email:' + email, 3, 9e5)) {
+        return page(429, mode, { title: 'Sign in', body: pages.authPage({ mode, next, appleEnabled, email, error: 'Too many sign-in links. Please wait a few minutes and try again.' }) });
+      }
+      const value = db.createEmailToken(email, form.news === '1', next);
+      try {
+        await sendLink(email, `${origin}/auth/email?token=${value}`);
+      } catch (error) {
+        log('[mail] ' + error.message);
+        return page(502, mode, { title: 'Sign in', body: pages.authPage({ mode, next, appleEnabled, email, error: 'We couldn’t send the email just now. Please try again shortly.' }) });
+      }
+      return page(200, 'auth', { title: 'Check your email', body: pages.checkEmail(email) });
+    }
+
+    if (path === '/auth/email/confirm') {
+      const claim = db.takeEmailToken(String(form.token || ''));
+      if (!claim) return page(410, 'auth', { title: 'Link expired', body: pages.linkExpired() });
+      return signIn(response, db.userForEmail(claim.email, claim.news === 1), claim.next);
+    }
+
+    if (path === '/auth/apple/start') {
+      if (!appleEnabled) return redirect(response, '/signin');
+      const state = randomBytes(16).toString('base64url');
+      const nonce = randomBytes(16).toString('base64url');
+      const next = Buffer.from(safeNext(form.next)).toString('base64url');
+      const params = new URLSearchParams({
+        client_id: config.appleServicesId,
+        redirect_uri: origin + '/auth/apple/callback',
+        response_type: 'code id_token',
+        response_mode: 'form_post',
+        scope: 'email',
+        state,
+        nonce,
+      });
+      // Apple posts the result back cross-site, so this short-lived cookie must be SameSite=None.
+      return redirect(response, 'https://appleid.apple.com/auth/authorize?' + params, {
+        'Set-Cookie': cookie('apple_auth', `${state}.${nonce}.${next}`, { maxAge: 600, sameSite: 'None', path: '/auth/apple' }),
+      });
+    }
+
+    if (path === '/auth/apple/callback') {
+      const [state, nonce, next] = String(jar.apple_auth || '').split('.');
+      const clear = cookie('apple_auth', '', { maxAge: 0, sameSite: 'None', path: '/auth/apple' });
+      if (!state || form.state !== state || !form.id_token) {
+        return redirect(response, '/signin?error=apple', { 'Set-Cookie': clear });
+      }
+      try {
+        const claims = await verifyAppleToken(form.id_token, { audiences: [config.appleServicesId], nonce, fetchImpl });
+        const target = Buffer.from(next || '', 'base64url').toString('utf8');
+        return signIn(response, db.userForApple(claims.sub, claims.email), target, [clear]);
+      } catch (error) {
+        log('[apple] ' + error.message);
+        return redirect(response, '/signin?error=apple', { 'Set-Cookie': clear });
+      }
+    }
+
+    if (path === '/signout') {
+      db.endSession(jar[sessionCookie]);
+      return redirect(response, '/', { 'Set-Cookie': cookie(sessionCookie, '', { maxAge: 0 }) });
+    }
+
+    if (path === '/account/news') {
+      if (!user) return redirect(response, '/signin?next=/account');
+      db.setNews(user.id, form.news === '1');
+      return redirect(response, '/account');
+    }
+
+    if (path === '/account/delete') {
+      if (!user) return redirect(response, '/signin?next=/account');
+      if (form.confirm !== 'yes') return redirect(response, '/account');
+      db.deleteUser(user.id);
+      return html(response, 200, { title: 'Account deleted', body: pages.deleted(), page: 'auth' },
+        { 'Set-Cookie': cookie(sessionCookie, '', { maxAge: 0 }) });
+    }
+
+    // Apps: exchange a native Sign in with Apple token for an account session.
+    if (path === '/api/auth/apple') {
+      if (!allowed('api:' + clientIp(request), 20, 9e5)) return json(response, 429, { error: 'Too many requests' });
+      try {
+        const claims = await verifyAppleToken(form.identityToken, {
+          audiences: [config.appleBundleId, config.appleServicesId], nonce: form.nonce, fetchImpl,
+        });
+        const account = db.userForApple(claims.sub, claims.email);
+        const session = db.createSession(account.id, 'app');
+        return json(response, 200, { token: session.value, expiresIn: session.maxAge,
+          user: { id: account.id, email: account.email, plan: account.plan } });
+      } catch (error) {
+        log('[apple] ' + error.message);
+        return json(response, 401, { error: 'Sign in with Apple could not be verified' });
+      }
+    }
+    if (path === '/api/signout') {
+      db.endSession(bearer);
+      return json(response, 200, { ok: true });
+    }
+
+    return send(response, 404, 'Not found', { 'Content-Type': 'text/plain' });
+  }
+
+  const server = createHttpServer((request, response) => {
+    handle(request, response).catch(error => {
+      if (!error.status) log('[error] ' + (error.stack || error.message));
+      if (!response.headersSent) send(response, error.status || 500, 'Something went wrong', { 'Content-Type': 'text/plain' });
+      else response.end();
+    });
+  });
+  server.on('close', () => {
+    clearInterval(purge);
+    db.close();
+  });
+  return { server, db };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const config = configFromEnvironment();
+  const { server, db } = createServer(config);
+  server.listen(config.port, () => {
+    console.log(`Universalis on ${config.publicUrl} (port ${config.port}, ${db.userCount()} accounts)`);
+  });
+  for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => server.close(() => process.exit(0)));
+}

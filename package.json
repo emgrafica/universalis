@@ -3,12 +3,14 @@
   "version": "1.19.30",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {"node": ">=22.13"},
   "scripts": {
-    "start": "node scripts/serve.mjs",
+    "start": "node --disable-warning=ExperimentalWarning server/server.mjs",
+    "serve": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "build:ios": "node scripts/build.mjs --ios",
-    "test": "node --test tests/*.test.mjs",
+    "build:play": "node scripts/build.mjs --play",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
     "import:artwork": "node scripts/import-artwork.mjs"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "method": "Two-pass z(n+1)=z(n)^2+c, z0=0; test escape before incrementing pixel counters; non-escaping seeds contribute zero",
+  "source": "https://superliminal.com/fractals/bbrot/",
+  "width": 512,
+  "height": 512,
+  "depth": "Conditional Re(c) layers of the same escaping orbits; not an arbitrary sculpture or estimated depth map",
+  "samples": 2000000,
+  "accepted": 1383065,
+  "interior": 171424,
+  "unresolved": 16335,
+  "outsideDisk": 429176,
+  "hits": 11377442,
+  "maxIterations": 20000,
+  "seed": 1297433137,
+  "bounds": {
+    "realMin": -2.15,
+    "realMax": 1.15,
+    "imagMin": -1.65,
+    "imagMax": 1.65,
+    "cRealMin": -2,
+    "cRealMax": 2,
+    "cImagMax": 2
+  },
+  "conjugateSymmetry": "Paired c and conjugate(c); samples counts seed pairs",
+  "orientation": "Horizontal Im(z); top-to-bottom Re(z). The negative real-axis head is at the top.",
+  "toneMapping": {
+    "exposure": 325,
+    "percentile": 99.8,
+    "gamma": 0.55,
+    "particleReconstruction": "Density importance sampling with soft boundary support, continuous subpixel jitter, additive fine sprites; no raster slab"
+  },
+  "particles": 65520,
+  "dataLayout": "Float32 little-endian positions[N*3], colours[N*3], opacities[N]",
+  "seconds": 2.91
+}

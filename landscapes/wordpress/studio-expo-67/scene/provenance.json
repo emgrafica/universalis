@@ -1,0 +1,17 @@
+{
+  "title": "Expo 67",
+  "edition": "1.0.1",
+  "date": "2026-11-09",
+  "classification": "Documented reconstruction, not an exact as-built digital twin",
+  "particleSource": {"version": "MU 1.18.3", "file": "mu-source.mjs", "particles": 131040, "width": "1 drawing-buffer pixel", "renderer": "WebGL; no bloom"},
+  "geometry": {"outer": "Class I, frequency 16 icosahedron", "inner": "Face-centroid dual projected to concentric sphere", "outerRadiusFt": 125, "innerRadiusFt": 121.5, "heightFt": 195.75551, "renderedFaces": 4175, "renderedConnections": 25050},
+  "referenceUnit": {"source": "MU visuals.js Cassiopeia navigation", "beta": [66,66], "gamma": [114,36], "length": 56.60388679233962, "mapping": "Reference unit mapped to first strut length; initial triangle equalized in its plane, relaxing to geodesic chord lengths between seconds 25 and 31."},
+  "construction": {"durationSeconds": 148, "centralSeed": "Nearest MU Alpha particle to model centre, with deterministic random ordering for subsequent identities", "behaviour": "Choreographed arrival at the previous tip followed by travel and settlement along the strut", "physics": false},
+  "approximations": ["Spherical base clipped at documented height instead of architectural debasement", "Base faces are triangulated at the clipping plane", "Dual inner layer computed from outer face centroids", "No original openings, concourses, foundations, platforms or cladding", "No original strut schedules or surveyed coordinates", "Connection counts differ from the architectural counts"],
+  "sources": [
+    {"title": "Musica Universalis", "url": "https://expo.emgrafica.com/musica-universalis"},
+    {"title": "George W. Hart, A Two-Layer Geodesic Sphere (2008)", "url": "https://georgehart.com/MathCamp-2008/dome-two-layer.html"},
+    {"title": "Gerry Toomey, Geometric data sheet on the Montreal Biosphere (2014), based on Fuller & Sadao 1966 drawings", "url": "https://04679625022832097153.googlegroups.com/attach/2bb66f08df08/Montreal-Biosphere-datasheet-April-22-2014.pdf?part=0.1"},
+    {"title": "Montreal Biosphere", "url": "https://en.wikipedia.org/wiki/Montreal_Biosphere"}
+  ]
+}

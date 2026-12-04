@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta tuning · Musica Universalis</title>
+  <link rel="stylesheet" href="../../plugins/studio-persistent-soundcloud/player.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main id="content-holder"><div data-mu-experience></div></main>
+  <aside id="beta-tuning" aria-label="Beta tuning controls" hidden>
+    <header>
+      <h1>Beta tuning</h1>
+      <button id="hide-settings" type="button" aria-controls="settings-body" aria-expanded="true">Hide controls</button>
+    </header>
+    <div id="settings-body">
+      <div class="tuning-actions">
+        <button id="toggle-motion" type="button">Pause motion</button>
+        <button id="reset-settings" type="button">Reset values</button>
+      </div>
+      <div id="tuning-fields"></div>
+      <details>
+        <summary>Share settings</summary>
+        <label for="settings-json">Settings JSON</label>
+        <textarea id="settings-json" rows="8" spellcheck="false"></textarea>
+        <div class="tuning-actions">
+          <button id="copy-settings" type="button">Copy settings</button>
+          <button id="apply-settings" type="button">Apply JSON</button>
+        </div>
+      </details>
+      <p id="tuning-status" role="status"></p>
+    </div>
+  </aside>
+  <script src="../../plugins/studio-persistent-soundcloud/orbit-launcher.js"></script>
+  <script src="panel.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/waveform.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/audio-response.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/playlist.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/presentation.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/ambience.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/visual-journey.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/vitruvian-samples.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/iisa-profiles.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/visuals.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/camera-particles.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/player.js"></script>
+  <script src="../../plugins/studio-persistent-soundcloud/experience.js"></script>
+</body>
+</html>

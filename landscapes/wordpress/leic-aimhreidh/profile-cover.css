@@ -1,0 +1,199 @@
+#content-holder #cover-9 {
+  height: max(100dvh, calc(75vw + var(--expo-leic-console-height, 132px))) !important;
+  background: var(--mu-studio-background) !important;
+}
+#content-holder #cover-9 smp-cover-media-wrapper > smp-cover-image {
+  display: none !important;
+}
+#content-holder #cover-9 :is(smp-cover-inner, smp-cover-media-wrapper) {
+  height: 100% !important;
+}
+#content-holder #cover-9 .expo-leic-frame {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--mu-studio-background);
+  pointer-events: auto;
+  z-index: 1;
+}
+#content-holder #cover-9 smp-cover-media-wrapper {
+  inset: 0;
+  pointer-events: auto;
+}
+#content-holder #cover-9 a.show-more {
+  top: 84px;
+  right: 22px;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #191a17bf;
+  border-radius: 50%;
+  z-index: 5;
+}
+#content-holder #cover-9 a.show-more svg {
+  width: 23px;
+  height: auto;
+}
+
+#content-holder #cover-9 a.show-more {
+  background: #000c;
+  border: 1px solid var(--mu-studio-border);
+}
+#content-holder #cover-9 a.show-more:focus-visible {
+  outline: 2px solid var(--mu-studio-focus);
+  outline-offset: 2px;
+}
+#content-holder #section_fn_title {
+  scroll-margin-top: 100px;
+}
+#content-holder #section_fn_artwork.expo-leic-field-hero {
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--expo-leic-header-offset, 0px) - var(--expo-leic-admin-offset, 0px));
+  height: calc(100dvh - var(--expo-leic-header-offset, 0px) - var(--expo-leic-admin-offset, 0px));
+  min-height: 280px;
+  padding: 0;
+  background-color: var(--mu-studio-background) !important;
+}
+#content-holder #section_fn_artwork.expo-leic-field-hero:fullscreen {
+  height: 100%;
+  width: 100%;
+}
+html.expo-leic-immersive-page {
+  overflow: hidden;
+}
+#content-holder #section_fn_artwork.expo-leic-field-hero.expo-leic-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+}
+.expo-leic-immersive::backdrop {
+  background: var(--mu-studio-background);
+}
+.expo-leic-field-hero :is(smp-container, smp-row, smp-column, smp-content-wrapper, smp-content) {
+  display: block;
+  width: 100%;
+  max-width: none !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.expo-leic-field-hero .is-content.smp-code {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+}
+.expo-leic-field-hero .studio-landscape-embed > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  aspect-ratio: auto !important;
+}
+.expo-leic-field-hero .studio-landscape-embed > iframe[hidden] {
+  display: none !important;
+}
+.expo-leic-field-hero .studio-landscape-embed > p {
+  display: none;
+}
+#content-holder #section_fn_artwork .expo-leic-field-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px clamp(12px, 3vw, 36px);
+  background-color: var(--mu-studio-background) !important;
+  border-top: 1px solid var(--mu-studio-border);
+  color: var(--mu-studio-text);
+}
+.expo-leic-field-tools [hidden] {
+  display: none !important;
+}
+#content-holder #section_fn_artwork .expo-leic-field-tools .studio-action {
+  color: var(--mu-studio-text) !important;
+  text-decoration: none;
+}
+#content-holder #section_fn_artwork .expo-leic-field-tools .studio-action:hover {
+  background-color: var(--mu-studio-text) !important;
+  color: var(--mu-studio-background) !important;
+}
+#content-holder .expo-leic-field-hero + .studio-article-return-wrap {
+  margin-top: 12px;
+}
+@media (max-width: 540px) {
+  .expo-leic-field-hero .is-content.smp-code {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  #content-holder #section_fn_artwork .expo-leic-field-tools {
+    grid-row: 1;
+    border-top: 0;
+    border-bottom: 1px solid var(--mu-studio-border);
+    gap: 6px;
+  }
+}
+
+/* The same stage fills the viewport from any seasonal artwork embed. */
+#content-holder #cover-9 .expo-leic-frame:is(:fullscreen,.expo-leic-immersive),
+#leic-case-artwork > iframe[data-leic-seasonal-frame]:is(:fullscreen,.expo-leic-immersive) {
+  position: fixed;
+  box-sizing: border-box;
+  inset: 0;
+  z-index: 100000;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#leic-case-artwork > iframe[data-leic-seasonal-frame] {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--mu-studio-background);
+}
+#leic-case-artwork > iframe[data-leic-seasonal-frame]:not(:fullscreen,.expo-leic-immersive) {
+  height: clamp(510px,65vw,700px);
+}
+
+/* Keep the fixed music launcher above an overlapping seasonal timeline. */
+html.expo-leic-wave-clearance body > .ssc-launcher.ssc-launcher-fallback {
+  bottom: max(var(--mu-launcher-bottom,16px), var(--expo-leic-wave-clearance), env(safe-area-inset-bottom)) !important;
+}
+
+/* Widen the artwork module while keeping the article's reading measure. */
+#content-holder .expo-particle-hero,
+#content-holder .expo-particle-hero :is(smp-container,smp-row,smp-column,smp-content-wrapper,smp-content,.smp-code) {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+#content-holder .expo-particle-hero :is(#leic-case-artwork,.studio-expo67-embed,.studio-landscape-embed) {
+  width: 100%;
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
+#content-holder .expo-particle-hero #leic-case-artwork > iframe:not(:fullscreen,.expo-leic-immersive) {
+  height: max(100dvh, calc(75vw + var(--expo-leic-console-height,132px)));
+}
+#content-holder .expo-particle-hero .studio-expo67-embed > iframe:not(:fullscreen) {
+  height: max(560px, 100dvh) !important;
+}

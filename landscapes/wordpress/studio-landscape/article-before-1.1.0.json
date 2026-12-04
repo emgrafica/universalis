@@ -1,0 +1,1095 @@
+{
+  "order": {
+    "cover": [],
+    "section_l1035_0": {
+      "row_l1035_0": {
+        "columns": {
+          "column_l1035_0": [
+            "content_l1035_styles",
+            "content_l1035_0"
+          ]
+        }
+      }
+    },
+    "section_l1035_1": {
+      "row_l1035_1": {
+        "columns": {
+          "column_l1035_1": [
+            "content_l1035_1"
+          ]
+        }
+      }
+    },
+    "section_l1035_2": {
+      "row_l1035_2": {
+        "columns": {
+          "column_l1035_2": [
+            "content_l1035_2"
+          ]
+        }
+      }
+    },
+    "section_l1035_3": {
+      "row_l1035_3": {
+        "columns": {
+          "column_l1035_3": [
+            "content_l1035_3"
+          ]
+        }
+      }
+    },
+    "section_l1035_4": {
+      "row_l1035_4": {
+        "columns": {
+          "column_l1035_4": [
+            "content_l1035_4"
+          ]
+        }
+      }
+    },
+    "section_l1035_5": {
+      "row_l1035_5": {
+        "columns": {
+          "column_l1035_5": [
+            "content_l1035_5"
+          ]
+        }
+      }
+    },
+    "section_l1035_6": {
+      "row_l1035_6": {
+        "columns": {
+          "column_l1035_6": [
+            "content_l1035_6"
+          ]
+        }
+      }
+    },
+    "section_l1035_7": {
+      "row_l1035_7": {
+        "columns": {
+          "column_l1035_7": [
+            "content_l1035_7"
+          ]
+        }
+      }
+    },
+    "section_l1035_8": {
+      "row_l1035_8": {
+        "columns": {
+          "column_l1035_8": [
+            "content_l1035_8"
+          ]
+        }
+      }
+    },
+    "section_l1035_9": {
+      "row_l1035_9": {
+        "columns": {
+          "column_l1035_9": [
+            "content_l1035_9"
+          ]
+        }
+      }
+    },
+    "section_l1035_10": {
+      "row_l1035_10": {
+        "columns": {
+          "column_l1035_10": [
+            "content_l1035_10"
+          ]
+        }
+      }
+    },
+    "section_l1035_11": {
+      "row_l1035_11": {
+        "columns": {
+          "column_l1035_11": [
+            "content_l1035_11"
+          ]
+        }
+      }
+    },
+    "section_l1035_12": {
+      "row_l1035_12": {
+        "columns": {
+          "column_l1035_12": [
+            "content_l1035_12"
+          ]
+        }
+      }
+    },
+    "section_l1035_13": {
+      "row_l1035_13": {
+        "columns": {
+          "column_l1035_13": [
+            "content_l1035_13"
+          ]
+        }
+      }
+    },
+    "section_l1035_14": {
+      "row_l1035_14": {
+        "columns": {
+          "column_l1035_14": [
+            "content_l1035_14"
+          ]
+        }
+      }
+    },
+    "section_l1035_15": {
+      "row_l1035_15": {
+        "columns": {
+          "column_l1035_15": [
+            "content_l1035_15"
+          ]
+        }
+      }
+    }
+  },
+  "images": [],
+  "branding": [],
+  "unpublished_changes": false,
+  "content_l1035_styles": {
+    "module": "code",
+    "content": {
+      "xl": "<style>/* Native text modules, shared class-based reading styles. No blog-template routing. */\n#content-holder .native-case-header smp-container {max-width:1170px;margin-inline:auto;}\n#content-holder .native-case-reading smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .native-case-header .is-content h1 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(36px,5.625vw,72px)!important;line-height:1.13889!important;text-align:center;margin:0!important;}\n#content-holder .native-case-reading .is-content h2 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(28px,2.8125vw,36px)!important;line-height:1.33333!important;margin:0!important;}\n#content-holder .native-case-reading .is-content p {font-family:'Gambetta-Variable',Georgia,serif!important;font-weight:400!important;font-size:18px!important;line-height:1.5556!important;margin:0!important;}\n#content-holder .native-case-header,#content-holder .native-case-reading {height:auto;min-height:0;}\n#content-holder .studio-module-facts smp-container,\n#content-holder .studio-module-reader smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .studio-module-facts .studio-public-facts,\n#content-holder .studio-module-reader .studio-reader-footer {margin:0 auto!important;}\n#content-holder .native-case-reading .is-content a {color:#000!important;text-decoration:underline;}\n</style><style>.landscape-hero smp-container{max-width:1600px!important}.landscape-hero .is-content{width:100%} .native-case-reading .is-content a{text-decoration:underline!important}</style>"
+    },
+    "options": {
+      "label": "Article typography"
+    },
+    "styles": {
+      "xl": {}
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "section_l1035_0": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "60px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header"
+  },
+  "column_l1035_0": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h1>Fieldnotes / 1035</h1>"
+    },
+    "options": {
+      "block_element": "h1",
+      "min-font-size": 36,
+      "max-font-size": 72,
+      "fluid-font-size": 56.25,
+      "fluid-line-height": 113.889
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_1": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_1": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>A landscape of sound, shaped by the night sky above Galway.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_2": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "landscape-hero"
+  },
+  "column_l1035_2": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_2": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_landscape_scene]"
+    },
+    "options": {
+      "is_shortcode": "yes",
+      "label": "Live responsive landscape"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_3": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_3": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_3": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A familiar sky, always returning</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_4": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_4": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_4": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The starting point for this piece is a simple act of recognition: finding Cassiopeia above Galway. At roughly 53° north, the city sits beneath a sky in which the constellation’s five principal stars are circumpolar. They remain above the horizon throughout the year, available on clear nights even as their orientation changes. A W becomes an M; the pattern turns, yet remains recognisable. <a href=\"https://starlight.oato.inaf.it/welcome-to-starlight/explore/stardust-and-eternity/stardust-and-eternity-3-3-2/\">Read about circumpolar constellations.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_5": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_5": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_5": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>On November evenings, Cassiopeia climbs high in the northern sky, often approaching overhead as the evening progresses. Looking north after dark, its five bright stars offer a compact way into a much larger space. The Plough, or Big Dipper, lies on the other side of Polaris: as one pattern rises, the other descends. Their apparent wheel is a consequence of Earth’s rotation. <a href=\"https://earthsky.org/constellations/constellation-cassiopeia-the-queen-lady-of-the-chair-how-to-find-history-myth/\">Cassiopeia on autumn evenings.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_6": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_6": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_6": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Galway’s waterfront suggests a setting for that attention: Salthill Promenade or Nimmo’s Pier, with an open view beyond the city. The useful condition is a clear sky and a position away from direct street lighting. These are urban waterfront viewpoints, rather than designated dark-sky sites; the work draws on the experience of looking outward from the city, where cloud, artificial light and weather continually change what can be seen.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_7": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_7": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_7": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>From a photograph to a living field</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_8": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_8": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_8": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>An iPhone photograph supplies the original landscape composition. Its natural forms were separated in Photoshop and distilled into vector regions, each carrying a different part of the scene. The reconstruction replaces their surfaces with grayscale particles. Density, brightness and small ambient movements distinguish distant land, broad terrain, fine texture and highlights.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_9": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_9": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_9": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The aim is a landscape form of sound: a visual field with the pace, texture and variation of listening. The land holds its shape while its grain remains alive. Clouds travel together across it, alternately concealing and revealing the sky. Cassiopeia’s five brighter points provide recognition within that changing field.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_10": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_10": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_10": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A moon made from a surface of particles</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_11": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_11": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_11": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The moon shares its construction with the encompassing particle orb in the Beta stage of Musica Universalis. Its particles inhabit a three-dimensional shell. When projected into the scene, that shell gathers visually at the edge, producing a boundary from many individual points rather than a drawn line. The orbit graphics and central circle of the original mark have been removed.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_12": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_12": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_12": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Ambient movement continues within the shell while the moon travels through the frame and changes apparent size. The eight lunar phases reveal different areas of the same particle form. Their sequence follows a roughly 29.5-day cycle, compressed for the artwork’s preview. The path, scale changes and accelerated sky are expressive choices rather than a date-specific astronomical simulation. <a href=\"https://science.nasa.gov/moon/moon-phases/\">NASA’s guide to lunar phases.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_13": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_13": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_13": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Beyond the photographic frame</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_14": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_14": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_14": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The original image is 4:3. The widescreen presentation keeps the landscape’s original proportions and its top edge anchored, cropping the foreground from the bottom instead of stretching the image or extending its sides. At 16:9, the full width and upper three quarters of the original image remain visible. The land, clouds, stars and moon share the same uniform scale.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_l1035_15": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading"
+  },
+  "column_l1035_15": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_l1035_15": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p><a href=\"https://expo.emgrafica.com/musica-universalis\">Explore Musica Universalis</a> · <a href=\"https://expo.emgrafica.com/iisa\">Explore IISA</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  }
+}

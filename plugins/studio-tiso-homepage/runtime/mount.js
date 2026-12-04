@@ -1,0 +1,2 @@
+document.querySelectorAll('[data-tiso]').forEach(container=>TISOParticles.mount(container,{assetId:container.dataset.tiso}));
+const exportButton=document.querySelector('[data-export-session]');if(exportButton)exportButton.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(TISOParticles.session(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='tiso-20-icp-assignments-'+TISOParticles.seed+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);};

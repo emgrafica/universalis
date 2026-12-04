@@ -1,0 +1,7 @@
+{
+  "source": "/Users/mdempsey/Downloads/Vitruvian/vitruvian1_clean_light_dark.png",
+  "sha256": "ca60680cdec3b67ec959d800854ac06e9376b62d1080e701c1404adbfa6c461a",
+  "runtime": "assets/vitruvian-clean.png",
+  "depth": "Aligned v1.14.1 estimated-depth map retained; unchanged framing, depth not inferred from contrast",
+  "appearance": "Alpha-aware luminance importance sampling of higher-contrast supplied image; no white rectangular background"
+}

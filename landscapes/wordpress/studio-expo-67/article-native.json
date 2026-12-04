@@ -1,0 +1,1017 @@
+{
+  "order": {
+    "cover": [],
+    "section_expo67_categories": {
+      "row_expo67_categories": {
+        "columns": {
+          "column_expo67_categories": [
+            "content_expo67_categories_0",
+            "content_expo67_categories_1"
+          ]
+        }
+      }
+    },
+    "section_expo67_title": {
+      "row_expo67_title": {
+        "columns": {
+          "column_expo67_title": [
+            "content_expo67_title_0"
+          ]
+        }
+      }
+    },
+    "section_expo67_byline": {
+      "row_expo67_byline": {
+        "columns": {
+          "column_expo67_byline": [
+            "content_expo67_byline_0"
+          ]
+        }
+      }
+    },
+    "section_expo67_facts": {
+      "row_expo67_facts": {
+        "columns": {
+          "column_expo67_facts": [
+            "content_expo67_facts_0"
+          ]
+        }
+      }
+    },
+    "section_expo67_intro": {
+      "row_expo67_intro": {
+        "columns": {
+          "column_expo67_intro": [
+            "content_expo67_intro_0",
+            "content_expo67_intro_1"
+          ]
+        }
+      }
+    },
+    "section_expo67_artwork": {
+      "row_expo67_artwork": {
+        "columns": {
+          "column_expo67_artwork": [
+            "content_expo67_artwork_0"
+          ]
+        }
+      }
+    },
+    "section_expo67_work": {
+      "row_expo67_work": {
+        "columns": {
+          "column_expo67_work": [
+            "content_expo67_work_0",
+            "content_expo67_work_1",
+            "content_expo67_work_2",
+            "content_expo67_work_3",
+            "content_expo67_work_4",
+            "content_expo67_work_5",
+            "content_expo67_work_6",
+            "content_expo67_work_7",
+            "content_expo67_work_8",
+            "content_expo67_work_9",
+            "content_expo67_work_10",
+            "content_expo67_work_11",
+            "content_expo67_work_12",
+            "content_expo67_work_13",
+            "content_expo67_work_14"
+          ]
+        }
+      }
+    },
+    "section_expo67_evidence": {
+      "row_expo67_evidence": {
+        "columns": {
+          "column_expo67_evidence": [
+            "content_expo67_evidence_0",
+            "content_expo67_evidence_1"
+          ]
+        }
+      }
+    },
+    "section_expo67_reader": {
+      "row_expo67_reader": {
+        "columns": {
+          "column_expo67_reader": [
+            "content_expo67_reader_0"
+          ]
+        }
+      }
+    }
+  },
+  "images": [],
+  "branding": [],
+  "unpublished_changes": false,
+  "section_expo67_categories": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "60px",
+        "padding-bottom": "24px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_expo67_categories": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_categories_0": {
+    "module": "code",
+    "content": {
+      "xl": "<style>/* Native text modules, shared class-based reading styles. No blog-template routing. */\n#content-holder .native-case-header smp-container {max-width:1170px;margin-inline:auto;}\n#content-holder .native-case-reading smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .native-case-header .is-content h1 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(36px,5.625vw,72px)!important;line-height:1.13889!important;text-align:center;margin:0!important;}\n#content-holder .native-case-reading .is-content h2 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(28px,2.8125vw,36px)!important;line-height:1.33333!important;margin:0!important;}\n#content-holder .native-case-reading .is-content p {font-family:'Gambetta-Variable',Georgia,serif!important;font-weight:400!important;font-size:18px!important;line-height:1.5556!important;margin:0!important;}\n#content-holder .native-case-header,#content-holder .native-case-reading {height:auto;min-height:0;}\n#content-holder .studio-module-facts smp-container,\n#content-holder .studio-module-reader smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .studio-module-facts .studio-public-facts,\n#content-holder .studio-module-reader .studio-reader-footer {margin:0 auto!important;}\n#content-holder .native-case-reading .is-content a {color:#000!important;text-decoration:none;}\n</style>"
+    },
+    "options": {
+      "label": "Styles"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_categories_1": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_project_categories]"
+    },
+    "options": {
+      "label": "Dynamic category links",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_expo67_title": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_expo67_title": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_title_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h1 data-font=\"inter_bold\">Expo ’67</h1>"
+    },
+    "options": {
+      "block_element": "h1",
+      "min-font-size": 36,
+      "max-font-size": 72,
+      "fluid-font-size": 56.25,
+      "fluid-line-height": 113.889
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_expo67_byline": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-module-byline studio-pilot-layout"
+  },
+  "column_expo67_byline": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_byline_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_publication_byline]"
+    },
+    "options": {
+      "label": "Author, date, reading time and shares",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_expo67_facts": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "24px",
+        "padding-bottom": "36px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "studio-module-facts studio-pilot-layout"
+  },
+  "column_expo67_facts": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_facts_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_public_facts]"
+    },
+    "options": {
+      "label": "Publication facts",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_expo67_intro": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout"
+  },
+  "column_expo67_intro": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_intro_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>The work</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_intro_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>A particle finds another. A line becomes a triangle. A world takes shape. Expo ’67 extends the particle language of Musica Universalis into a spatial study of the Montreal Biosphere: an architecture of small encounters, held together by a larger order.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_expo67_artwork": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "48px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_expo67_artwork": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_artwork_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_expo67_scene]"
+    },
+    "options": {
+      "label": "Expo ’67 interactive particle construction",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_expo67_work": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout"
+  },
+  "column_expo67_work": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "section_expo67_evidence": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout"
+  },
+  "column_expo67_evidence": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "section_expo67_reader": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "6px",
+        "padding-bottom": "48px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "studio-module-reader studio-pilot-layout"
+  },
+  "column_expo67_reader": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_expo67_reader_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_reader_footer]"
+    },
+    "options": {
+      "label": "Topics, sharing and author",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>From Alpha to structure</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The work begins in Alpha: the separate, drifting particle field of Musica Universalis. One particle near the centre becomes a seed. Other particles approach it, meet the growing tip and settle into a straight line. Connections remain visible as the line grows. A second line follows, then a third, closing the first triangle.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_2": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The Beta-to-Gamma segment of MU’s Cassiopeia navigation supplies a common reference unit for these first three equal sides. It is a visual measure, rather than an astronomical or architectural distance. As the triangle becomes part of the dome, its proportions settle into the varying chord lengths of the geodesic lattice.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_3": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A geodesic world</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_4": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The camera draws back as connected triangles spread across the outer shell. A second lattice develops inside it, followed by the struts that connect both layers into a spatial truss. The finished form remains open to inspection: a dense network of fine particles and lines, with its near and far surfaces visible together.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_5": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The reference is the United States Pavilion at Expo ’67 on Saint Helen’s Island, Montreal, designed by R. Buckminster Fuller with Shoji Sadao. Its surviving framework houses the Montreal Biosphere. The building’s two-layer construction gives the dome depth and rigidity; a single triangular surface would miss a defining part of its structure. <a href=\"https://en.wikipedia.org/wiki/Montreal_Biosphere\">Read about the Montreal Biosphere.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_6": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Rotate while it grows</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_7": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Drag in any direction to turn the model, including while its connections are being constructed. Pinch to zoom. Use the scroll wheel to move through the article. Pause to inspect a moment, scrub through the construction, rebuild it from Alpha or jump to the completed dome. Keyboard users can focus the artwork and use the arrow keys, plus, minus and Home. Automatic rotation is optional; the construction finishes in a still, explorable state.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_8": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A documented reconstruction</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_9": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The outer lattice is generated from a Class I, 16-frequency icosahedron. The inner layer is its hexagonal and pentagonal dual, with a connecting tetrahedral web. This follows the construction principle illustrated by geometric sculptor George W. Hart. <a href=\"https://georgehart.com/MathCamp-2008/dome-two-layer.html\">See Hart’s two-layer geodesic model.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_10": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The reconstruction uses the dimensions recorded in Gerry Toomey’s 2014 geometric data sheet: a 125-foot outer radius, a 121.5-foot inner radius and a height of 195.75551 feet measured from the stated architectural datum. That model was based on Fuller and Sadao’s 1966 drawings. These dimensions guide this artwork’s proportions; they do not make it a surveyed digital twin.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_11": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The geometry is explicitly approximate at the base. This edition clips a spherical subdivision to a flat rim and derives the inner lattice from the outer faces. It does not reproduce the original lower-row adjustments, entrances, minirail opening, concourses, foundations, interior platforms or acrylic cladding. Its generated connection counts differ from the architectural element counts. The subject is the dome’s structural idea and particle construction, rather than an exact as-built replica.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_12": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>One visual language</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_13": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Expo ’67 reuses the deterministic particle identities, Alpha positions and ambient motion equations from MU 1.18.3. Its 131,040 particles remain one drawing-buffer pixel wide, without bloom or enlarged highlights. The construction guides particles into contact before they settle along a strut. This is a choreographed encounter sequence, rather than a physical collision or engineering simulation.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_work_14": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The homepage presents the completed dome as a live, lightweight drawing. It loads when the tile comes into view and uses no PNG fallback. The article opens the complete construction experience, with its own rotation, playback and inspection controls. Reduced-motion visitors begin with the completed model and may choose to play the construction.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_evidence_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>References</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_expo67_evidence_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>R. Buckminster Fuller and Shoji Sadao, Expo ’67 United States Pavilion, 1967. <a href=\"https://expo.emgrafica.com/musica-universalis\">Musica Universalis</a>, the source visual system. <a href=\"https://georgehart.com/MathCamp-2008/dome-two-layer.html\">George W. Hart, A Two-Layer Geodesic Sphere</a>, 2008. <a href=\"https://04679625022832097153.googlegroups.com/attach/2bb66f08df08/Montreal-Biosphere-datasheet-April-22-2014.pdf?part=0.1\">Gerry Toomey, Geometric data sheet on the Montreal Biosphere</a>, 2014.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  }
+}

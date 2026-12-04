@@ -1,0 +1,10 @@
+{
+  "source_sha256": "b8dd623dcb89918e45ab701b75fd92550af24bc936ff53f68e602bcde1114a2b",
+  "model_sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+  "method": "Local Depth Anything v2 Small; input reversed back to photographic tonality for inference only, alpha-composited on white. Runtime appearance uses the original reverse-tone PNG.",
+  "limitation": "Estimated visible-surface depth; not a complete sculpture",
+  "input": [
+    504,
+    518
+  ]
+}

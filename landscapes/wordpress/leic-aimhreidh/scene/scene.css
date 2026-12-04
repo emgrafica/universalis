@@ -1,0 +1,119 @@
+:root{color-scheme:dark;font:15px/1.45 var(--mu-studio-font)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mu-studio-background);color:var(--mu-studio-text)}
+main{max-width:1440px;margin:auto;padding:24px clamp(18px,4vw,68px) 28px}
+.masthead,.mast-links,.playback,.view-controls{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.masthead{margin:0 0 19px}
+.mast-links{gap:25px;flex-wrap:wrap;justify-content:flex-end}
+h1,.stage-caption strong{font:500 clamp(1.65rem,2.7vw,2.8rem)/1.05 var(--mu-studio-font);letter-spacing:-.045em;margin:0}
+a{color:inherit;text-underline-offset:.24em}
+.mast-links a,.embed-link{font-size:.78rem}
+.stage{margin:0;position:relative;overflow:hidden;isolation:isolate;background:var(--mu-studio-background);aspect-ratio:1.78}
+.poster,.landscape{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{display:none;object-fit:contain}
+.stage.fallback .poster{display:block}
+.landscape{opacity:0;touch-action:pan-y}
+.landscape[data-draggable]{cursor:grab}
+.landscape:active[data-draggable]{cursor:grabbing}
+.landscape:focus-visible{outline-offset:-4px}
+.stage.ready .landscape{opacity:1}
+.stage-caption{pointer-events:none;position:absolute;left:clamp(12px,2.8vw,40px);bottom:clamp(12px,2.8vw,40px);max-width:calc(100% - 24px);display:grid;gap:5px;color:#fff;text-shadow:0 1px 3px #000b}
+.location{font-size:.69rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.status{position:absolute;right:12px;top:5px;padding:5px 9px;background:#101010df;font-size:.76rem}
+.console{border-block:1px solid var(--mu-studio-border);min-width:0}
+.playback{gap:8px;justify-content:flex-start;min-height:52px;padding:6px 0}
+.editor-drawer{display:grid;grid-template-columns:minmax(140px,24%) 1fr;max-height:min(44dvh,270px);overflow:auto;border-top:1px solid var(--mu-studio-border)}
+.editor-drawer[hidden]{display:none}
+#editor-toggle,#artwork-fullscreen{width:36px;padding-inline:7px}
+#play svg,#editor-toggle svg,#artwork-fullscreen svg{display:block;width:20px;height:20px;flex:none}
+#artwork-fullscreen{display:none}
+#artwork-fullscreen .fullscreen-exit-icon,
+#artwork-fullscreen[aria-pressed=true] .fullscreen-enter-icon{display:none}
+#artwork-fullscreen[aria-pressed=true] .fullscreen-exit-icon{display:inline}
+.fullscreen-embed #artwork-fullscreen{display:inline-flex}
+#editor-toggle[aria-expanded=true]{color:var(--mu-studio-focus);border-color:var(--mu-studio-focus)}
+#play{min-width:58px}
+#play .pause-icon,#play[data-playing] .play-icon{display:none}
+#play[data-playing] .pause-icon{display:inline}
+.orbit-view{min-width:0;padding:6px 12px 12px;display:grid;place-items:center;border-right:1px solid var(--mu-studio-border)}
+#orbit{display:block;width:min(100%,244px);height:108px;touch-action:none;cursor:grab}
+#orbit:active{cursor:grabbing}
+#orbit-hint,#sunlight{color:var(--mu-studio-muted);font-size:.74rem}
+.controls{padding:13px 0 10px clamp(12px,2.8vw,34px)}
+select.studio-action{background:var(--mu-studio-background);max-width:100%}
+select.studio-action:hover{background:var(--mu-studio-panel);color:var(--mu-studio-text)}
+:focus-visible{outline:2px solid var(--mu-studio-focus);outline-offset:3px}
+.seasonal-waveform{position:relative;width:100%;height:36px;margin-block-end:2px;border-radius:var(--mu-studio-radius)}
+.seasonal-waveform canvas{display:none;width:100%;height:100%;pointer-events:none}
+.seasonal-waveform.waveform-ready canvas{display:block}
+#phase{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:grab}
+#phase:active{cursor:grabbing}
+.seasonal-waveform[data-scrubbable]{cursor:grab;touch-action:pan-y}
+.seasonal-waveform[data-scrubbable]:active{cursor:grabbing}
+.seasonal-waveform[data-scrubbable] #phase{pointer-events:none}
+.waveform-ready #phase{opacity:0}
+.waveform-ready:has(#phase:focus-visible){outline:2px solid var(--mu-studio-focus);outline-offset:3px}
+@media(forced-colors:active){
+  .seasonal-waveform.waveform-ready canvas{display:none}
+  .waveform-ready #phase{opacity:1}
+}
+input[type=range],input[type=checkbox]{accent-color:var(--mu-studio-text)}
+.season-markers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-block-end:6px}
+.season-markers button{position:relative;justify-self:start;min-width:48px;min-height:34px;padding:9px 3px 4px;border:0;background:none;color:var(--mu-studio-muted);font:500 11px/1.3 var(--mu-studio-font);cursor:pointer;transform:translateX(-50%)}
+.season-markers button:first-child{padding-inline-start:0;text-align:left;transform:none}
+.season-markers button::before{content:'';position:absolute;inset-block-start:0;inset-inline-start:calc(50% - .5px);height:6px;border-inline-start:1px solid currentColor}
+.season-markers button:first-child::before{inset-inline-start:0}
+.season-markers button:hover{color:var(--mu-studio-text)}
+.season-markers button[aria-pressed=true]{color:var(--mu-studio-focus)}
+.view-controls{justify-content:flex-start;border-top:1px solid var(--mu-studio-border);padding-top:8px;margin-top:4px;font-size:.78rem;flex-wrap:wrap;gap:7px}
+.view-controls label{display:flex;align-items:center;gap:7px}
+.motion{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:9px;font-size:.78rem}
+.motion label{display:inline-flex;align-items:center;gap:5px}
+.motion input[type=range]{min-width:0;width:105px;margin-left:auto}
+.embed-links,.case-link{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.embed main{height:100dvh;max-width:none;padding:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.embed .masthead{display:none}
+.embed .stage{aspect-ratio:auto;min-height:0}
+.embed .console{padding:0 clamp(12px,3vw,44px)}
+.case.fullscreen-expanded .console:has(.editor-drawer[hidden]) :is(.seasonal-waveform,.season-markers,.embed-links){display:none}
+/* The site's fixed music launcher sits over the left edge of the Profile cover. */
+.profile:not(.fullscreen-expanded) .playback{padding-inline-start:calc(108px - clamp(12px,3vw,44px))}
+.embed .embed-links{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.profile .case-link{display:inline-flex}
+.fieldnotes .embed-links{display:none}
+@media(max-width:620px){
+  main{padding-inline:12px}
+  .masthead{align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .mast-links{justify-content:flex-start;gap:14px}
+  .stage{aspect-ratio:4/3}
+  .editor-drawer{grid-template-columns:1fr}
+  .orbit-view{border-right:0;border-bottom:1px solid var(--mu-studio-border);padding:1px 0 7px}
+  #orbit{height:85px}
+  .controls{padding-left:0}
+  .embed .console{padding-inline:10px}
+  .profile:not(.fullscreen-expanded) .playback{padding-inline-start:78px}
+}
+@media(max-height:510px){.embed #orbit-hint{display:none}.embed #orbit{height:68px}.embed .controls{padding-top:5px}}
+
+@media(max-width:560px){
+  .playback{flex-wrap:wrap}
+  .embed .embed-links{flex-basis:100%;margin-left:0}
+  .mast-links{row-gap:6px}
+}
+
+#artwork-audio[hidden],#artwork-audio-sources[hidden]{display:none}
+#artwork-audio{position:absolute;z-index:3;right:12px;bottom:12px;width:34px;padding:4px;background:#080808a6;border-color:#aaa7}
+#artwork-audio :is(svg,img){display:block;width:18px;height:18px;flex:none}
+#artwork-audio[aria-expanded=true]{border-color:#b7b7b7}
+#artwork-audio-sources{position:absolute;bottom:52px;right:12px;z-index:3;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:8px;background:#080808ee;border:1px solid #666}
+#artwork-audio-sources .mu-audio-sources{display:grid;gap:8px;max-width:380px;font-size:.78rem}
+#artwork-audio-sources .mu-audio-source{display:grid;grid-template-columns:94px minmax(24px,1fr) minmax(0,1.4fr);gap:8px;align-items:center}
+#artwork-audio-sources label{display:flex;align-items:center;gap:5px;min-width:0}
+#artwork-audio-sources :is(meter,input[type=range]){min-width:0;width:100%;margin:0;accent-color:#b7b7b7}
+#artwork-audio-sources p{margin:0}
+#artwork-audio-sources p:empty{display:none}
+
+/* Keep the control rows below the art. The stage clips only the bottom of the full-width poster. */
+.fullscreen-expanded .poster {height:auto;bottom:auto}
+.fullscreen-expanded.embed .console {max-height:58dvh;overflow-y:auto}

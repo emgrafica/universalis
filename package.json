@@ -1,0 +1,13 @@
+{
+  "name": "@emgrafica/universalis",
+  "version": "1.19.30",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "import:artwork": "node scripts/import-artwork.mjs"
+  }
+}

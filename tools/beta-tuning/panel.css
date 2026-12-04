@@ -1,0 +1,25 @@
+#beta-tuning {
+  position:fixed; z-index:2147483647; inset:12px 12px auto auto;
+  width:min(360px,calc(100vw - 24px)); color:#f5f5f5; background:#101010;
+  border:1px solid #444; border-radius:8px; font:13px/1.35 Inter,Arial,sans-serif;
+  box-shadow:0 12px 40px #0008;
+}
+body.mu-experience-active > aside#beta-tuning#beta-tuning {visibility:visible!important}
+#beta-tuning header,.tuning-actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#beta-tuning header {padding:10px 12px}
+#beta-tuning h1 {margin:0;font:600 16px/1.25 Inter,Arial,sans-serif}
+#settings-body {max-height:calc(100dvh - 105px);overflow:auto;padding:0 12px 10px}
+#beta-tuning details {border-top:1px solid #383838;margin-top:8px;padding:8px 0 2px}
+#beta-tuning summary {padding:3px 0;font-weight:600;cursor:pointer}
+#beta-tuning label {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0}
+#beta-tuning button,#beta-tuning input,#beta-tuning select,#beta-tuning textarea {
+  background:#191919;color:inherit;border:1px solid #545454;border-radius:4px;
+  min-height:28px;padding:3px 7px;font:inherit;box-sizing:border-box;
+}
+#beta-tuning :is(button,input,select,textarea):focus-visible {outline:1px solid #fff;outline-offset:2px}
+#beta-tuning button {cursor:pointer}
+#beta-tuning input[type=number] {width:76px;text-align:right}
+#beta-tuning input[type=color] {width:42px}
+#beta-tuning textarea {width:100%;margin-bottom:6px;font:12px/1.4 monospace}
+#beta-tuning [role=status] {min-height:1em;margin:8px 0 0;color:#c6c6c6}
+@media(max-width:600px){#settings-body{max-height:52dvh}}

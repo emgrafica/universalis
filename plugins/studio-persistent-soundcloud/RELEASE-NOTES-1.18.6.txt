@@ -1,0 +1,3 @@
+Studio Persistent SoundCloud 1.18.6
+
+Recalculate the music launcher position when the content box changes height, including asynchronous Muuri grid layout. Coalesce position updates into one animation frame; also refresh after page load, restored-page navigation and font readiness. Fixes the initial launcher placement on anti-pattern.ai without requiring a window resize.

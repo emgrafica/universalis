@@ -1,0 +1,1242 @@
+{
+  "order": {
+    "cover": [],
+    "section_fn_categories": {
+      "row_fn_categories": {
+        "columns": {
+          "column_fn_categories": [
+            "content_fn_categories_0",
+            "content_fn_categories_1"
+          ]
+        }
+      }
+    },
+    "section_fn_title": {
+      "row_fn_title": {
+        "columns": {
+          "column_fn_title": [
+            "content_fn_title_0"
+          ]
+        }
+      }
+    },
+    "section_fn_byline": {
+      "row_fn_byline": {
+        "columns": {
+          "column_fn_byline": [
+            "content_fn_byline_0"
+          ]
+        }
+      }
+    },
+    "section_fn_facts": {
+      "row_fn_facts": {
+        "columns": {
+          "column_fn_facts": [
+            "content_fn_facts_0"
+          ]
+        }
+      }
+    },
+    "section_fn_intro": {
+      "row_fn_intro": {
+        "columns": {
+          "column_fn_intro": [
+            "content_fn_intro_0",
+            "content_fn_intro_1"
+          ]
+        }
+      }
+    },
+    "section_fn_artwork": {
+      "row_fn_artwork": {
+        "columns": {
+          "column_fn_artwork": [
+            "content_fn_artwork_0"
+          ]
+        }
+      }
+    },
+    "section_fn_work": {
+      "row_fn_work": {
+        "columns": {
+          "column_fn_work": [
+            "content_fn_work_0",
+            "content_fn_work_1",
+            "content_fn_work_2",
+            "content_fn_work_3",
+            "content_fn_work_4",
+            "content_fn_work_5",
+            "content_fn_work_6",
+            "content_fn_work_7",
+            "content_fn_work_8",
+            "content_fn_work_9",
+            "content_fn_work_10",
+            "content_fn_work_11",
+            "content_fn_work_12",
+            "content_fn_work_13",
+            "content_fn_work_14",
+            "content_fn_work_15",
+            "content_fn_work_16",
+            "content_fn_work_17",
+            "content_fn_work_18",
+            "content_fn_work_19",
+            "content_fn_work_20",
+            "content_fn_work_21",
+            "content_fn_work_22"
+          ]
+        }
+      }
+    },
+    "section_fn_evidence": {
+      "row_fn_evidence": {
+        "columns": {
+          "column_fn_evidence": [
+            "content_fn_evidence_0",
+            "content_fn_evidence_1",
+            "content_fn_evidence_2"
+          ]
+        }
+      }
+    },
+    "section_fn_reader": {
+      "row_fn_reader": {
+        "columns": {
+          "column_fn_reader": [
+            "content_fn_reader_0"
+          ]
+        }
+      }
+    }
+  },
+  "images": [],
+  "branding": [],
+  "unpublished_changes": false,
+  "section_fn_categories": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "60px",
+        "padding-bottom": "24px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_fn_categories": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_categories_0": {
+    "module": "code",
+    "content": {
+      "xl": "<style>/* Native text modules, shared class-based reading styles. No blog-template routing. */\n#content-holder .native-case-header smp-container {max-width:1170px;margin-inline:auto;}\n#content-holder .native-case-reading smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .native-case-header .is-content h1 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(36px,5.625vw,72px)!important;line-height:1.13889!important;text-align:center;margin:0!important;}\n#content-holder .native-case-reading .is-content h2 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(28px,2.8125vw,36px)!important;line-height:1.33333!important;margin:0!important;}\n#content-holder .native-case-reading .is-content p {font-family:'Gambetta-Variable',Georgia,serif!important;font-weight:400!important;font-size:18px!important;line-height:1.5556!important;margin:0!important;}\n#content-holder .native-case-header,#content-holder .native-case-reading {height:auto;min-height:0;}\n#content-holder .studio-module-facts smp-container,\n#content-holder .studio-module-reader smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .studio-module-facts .studio-public-facts,\n#content-holder .studio-module-reader .studio-reader-footer {margin:0 auto!important;}\n#content-holder .native-case-reading .is-content a {color:#000!important;text-decoration:none;}\n</style>"
+    },
+    "options": {
+      "label": "Styles"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_categories_1": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_project_categories]"
+    },
+    "options": {
+      "label": "Dynamic category links",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_title": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_fn_title": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_title_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h1 data-font=\"inter_bold\">Leic Aimhréidh</h1>"
+    },
+    "options": {
+      "block_element": "h1",
+      "min-font-size": 36,
+      "max-font-size": 72,
+      "fluid-font-size": 56.25,
+      "fluid-line-height": 113.889
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_byline": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-module-byline studio-pilot-layout"
+  },
+  "column_fn_byline": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_byline_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_publication_byline]"
+    },
+    "options": {
+      "label": "Author, date, reading time and shares",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_facts": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "24px",
+        "padding-bottom": "36px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "studio-module-facts studio-pilot-layout"
+  },
+  "column_fn_facts": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_facts_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_public_facts]"
+    },
+    "options": {
+      "label": "Publication facts",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_intro": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout"
+  },
+  "column_fn_intro": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_intro_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>The work</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_intro_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>A landscape of sound, shaped by the night sky above Galway. Fieldnotes turns a Connemara photograph into a living field of grayscale particles, with a wheeling constellation and a moon whose changing presence illuminates the land.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_artwork": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "48px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_fn_artwork": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_artwork_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_landscape_scene]"
+    },
+    "options": {
+      "label": "Live Fieldnotes artwork",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_work": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout"
+  },
+  "column_fn_work": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_work_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A familiar sky, always returning</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The starting point for this piece is a simple act of recognition: finding Cassiopeia above Galway. At roughly 53° north, the city sits beneath a sky in which the constellation’s five principal stars are circumpolar. They remain above the horizon throughout the year, available on clear nights even as their orientation changes. A W becomes an M; the pattern turns, yet remains recognisable. <a href=\"https://starlight.oato.inaf.it/welcome-to-starlight/explore/stardust-and-eternity/stardust-and-eternity-3-3-2/\">Read about circumpolar constellations.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_2": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>On November evenings, Cassiopeia climbs high in the northern sky, often approaching overhead as the evening progresses. Looking north after dark, its five bright stars offer a compact way into a much larger space. The Plough, or Big Dipper, lies on the other side of Polaris: as one pattern rises, the other descends. Their apparent wheel is a consequence of Earth’s rotation. <a href=\"https://earthsky.org/constellations/constellation-cassiopeia-the-queen-lady-of-the-chair-how-to-find-history-myth/\">Cassiopeia on autumn evenings.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_3": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Galway’s waterfront suggests a setting for that attention: Salthill Promenade or Nimmo’s Pier, with an open view beyond the city. The useful condition is a clear sky and a position away from direct street lighting. These are urban waterfront viewpoints, rather than designated dark-sky sites; the work draws on the experience of looking outward from the city, where cloud, artificial light and weather continually change what can be seen.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_4": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>From a photograph to a living field</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_5": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>An iPhone photograph supplies the original landscape composition. Its natural forms were separated in Photoshop and distilled into vector regions, each carrying a different part of the scene. The reconstruction replaces their surfaces with grayscale particles. Density, brightness and small ambient movements distinguish distant land, broad terrain, fine texture and highlights.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_6": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The aim is a landscape form of sound: a visual field with the pace, texture and variation of listening. The land holds its shape while its grain remains alive. Clouds travel together across it, alternately concealing and revealing the sky. Cassiopeia’s five brighter points provide recognition within that changing field.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_7": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>SVG regions as a language of behaviour</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_8": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The named SVG regions are the canonical construction method. They give each element a role: distant land keeps its outline, terrain carries fine grain, clouds move together on a shared compass bearing, and sky particles stay inside the horizon. Density, brightness and ambient movement can be directed independently, allowing the scene to develop as a story.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_9": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>A separate experiment reconstructed the photograph through an AI-generated particle image. It retained texture and recognisable scenery, but estimated boundaries offered less control over individual natural elements. The comparison confirmed the value of the manually prepared SVG regions for this work.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_10": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A moon made from a surface of particles</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_11": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The moon shares its construction with the encompassing particle orb in the Beta stage of Musica Universalis. Its particles inhabit a three-dimensional shell. When projected into the scene, that shell gathers visually at the edge, producing a boundary from many individual points rather than a drawn line. The orbit graphics and central circle of the original mark have been removed.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_12": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Ambient movement continues within the shell while the moon travels through the frame and changes apparent size. The eight lunar phases reveal different areas of the same particle form. Their sequence follows a roughly 29.5-day cycle, compressed for the artwork’s preview. The path, scale changes and accelerated sky are expressive choices rather than a date-specific astronomical simulation. <a href=\"https://science.nasa.gov/moon/moon-phases/\">NASA’s guide to lunar phases.</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_13": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Moonlight that changes the landscape</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_14": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Two authored settings define the landscape’s lighting: a dark state when the moon is outside the frame, and a bright state under a fully illuminated moon. The animation blends their regional brightness, density and ambient movement according to the moon’s illuminated phase and its visible presence inside the sky. As the moon emerges, the landscape gradually gains light; as it wanes or leaves the frame, that light recedes.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_15": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The unlit side of the moon remains visible. A second rendering of the same particle shell sits behind the light side, taking its grayscale brightness, density and ambient behaviour from the Eastern Headland region. Its boundary is formed by the accumulation of particles at the spherical surface. The two sides remain parts of one orb as the phases change.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_16": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Beyond the photographic frame</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_17": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The original image is 4:3. The widescreen presentation keeps the landscape’s original proportions and its top edge anchored, cropping the foreground from the bottom instead of stretching the image or extending its sides. At 16:9, the full width and upper three quarters of the original image remain visible. The land, clouds, stars and moon share the same uniform scale.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_18": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A private instrument for composing the scene</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_19": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The private particle landscape generator provides per-region controls, a shared cloud compass, lunar-phase and orbit controls, lighting-state previews and portable JSON settings. The public artwork presents the composed animation with a full-screen view. Both use the same SVG construction and preserve the original landscape proportions.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_20": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The current implementation is browser-based, using WebGL2 for the landscape particles and Canvas for the celestial layer. The sky wheel, moon orbit, apparent size and accelerated 29.53-day phase cycle are independent controls. They establish the work’s rhythm without requiring sound playback.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_21": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p><a href=\"https://expo.emgrafica.com/musica-universalis\">Explore Musica Universalis</a> · <a href=\"https://expo.emgrafica.com/iisa\">Explore IISA</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_work_22": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Artwork edition: Leic Aimhréidh (Lackavrea; rugged rock-slab) v1.0 · Published scene: Studio Landscape v1.2.1 · Generator: v0.2.0.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_evidence": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout"
+  },
+  "column_fn_evidence": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_evidence_0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Evidence and interpretation</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_evidence_1": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The work is an authored digital landscape based on a supplied photograph and named regions. Moonlight is an artistic blend between two designed states, rather than a physically based lighting simulation or a live astronomical forecast. The constellation’s arrangement is recognisable, while its animated pace and the moon’s orbit serve the composition.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_fn_evidence_2": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The maintained generator is currently tied to this scene and its ten region definitions. The prototype, exported settings and public animation demonstrate the method; a general-purpose SVG authoring product remains future development.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_fn_reader": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "6px",
+        "padding-bottom": "48px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "studio-module-reader studio-pilot-layout"
+  },
+  "column_fn_reader": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_fn_reader_0": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_reader_footer]"
+    },
+    "options": {
+      "label": "Topics, sharing and author",
+      "is_shortcode": "yes"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  }
+}

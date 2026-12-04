@@ -1,0 +1,22 @@
+{
+  "densityMode": "Seeded irregular particle noise",
+  "baselineParticles": 131040,
+  "reference": "Musica Universalis v1.18.3 gpu-evolution.js burst count",
+  "defaultMasterDensity": 1,
+  "defaultRegionDensity": 1,
+  "defaultParticleSize": 1,
+  "particleSizeRange": [
+    0.5,
+    2.5
+  ],
+  "masterDensityRange": [
+    0.1,
+    8
+  ],
+  "regionDensityRange": [
+    0.1,
+    4
+  ],
+  "combinedPerformanceLimit": 4000000,
+  "note": "No regular sampling lattice and no filled underlay in the default renderer."
+}

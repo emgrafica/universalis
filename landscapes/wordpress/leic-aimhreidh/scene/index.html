@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Leic Aimhréidh · A year in particles</title>
+  <script>
+    const options = new URLSearchParams(location.search);
+    if (options.has('embed')) document.documentElement.classList.add('embed');
+    if (options.get('from') === 'profile') document.documentElement.classList.add('profile');
+    if (options.get('from') === 'case') document.documentElement.classList.add('case');
+    if (options.has('embed') && window.parent !== window && ['profile', 'case'].includes(options.get('from'))) {
+      document.documentElement.classList.add('fullscreen-embed');
+    }
+  </script>
+  <link rel="stylesheet" href="../studio-theme.css?v=1.1.20">
+  <link rel="stylesheet" href="scene.css?v=1.1.25">
+  <script defer src="framing.js?v=1.1.25"></script>
+  <script defer src="mu-orb.js"></script>
+  <script type="module" src="scene.js?v=1.1.25"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Leic Aimhréidh</h1>
+      <div class="mast-links">
+        <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=53.49067%2C-9.54196" target="_blank" rel="noopener">53.49067° N, 9.54196° W</a>
+        <a href="https://expo.emgrafica.com/fieldnotes-1035">Fieldnotes</a>
+        <a href="https://expo.emgrafica.com/project/leic-aimhreidh-a-year-in-particles">A Year in Particles <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <figure class="stage">
+      <img class="poster" src="assets/poster.jpg" loading="lazy" alt="Clouds above sloping hills and a rocky Connemara foreground at Leic Aimhréidh">
+      <canvas class="landscape" aria-label="Seasonal particle landscape. In particle views, drag or use the arrow keys to rotate the particle volume. Home resets the view." tabindex="0"></canvas>
+      <figcaption class="stage-caption">
+        <span class="location">Leic Aimhréidh · Connemara, Ireland</span>
+        <strong id="season-readout">Spring</strong>
+      </figcaption>
+        <button id="artwork-audio" class="studio-action" type="button" aria-label="Audio response" title="Audio response" aria-expanded="false" aria-controls="artwork-audio-sources" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>
+          </svg>
+        </button>
+      <div id="artwork-audio-sources" hidden></div>
+      <p class="status" role="status">Developing the seasonal images…</p>
+    </figure>
+    <section class="console" aria-label="Artwork playback" inert>
+      <div class="playback">
+        <button id="play" class="studio-action" type="button" aria-label="Pause seasonal cycle" title="Pause seasonal cycle" data-playing>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path class="play-icon" d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>
+            <path class="pause-icon" d="M8 5v14M16 5v14" stroke-width="4"/>
+          </svg>
+        </button>
+        <button id="editor-toggle" class="studio-action" type="button" aria-label="Controls" title="Controls" aria-expanded="false" aria-controls="artwork-editor">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>
+          </svg>
+        </button>
+        <button id="artwork-fullscreen" class="studio-action" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path class="fullscreen-enter-icon" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>
+            <path class="fullscreen-exit-icon" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/>
+          </svg>
+        </button>
+        <div class="embed-links">
+          <a class="studio-action" href="https://expo.emgrafica.com/fieldnotes-1035" target="_top">Fieldnotes</a>
+          <a class="studio-action case-link" href="https://expo.emgrafica.com/project/leic-aimhreidh-a-year-in-particles" target="_top">A Year in Particles <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="seasonal-waveform">
+        <canvas aria-hidden="true"></canvas>
+        <label class="sr-only" for="phase">Position in the seasonal cycle</label>
+        <input id="phase" type="range" min="0" max="4" value="0" step="0.002">
+      </div>
+      <div class="season-markers" role="group" aria-label="Jump to a season">
+        <button type="button" data-season="0" aria-pressed="true">Spring</button>
+        <button type="button" data-season="1" aria-pressed="false">Summer</button>
+        <button type="button" data-season="2" aria-pressed="false">Autumn</button>
+        <button type="button" data-season="3" aria-pressed="false">Winter</button>
+      </div>
+      <div id="artwork-editor" class="editor-drawer" role="region" aria-label="Artwork controls" hidden>
+        <div class="orbit-view">
+          <canvas id="orbit" tabindex="0" role="slider" aria-label="Earth’s position around the Sun" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="Spring, March equinox" aria-describedby="orbit-hint"></canvas>
+          <span id="orbit-hint">Drag Earth to turn the year</span>
+        </div>
+        <div class="controls">
+          <div id="sunlight">36.5° noon sun · 12 h 00 m daylight</div>
+          <div class="view-controls">
+            <label>Artwork <select id="mode" class="studio-action">
+              <option value="cloud">Particle cloud</option>
+              <option value="depth">3D extrusion</option>
+              <option value="fit">Original image</option>
+              <option value="fill">Full screen art</option>
+              <option value="iisa">IISA particle cloud</option>
+            </select></label>
+          </div>
+          <div class="motion" role="group" aria-label="Motion">
+            <label><input id="ambient" type="checkbox" checked> Ambient flow</label>
+            <label>Strength <input id="strength" type="range" min="0" max="1.5" step="0.05" value=".65"></label>
+            <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+            <label><input id="rotate" type="checkbox"> Auto-rotate</label>
+            <button id="reset" class="studio-action" type="button">Reset view</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

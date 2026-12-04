@@ -1,0 +1,7 @@
+Studio Persistent SoundCloud 1.18.5
+
+Includes adaptive contrast, a one-line Gambetta logotype that reveals beside the interactive mark on hover or keyboard focus, reduced-motion support, and aligned footer/back-to-top positioning. Playback remains visitor-started and persistent.
+
+Reusable footer integration: add data-mu-footer-divider to the dividing line, and optionally a data-mu-footer-controls element to define the shared music/back-to-top centre. Native Semplice footer spacers remain supported.
+
+Install using WordPress > Plugins > Add Plugin > Upload Plugin. Existing installations: Replace current with uploaded. Existing site settings and artwork selections are retained.

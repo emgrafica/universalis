@@ -1,0 +1,32 @@
+html,body {margin:0;height:100%;background:#000}
+#studio-soundcloud#studio-soundcloud.cassiopeia-portfolio {
+  position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:16px!important;background:#000!important;border:0;border-radius:0;color:#fff;
+}
+#studio-soundcloud.cassiopeia-portfolio .ssc-top {justify-content:space-between}
+#studio-soundcloud.cassiopeia-portfolio h1 {margin:0;font:500 16px/1.3 Inter,Arial,sans-serif}
+#studio-soundcloud.cassiopeia-portfolio .ssc-cover {position:absolute;inset:0;margin:0}
+#studio-soundcloud.cassiopeia-portfolio .ssc-controls {justify-content:flex-end;margin-top:auto}
+#studio-soundcloud.cassiopeia-portfolio .mu-visual-notice {
+  position:absolute;bottom:72px;left:16px;z-index:5;
+}
+#studio-soundcloud.cassiopeia-portfolio .cassiopeia-fullscreen {min-width:30px;min-height:32px}
+#studio-soundcloud.cassiopeia-portfolio .cassiopeia-fullscreen[hidden],
+.cassiopeia-fullscreen[aria-pressed="false"] .cassiopeia-fullscreen-exit,
+.cassiopeia-fullscreen[aria-pressed="true"] .cassiopeia-fullscreen-enter {display:none}
+@media(max-width:600px){
+  #studio-soundcloud.cassiopeia-portfolio .ssc-controls {flex-wrap:wrap}
+}
+#studio-soundcloud > .cassiopeia-dust {
+  position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;
+}
+
+#studio-soundcloud.cassiopeia-beta-preview > :is(.ssc-top,.ssc-controls,.mu-evolution-timeline,.mu-visual-bar,.cassiopeia-dust) {
+  display:none!important;
+}
+
+#studio-soundcloud.cassiopeia-beta-preview .mu-large-logo .mu-orbit-planet {
+  fill:var(--mu-planet-colour,#202020);
+  stroke-width:0;
+}

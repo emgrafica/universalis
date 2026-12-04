@@ -1,0 +1,9 @@
+{
+  "reference": "Musica Universalis 1.18.3 Beta encompassing particle shell",
+  "source": "Live visuals.js helioTarget; original gpu-src/evolution-renderer.js formed-target ambient equations",
+  "adaptation": "Exact 131040 Fibonacci sphere homes, original radius 1.214375 and hash seeds. Original tangent-flow/noise equations ported to Canvas with the original camera distance 8. Surface-only population creates a projected limb; no central SVG or orbit lines, no independent rim or terminator particles. Density selects a stable shuffled subset for the smaller moon viewport, keeping 1px particles. Default ambient strength 3x for visibility at small scale; 1x matches source amplitude. Lunar illumination masks the existing particle surface.",
+  "phaseReference": "https://science.nasa.gov/moon/moon-phases/",
+  "lunarCycleDays": 29.53059,
+  "orbitAndSize": "Artistic, independently controlled ellipse and apparent size; not ephemeris data.",
+  "backend": "Canvas additive projection rather than Three.js/WebGPU. Small-size density scaling and the lunar mask are landscape adaptations."
+}

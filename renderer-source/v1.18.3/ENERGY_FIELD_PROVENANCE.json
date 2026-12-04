@@ -1,0 +1,12 @@
+{
+  "baseline": "v1.16.0-candidate",
+  "newResearch": false,
+  "histogramRecomputed": false,
+  "coreBankSamples": 65520,
+  "originalEligibleSamples": 53453,
+  "centralSupport": "Smooth density gate: no contribution at <=45 histogram visits; full weight at >=110. Soft central crop excludes the outer arch (|x|<0.75, -0.95<y<0.75); source positions and conditional orbit depth retained.",
+  "surroundingField": "The low-density arch is replaced by a deterministic soft-edged volume spanning a 3x3 core envelope. It covers the eight outer areas and blends through the centre, with bounded inward attraction. This is an artistic energy field, not additional mathematical orbit density.",
+  "totalRenderedParticles": 131040,
+  "coreFraction": 0.4,
+  "coreScale": 0.4
+}

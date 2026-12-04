@@ -1,0 +1,69 @@
+body.scene-only .preview-shell,
+.studio-landscape-audio-embed {position:relative}
+.landscape-audio {
+  position:absolute;z-index:4;right:12px;bottom:12px;width:auto;padding:0;
+  display:flex;justify-content:flex-end;color:#fff;
+  font:12px/1.4 Inter,system-ui,sans-serif;
+}
+.landscape-audio > div {
+  position:absolute;bottom:calc(100% + 6px);right:0;width:min(360px,calc(100vw - 24px));
+  box-sizing:border-box;padding:8px;background:#080808ed;border:1px solid #666;
+}
+.studio-landscape-audio-embed:not(:fullscreen):not(.studio-landscape-audio-immersive) > .landscape-audio {
+  bottom:auto;top:calc(var(--studio-landscape-image-height, 0px) - 46px);
+}
+.particle-landscape-caption {
+  position:absolute;z-index:2;bottom:12px;left:12px;pointer-events:none;color:#fff;
+  font:400 12px/1.4 Inter,system-ui,sans-serif;text-shadow:0 1px 3px #000;
+}
+.studio-landscape-audio-embed:not(:fullscreen):not(.studio-landscape-audio-immersive) > .particle-landscape-caption {
+  bottom:auto;top:calc(var(--studio-landscape-image-height, 0px) - 30px);
+}
+.landscape-audio[hidden], .landscape-audio [hidden] { display: none; }
+.landscape-audio > button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: inherit;
+  background: #080808a6;
+  border: 1px solid #444;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.landscape-audio > button :is(svg,img) { width: 18px; height: 18px; }
+.landscape-audio > button[aria-expanded=true],
+.landscape-audio :focus-visible { color: #fff; border-color: #b7b7b7; }
+.landscape-audio .mu-audio-sources { display: grid; gap: 7px; padding: 8px 0; max-width: 380px; }
+.landscape-audio .mu-audio-source { display: grid; grid-template-columns: 90px minmax(24px, 1fr) minmax(0, 1.4fr); gap: 8px; align-items: center; }
+.landscape-audio label { display: flex; justify-content: flex-start; align-items: center; gap: 5px; }
+.landscape-audio input, .landscape-audio meter { margin: 0; accent-color: #b7b7b7; }
+.landscape-audio :is(input[type=range],meter) { min-width: 0; width: 100%; }
+.landscape-audio p { margin: 0; }
+.landscape-audio p:empty { display: none; }
+
+:is(.studio-landscape-audio-embed:fullscreen,.studio-landscape-audio-immersive) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #080808;
+  color: #fff;
+}
+:is(.studio-landscape-audio-embed:fullscreen,.studio-landscape-audio-immersive) > iframe {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto !important;
+}
+
+.studio-landscape-audio-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body.scene-only #loading {background:#080808;color:#fff}

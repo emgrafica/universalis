@@ -1,0 +1,7 @@
+{
+  "method": "Depth Anything v2 small, local CPU; estimated single-image relative inverse depth",
+  "model_sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+  "source_sha256": "972118b413acc14721c46c6308f5eb7c7c03faea6cccb7bb56c51fc787a45968",
+  "isometric_references": "User-supplied left/right views retained as references, not fused into an asserted 3D scan",
+  "limitation": "Visible-surface relief only; no unseen surfaces reconstructed"
+}

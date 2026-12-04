@@ -1,0 +1,128 @@
+{
+  "width": 2000.0,
+  "height": 1500.0,
+  "source": "IMG_1035_layers.ai",
+  "sha256": "56cb65bff6ceefff8efca3bd870a004d539a438f1b2fc16b45e7ed36c0278eb6",
+  "groups": [
+    {
+      "id": "region-01",
+      "sourceIndex": 1,
+      "name": "Atmosphere / Cloud",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 125
+    },
+    {
+      "id": "region-02",
+      "sourceIndex": 2,
+      "name": "Atmosphere / Sky",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 207
+    },
+    {
+      "id": "region-03",
+      "sourceIndex": 3,
+      "name": "Eastern headland",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 3
+    },
+    {
+      "id": "region-04",
+      "sourceIndex": 4,
+      "name": "Western horizon",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 1
+    },
+    {
+      "id": "region-05",
+      "sourceIndex": 5,
+      "name": "Horizon channel",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 4
+    },
+    {
+      "id": "region-06",
+      "sourceIndex": 6,
+      "name": "Near headland",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 1
+    },
+    {
+      "id": "region-07",
+      "sourceIndex": 7,
+      "name": "Terrain / broad forms",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 3033
+    },
+    {
+      "id": "region-08",
+      "sourceIndex": 8,
+      "name": "Terrain / fine grain",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 6181
+    },
+    {
+      "id": "region-09",
+      "sourceIndex": 9,
+      "name": "Terrain / mineral texture",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 10492
+    },
+    {
+      "id": "region-10",
+      "sourceIndex": 10,
+      "name": "Terrain / highlights",
+      "nameSource": "supplied settings, 2026-11-01",
+      "subpaths": 5634
+    }
+  ],
+  "operators": {
+    "m": 25681,
+    "C": 251661,
+    "Y": 4610,
+    "y": 203,
+    "L": 2287,
+    "c": 1530,
+    "V": 963,
+    "v": 64,
+    "l": 216
+  },
+  "limitations": [
+    "Semantic path names are absent.",
+    "No original image or colour information.",
+    "Paths are unpainted (n), inferred as closed even-odd masks from xor metadata.",
+    "No curve simplification; original Bezier controls retained."
+  ],
+  "labelProvenance": "Names supplied in landscape-settings (2).json; original AI export contains no names.",
+  "canonicalOverrides": {
+    "sky_area": {
+      "sha256": "0f09a873771b990ce34bf8c2f3dcb73a4bd0674e8d5e9d1421700ed25c1362e7",
+      "nativeSize": [
+        2000,
+        748
+      ],
+      "placement": [
+        0,
+        0,
+        2000,
+        748
+      ],
+      "type": "SVG containing transparent PNG",
+      "role": "Canonical horizon, sky particles and star-overlay clipping"
+    },
+    "cloud_shapes": {
+      "sha256": "17cc3b232a2532b1b540425bb2f507153d5d58addee89ff14f28e492b6c8976c",
+      "nativeSize": [
+        1868,
+        1419
+      ],
+      "placement": [
+        0,
+        0,
+        2000,
+        748
+      ],
+      "type": "SVG containing transparent PNG",
+      "role": "Unified freely translating foreground cloud field; never clipped by sky"
+    }
+  }
+}

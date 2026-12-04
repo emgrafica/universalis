@@ -1,0 +1,1086 @@
+{
+  "order": {
+    "cover": [],
+    "section_0f5d567e7632": {
+      "row_9dd08b87801d": {
+        "columns": {
+          "column_f304d1e4ff9e": [
+            "content_cb59daad636f",
+            "content_34900c5aefa9"
+          ]
+        }
+      }
+    },
+    "section_3ce9c73aac42": {
+      "row_a6c00ec803e9": {
+        "columns": {
+          "column_62d623927f50": [
+            "content_47f73cdb9cc0"
+          ]
+        }
+      }
+    },
+    "section_5592220d9291": {
+      "row_f28c6b21e42d": {
+        "columns": {
+          "column_399547fa864f": [
+            "content_920308759523"
+          ]
+        }
+      }
+    },
+    "section_85f4b7b8a09c": {
+      "row_b8dedc1540ad": {
+        "columns": {
+          "column_7bf6bc1d4271": [
+            "content_be6fa6072f85"
+          ]
+        }
+      }
+    },
+    "section_dd22ef215385": {
+      "row_b6ed2d53f704": {
+        "columns": {
+          "column_3264717fc2e9": [
+            "content_43146bba5a18",
+            "content_mu_case_mark",
+            "content_36a0abf91407",
+            "content_dabed4ddd6b7",
+            "content_4abe677b16c6",
+            "content_3c2244a4fb0c",
+            "content_398aa898428c",
+            "content_30ec72304262",
+            "content_b7231b6982a5",
+            "content_b3a99b196520",
+            "content_937e07b75b41",
+            "content_9077b364de47",
+            "content_1f41e621f170",
+            "content_d898ed143180",
+            "content_9b5b319fcb05",
+            "content_c13decd5fe39",
+            "content_d669a323058c",
+            "content_949864d18a14",
+            "content_16773c01c089",
+            "content_6d19acfdc895",
+            "content_3b38d33a5d5c",
+            "content_a42d0b03dca5",
+            "content_mu_version"
+          ]
+        }
+      }
+    },
+    "section_71611cbb4206": {
+      "row_208d773d0441": {
+        "columns": {
+          "column_c50a3cf506d8": [
+            "content_06c921437876",
+            "content_ef409ef3b76e",
+            "content_9846812d7222"
+          ]
+        }
+      }
+    },
+    "section_6b1849382231": {
+      "row_db8b7c9fde65": {
+        "columns": {
+          "column_45a842c805d7": [
+            "content_0fe44f1e4015"
+          ]
+        }
+      }
+    }
+  },
+  "images": [],
+  "branding": [],
+  "unpublished_changes": false,
+  "section_0f5d567e7632": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "60px",
+        "padding-bottom": "24px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_f304d1e4ff9e": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_cb59daad636f": {
+    "module": "code",
+    "content": {
+      "xl": "<style>/* Native text modules, shared class-based reading styles. No blog-template routing. */\n#content-holder .native-case-header smp-container {max-width:1170px;margin-inline:auto;}\n#content-holder .native-case-reading smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .native-case-header .is-content h1 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(36px,5.625vw,72px)!important;line-height:1.13889!important;text-align:center;margin:0!important;}\n#content-holder .native-case-reading .is-content h2 {font-family:Inter,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(28px,2.8125vw,36px)!important;line-height:1.33333!important;margin:0!important;}\n#content-holder .native-case-reading .is-content p {font-family:'Gambetta-Variable',Georgia,serif!important;font-weight:400!important;font-size:18px!important;line-height:1.5556!important;margin:0!important;}\n#content-holder .native-case-header,#content-holder .native-case-reading {height:auto;min-height:0;}\n#content-holder .studio-module-facts smp-container,\n#content-holder .studio-module-reader smp-container {max-width:780px;margin-inline:auto;}\n#content-holder .studio-module-facts .studio-public-facts,\n#content-holder .studio-module-reader .studio-reader-footer {margin:0 auto!important;}\n#content-holder .native-case-reading .is-content a {color:#000!important;text-decoration:none;}\n</style>"
+    },
+    "options": {
+      "label": "Styles"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_34900c5aefa9": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_project_categories]"
+    },
+    "options": {
+      "is_shortcode": "yes",
+      "label": "Dynamic category links"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_3ce9c73aac42": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-pilot-layout"
+  },
+  "column_62d623927f50": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_47f73cdb9cc0": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h1 data-font=\"inter_bold\">Musica Universalis</h1>"
+    },
+    "options": {
+      "block_element": "h1",
+      "min-font-size": 36,
+      "max-font-size": 72,
+      "fluid-font-size": 56.25,
+      "fluid-line-height": 113.889
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_5592220d9291": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-header studio-module-byline studio-pilot-layout"
+  },
+  "column_399547fa864f": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_920308759523": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_publication_byline]"
+    },
+    "options": {
+      "is_shortcode": "yes",
+      "label": "Author, date, reading time and shares"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_85f4b7b8a09c": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "24px",
+        "padding-bottom": "36px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "studio-module-facts studio-pilot-layout"
+  },
+  "column_7bf6bc1d4271": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_be6fa6072f85": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_public_facts]"
+    },
+    "options": {
+      "is_shortcode": "yes",
+      "label": "Publication facts"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_6b1849382231": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "6px",
+        "padding-bottom": "48px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "studio-module-reader studio-pilot-layout"
+  },
+  "column_45a842c805d7": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_0fe44f1e4015": {
+    "module": "code",
+    "content": {
+      "xl": "[studio_reader_footer]"
+    },
+    "options": {
+      "is_shortcode": "yes",
+      "label": "Topics, sharing and author"
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "section_dd22ef215385": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout studio-pilot-layout"
+  },
+  "column_3264717fc2e9": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "section_71611cbb4206": {
+    "options": [],
+    "layout": {
+      "data-column-mode-sm": "single",
+      "data-column-mode-xs": "single"
+    },
+    "styles": {
+      "xl": {
+        "padding-top": "0px",
+        "padding-bottom": "0px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": "native-case-reading studio-pilot-layout studio-pilot-layout"
+  },
+  "column_c50a3cf506d8": {
+    "width": {
+      "xl": "12"
+    },
+    "options": [],
+    "layout": [],
+    "styles": {
+      "xl": []
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    }
+  },
+  "content_06c921437876": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2 class=\"wp-block-heading\">Evidence and interpretation</h2>"
+    },
+    "options": {
+      "block_element": "h2",
+      "min-font-size": 28,
+      "max-font-size": 36,
+      "fluid-font-size": 28.125,
+      "fluid-line-height": 133.333
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_ef409ef3b76e": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The working implementation uses SoundCloud and preserves its player during Semplice Single App Mode navigation. Other audio providers remain future integration work. A full document reload starts a new listening context.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_9846812d7222": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The case study accompanies the current prototype and specifications; future product capabilities are described as development aims.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_43146bba5a18": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>The work</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_36a0abf91407": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p class=\"studio-product-lead\">A continuous listening experience that connects sound, matter, consciousness and creative expression.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_dabed4ddd6b7": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Musica Universalis began with a practical problem: music embedded inside an individual page usually disappears when the visitor moves elsewhere. The project gives audio a persistent place in the website, with a player that remains available as content changes around it. Its visual world turns that continuity into an experience: particles disperse, gather and evolve while the listener explores.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_4abe677b16c6": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>One listening session across the website</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_3c2244a4fb0c": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The implementation keeps one SoundCloud widget and its iframe outside Semplice’s changing page container. Navigation within the site’s Single App Mode updates the content without replacing that audio owner. Opening or hiding the player, changing its size, switching visual phases and entering the full-window experience reuse the same instance. They do not deliberately pause, seek or reload the stream.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_398aa898428c": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>SoundCloud is the current integrated audio source, using its Widget API for transport, track information and playback progress. The architecture separates source control from the visual interface so additional cloud audio adapters can be developed. Other providers are not presented as connected in this release. A full browser reload or a destination that replaces the document starts a new listening context; uninterrupted playback is scoped to navigation that preserves the document.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_30ec72304262": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Five points of navigation</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_b7231b6982a5": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>A miniature Cassiopeia star map gives the experience its navigation. Five small glowing worlds are joined by a one-pixel white line. From left to right they move through Alpha (Chaos), Beta (Universe), Gamma (Gaia), Delta (Consciousness) and Epsilon (Mundi). The selected world carries a repeating wave, connecting the control visually to the studio’s orbital MU mark.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_b3a99b196520": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>These are artistic phases of universal evolution, rather than a scientific chronology. Alpha is an ambient field of particles. Beta gathers into the approved heliocentric orbital mark. Gamma uses the recursive Buddhabrot density form to suggest emergent order. Delta brings the particles into the Vitruvian human figure. Epsilon opens the world of images and human creativity. Each transition shares the same chaos-to-form construction.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_937e07b75b41": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Images as spatial material</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_9077b364de47": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Epsilon offers an original image view, a full-window artwork view, a dispersed particle cloud and an image-derived 3D extrusion. Visitors can choose a local PNG, JPEG or WebP as visual material; the file stays in their browser. Where a supplied depth map exists it supports the relief; otherwise the image-derived surface remains an approximation, not a recovered complete 3D object.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_1f41e621f170": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The IISA particle-cloud option replaces source-image colour with an ornithological material palette. Weighted colours and neighbouring hues become an angle- and motion-dependent sheen, rendered through a TSL material adapter. This brings the IISA colour framework into MU’s image experiments while retaining the object’s visual structure. Twenty avian profiles are available in the first release.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_d898ed143180": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Available without interrupting listening</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_9b5b319fcb05": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The player provides playback, previous and next track, stop and rewind, volume, a selectable track list and a waveform that can be hidden to reduce the controls’ height. Compact, expanded and full-screen presentations share the same session. Rotation and travel controls allow inspection of the spatial visuals; view reset restores the camera. Reduced-motion preferences simplify animated behaviour.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_c13decd5fe39": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The dedicated Musica Universalis page removes the portfolio grid and surrounding site interface. A white MU mark appears on black, opens its orbital paths and closes into its circular state. It then dissipates into Alpha’s particle field and reveals the listening controls. Audio begins with the visitor’s Play action.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_d669a323058c": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>Technical construction</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_949864d18a14": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>PHP connects the WordPress and Semplice page system, asset loading and the curated artwork metadata. JavaScript owns the persistent player, SoundCloud Widget API integration, interaction and visual state. Three.js supplies the spatial renderer; Three.js Shading Language (TSL) defines the GPU particle material and transformations. Motion drives the shared transition values and the original SVG orbital animation. The current renderer uses Three.js’s WebGL backend through its WebGPU-capable renderer for compatibility.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_16773c01c089": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>The interface and orbital mark use SVG and small browser-native controls. Raster artwork, depth images and precomputed density data are loaded as visual sources. GPU dependencies are bundled locally and loaded when the visual experience is opened. The interface is compact and customisable; the complete 3D renderer and source imagery have their own loading and device costs.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_6d19acfdc895": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<h2>A setting for sound and images</h2>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_3b38d33a5d5c": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>MU is designed as an integrated audio and visual experience for individual listening, public-space installations, online presentation and artistic or performance events. Its persistent playback and interchangeable visual sources provide a common foundation for those settings. Public playback or broadcasting still depends on the appropriate content permissions, provider terms and event setup.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_a42d0b03dca5": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p><a class=\"studio-product-cta\" href=\"/musica-universalis/\">Enter Musica Universalis</a> <a href=\"/iisa/\">Explore IISA</a></p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_mu_case_mark": {
+    "module": "code",
+    "content": {
+      "xl": "<figure class=\"mu-case-mark\" style=\"margin:0 0 32px\"><img src=\"/wp-content/plugins/studio-persistent-soundcloud/assets/mu-mark.svg\" width=\"150\" height=\"150\" alt=\"Musica Universalis mark in the Phasianus IISA palette\"></figure>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  },
+  "content_mu_version": {
+    "module": "fluidtext",
+    "content": {
+      "xl": "<p>Current implementation: MU v1.18.4.</p>"
+    },
+    "options": {
+      "block_element": "p",
+      "min-font-size": 18,
+      "max-font-size": 18,
+      "fluid-font-size": 18,
+      "fluid-line-height": 155.56
+    },
+    "styles": {
+      "xl": {
+        "margin-bottom": "30px"
+      }
+    },
+    "motions": {
+      "active": [],
+      "start": [],
+      "end": []
+    },
+    "classes": ""
+  }
+}

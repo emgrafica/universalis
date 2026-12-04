@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- studio-cassiopeia-base -->
+  <title>Cassiopeia · Emgrafica</title>
+  <link rel="stylesheet" href="../player.css?ver=1.19.26">
+  <link rel="stylesheet" href="viewer.css?ver=1.19.30">
+  <script defer src="../vendor/motion-14.6.0.js"></script>
+  <script defer src="../visual-journey.js?ver=1.19.26"></script>
+  <script defer src="../vitruvian-samples.js?ver=1.19.26"></script>
+  <script defer src="../iisa-profiles.js?ver=1.19.26"></script>
+  <script defer src="../orbit-launcher.js?ver=1.19.26"></script>
+  <script defer src="../audio-response.js?ver=1.19.26"></script>
+  <script defer src="../visuals.js?ver=1.19.30"></script>
+  <script defer src="viewer.js?ver=1.19.30"></script>
+</head>
+<body>
+  <main id="studio-soundcloud" class="ssc-expanded mu-page-player cassiopeia-portfolio" aria-label="Cassiopeia particle artworks">
+    <header class="ssc-top">
+      <h1>Cassiopeia</h1>
+    </header>
+    <div class="ssc-cover"><img class="ssc-cover-image" src="../assets/mu-mark.svg" alt=""></div>
+    <canvas class="cassiopeia-dust" aria-hidden="true"></canvas>
+    <div class="ssc-controls">
+      <div class="ssc-volume-group" role="group" aria-label="Artwork controls">
+        <button class="mu-audio-toggle" type="button" aria-label="Audio response" title="Audio response" aria-expanded="false" aria-controls="cassiopeia-audio-sources" hidden>
+          <img src="../assets/wave.svg" alt="" aria-hidden="true" width="17" height="17">
+        </button>
+        <button class="cassiopeia-fullscreen" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path class="cassiopeia-fullscreen-enter" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>
+            <path class="cassiopeia-fullscreen-exit" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="cassiopeia-audio-sources" hidden></div>
+    <noscript>Enable JavaScript to explore Cassiopeia.</noscript>
+  </main>
+</body>
+</html>

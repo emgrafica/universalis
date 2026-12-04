@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue particle preview</title>
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="/plugins/studio-tiso-homepage/runtime/iisa-material.js"></script>
+  <script defer src="/plugins/studio-tiso-homepage/runtime/profiles.js"></script>
+  <script defer src="/plugins/studio-tiso-homepage/runtime/objects.js"></script>
+  <script defer src="/plugins/studio-tiso-homepage/runtime/particles.js"></script>
+  <script defer src="/plugins/studio-tiso-iisa/runtime/bird-forms.js"></script>
+  <script defer src="/plugins/studio-tiso-iisa/runtime/bird-motion.js"></script>
+  <script defer src="/plugins/studio-tiso-iisa/runtime/bird-particles.js"></script>
+  <script defer src="catalogue-preview.js"></script>
+</head>
+<body class="catalogue">
+  <nav aria-label="Catalogue preview controls">
+    <label>Form <select id="form"></select></label>
+    <label><input id="assemble" type="checkbox" checked> <span id="assemble-label">Assemble form</span></label>
+  </nav>
+  <div id="stage" tabindex="0">
+    <span data-profile class="sr-only"></span>
+    <span data-status role="status">Preparing artwork…</span>
+  </div>
+</body>
+</html>

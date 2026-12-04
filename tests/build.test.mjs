@@ -38,3 +38,29 @@ test('a checkout builds the player and its visualisers without WordPress or a me
     'landscapes/viewers/bearna-1043/dist/index.html',
   ]) assert.ok(existsSync(join(target, art)), art);
 });
+
+test('the iOS target bundles the renderer with the native bridge and no third-party catalogue', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'universalis-ios-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const target = join(temp, 'Web');
+  await build({ output: target, target: 'ios' });
+  const read = path => readFile(join(target, path), 'utf8');
+  const page = await read('index.html');
+  assert.match(page, /<body class="mu-standalone mu-native">/);
+  assert.match(page, /viewport-fit=cover/);
+  for (const match of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (!match[1].startsWith('#')) assert.ok(existsSync(join(target, match[1])), match[1]);
+  }
+  assert.ok(!existsSync(join(target, 'artwork-catalogue.json')));
+  assert.ok(!existsSync(join(target, 'tools')));
+  const host = await read('app/standalone.js');
+  assert.doesNotThrow(() => new vm.Script(host));
+  assert.ok(!host.includes('tools/'));
+  for (const study of ['app/musica-universalis-case-study.html', 'app/cassiopeia-case-study.html']) {
+    assert.doesNotMatch(await read(study), /<p>By /);
+  }
+  const artwork = { seconds: 30, rotate: false, images: [{ id: 27992, url: 'https://www.artic.edu/iiif/2/x/full/843,/0/default.jpg' }] };
+  const sandbox = { window: { UniversalisNativeConfig: { artwork } } };
+  vm.runInNewContext(await read('settings.js'), sandbox);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.window.StudioSoundCloudConfig.artwork)), artwork);
+});

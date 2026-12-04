@@ -33,6 +33,10 @@ The listening room opens with the original introduction. Close the listening roo
 
 `renderer-source/v1.18.3/` contains the newest editable GPU renderer source recovered from the original publication archive. The live renderer includes subsequent changes and runs from the shipped `gpu-evolution.js` bundle. Rebuilding the exact live bundle from equivalent unbundled source has not been verified. See the [renderer source notes](renderer-source/README.md) for scope.
 
+## iPhone and iPad app
+
+`ios/` holds the Universalis app. `npm run build:ios` builds the renderer bundle it hosts, adding a native bridge (`app/native-bridge.js`) and leaving out the SoundCloud player and the third-party catalogue. See the [iOS README](ios/README.md) for building, and [docs/ios-app.md](docs/ios-app.md) for the product, licensing and music-service decisions.
+
 ## Validation
 
 Run `npm test` to check a clean standalone build with no WordPress or media import. Run `npm run build` to produce the static site.

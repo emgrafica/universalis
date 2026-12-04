@@ -1,0 +1,39 @@
+/* Universalis iOS host. The app supplies navigation, audio sources and playback
+   controls natively, so the SoundCloud transport and web navigation are hidden. */
+.mu-native {
+  background: #000;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.mu-native .mu-site-header,
+.mu-native .mu-standalone-fullscreen,
+.mu-native .mu-companion-controls button[title="Full screen"],
+.mu-native #studio-soundcloud .ssc-drag,
+.mu-native #studio-soundcloud .ssc-sizes,
+.mu-native #studio-soundcloud .ssc-close,
+.mu-native #studio-soundcloud .ssc-window-divider,
+.mu-native #studio-soundcloud .ssc-mini-title,
+.mu-native #studio-soundcloud .mu-provider,
+.mu-native #studio-soundcloud .ssc-transport,
+.mu-native #studio-soundcloud .ssc-track,
+.mu-native #studio-soundcloud .ssc-toggle-tracks,
+.mu-native #studio-soundcloud .ssc-toggle-waveform,
+.mu-native #studio-soundcloud .ssc-mute,
+.mu-native #studio-soundcloud .ssc-volume,
+.mu-native #studio-soundcloud .mu-audio-toggle,
+.mu-native #studio-soundcloud .mu-camera-toggle,
+.mu-native #studio-soundcloud .ssc-bottom,
+.mu-native #studio-soundcloud .ssc-waveform,
+.mu-native #studio-soundcloud .ssc-playlist,
+.mu-native #studio-soundcloud .ssc-embed {
+  display: none !important;
+}
+
+.mu-native .mu-standalone-article {
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(96px, env(safe-area-inset-bottom));
+}

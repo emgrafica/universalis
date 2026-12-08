@@ -447,7 +447,7 @@
           : 'The whole programme plays free, like a radio station. If you subscribe to Apple Music, sign in to hear its tracks in full.'}</p>
         <ul class="mu-sources-list">${services.map(service => {
           const [state, action] = service === 'apple' ? appleRow() : [ACCESS[service], ''];
-          return `<li data-service="${service}"><span class="mu-source-icon">${icon(service)}</span><span><strong>${SERVICE_NAMES[service]}</strong><br><span class="mu-sources-state">${state}</span></span>${action}</li>`;
+          return `<li data-service="${service}"><span class="mu-source-icon">${icon(service)}</span><span class="mu-sources-text"><strong>${SERVICE_NAMES[service]}</strong><span class="mu-sources-state">${state}</span>${action}</span></li>`;
         }).join('')}</ul>`;
     }
 

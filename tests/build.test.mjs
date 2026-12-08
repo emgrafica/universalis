@@ -77,6 +77,7 @@ test('the website embed carries the original player, patched to take tracks from
   assert.match(player, /widget=MQ\?MQ\.widget\(iframe\):window\.SC\.Widget\(iframe\)/);
   assert.match(player, /const accent=config\.accent\|\|/);
   assert.match(await read('plugin/waveform.js'), /sound\.waveform_samples/);
+  assert.match(await read('mu.js'), /const BUILD = '[0-9a-f]{12}';/);
   // The plugin itself is untouched.
   assert.doesNotMatch(await readFile(new URL('../plugins/studio-persistent-soundcloud/player.js', import.meta.url), 'utf8'), /MUQueue/);
 });

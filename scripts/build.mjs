@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -150,7 +151,14 @@ async function buildEmbed(output = resolve(root, 'site/mu')) {
   await rm(resolve(output, 'plugin/cassiopeia'), { recursive: true, force: true });
   await applyQueuePatches(resolve(output, 'plugin'));
   for (const file of ['mu-queue.js', 'mu-queue.css', 'mu-embed.css']) await cp(resolve(root, 'app', file), resolve(output, file));
-  await cp(resolve(root, 'app/mu-embed.js'), resolve(output, 'mu.js'));
+  // The loader names this build in its asset addresses, so a release reaches browsers at once.
+  const hash = createHash('sha256');
+  for (const file of ['mu-queue.js', 'mu-queue.css', 'mu-embed.css', 'plugin/player.js', 'plugin/waveform.js', 'plugin/playlist.js']) {
+    hash.update(await readFile(resolve(output, file)));
+  }
+  const loader = await readFile(resolve(root, 'app/mu-embed.js'), 'utf8');
+  if (!loader.includes("'__MU_BUILD__'")) throw Error('Embed loader has no build marker');
+  await writeFile(resolve(output, 'mu.js'), loader.replace("'__MU_BUILD__'", `'${hash.digest('hex').slice(0, 12)}'`));
   return { output, artworkCount: 0, imported: 0 };
 }
 

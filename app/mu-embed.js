@@ -17,6 +17,9 @@
   const base = new URL('.', script.src);
   const api = new URL('/', base);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Set by the build: each release gets new addresses, so browsers fetch it at once.
+  const BUILD = '__MU_BUILD__';
+  const asset = path => { const url = new URL(path, base); url.searchParams.set('v', BUILD); return url.href; };
 
   const PLUGIN_SCRIPTS = ['vendor/motion-14.6.0.js', 'waveform.js', 'camera-particles.js', 'audio-response.js', 'playlist.js',
     'presentation.js', 'ambience.js', 'visual-journey.js', 'vitruvian-samples.js', 'iisa-profiles.js', 'orbit-launcher.js', 'visuals.js'];
@@ -174,14 +177,14 @@
       artwork: { seconds: 20, rotate: true, ...(config.artwork || {}) },
     };
     if (config.accent) document.documentElement.style.setProperty('--mu-gallery-accent', config.accent);
-    addStyle(new URL('plugin/player.css', base).href);
-    addStyle(new URL('mu-queue.css', base).href);
-    addStyle(new URL('mu-embed.css', base).href);
+    addStyle(asset('plugin/player.css'));
+    addStyle(asset('mu-queue.css'));
+    addStyle(asset('mu-embed.css'));
     document.body.append(back);
-    for (const file of PLUGIN_SCRIPTS) await addScript(new URL('plugin/' + file, base).href);
-    await addScript(new URL('mu-queue.js', base).href);
-    await addScript(new URL('plugin/player.js', base).href);
-    await addScript(new URL('plugin/experience.js', base).href);
+    for (const file of PLUGIN_SCRIPTS) await addScript(asset('plugin/' + file));
+    await addScript(asset('mu-queue.js'));
+    await addScript(asset('plugin/player.js'));
+    await addScript(asset('plugin/experience.js'));
     const launcher = player()?.getLauncher?.();
     launcher?.setAttribute('data-mu-persist', '');
     document.documentElement.classList.add('mu-embedded');

@@ -169,7 +169,8 @@
       playlist: config.queue[0].url,
       profile: config.profile || location.origin + '/',
       launcherLabel: config.launcherLabel || 'Musica Universalis',
-      musicKitTokenUrl: config.musicKit ? new URL('/api/musickit/token', api).href : '',
+      // Asked for whenever the queue has Apple Music; the server answers 404 if it isn't connected.
+      musicKitTokenUrl: config.musicKit === false ? '' : new URL('/api/musickit/token', api).href,
       artwork: { seconds: 20, rotate: true, ...(config.artwork || {}) },
     };
     if (config.accent) document.documentElement.style.setProperty('--mu-gallery-accent', config.accent);

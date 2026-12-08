@@ -18,6 +18,21 @@
   });
   const SERVICE_NAMES = { soundcloud: 'SoundCloud', apple: 'Apple Music', bandcamp: 'Bandcamp', file: 'Your music', video: 'Your video' };
   const FILE_SAMPLES_LIMIT = 60 * 1048576;
+  // Small, generic source marks for the tracklist (not the services' logos).
+  const ICONS = {
+    soundcloud: '<path d="M7 18h10.5a3.5 3.5 0 0 0 .4-6.98A6 6 0 0 0 6.3 9.6 4.2 4.2 0 0 0 7 18Z"/>',
+    apple: '<path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+    bandcamp: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M10 17v-5l4-1v4"/>',
+    video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+  };
+  const icon = service => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[service] || ICONS.file}</svg>`;
+  const ACCESS = {
+    soundcloud: 'Free · no sign-in needed',
+    bandcamp: 'Free · plays in Bandcamp’s own player',
+    file: 'Free · from this site',
+    video: 'Free · from this site',
+  };
 
   const parseUrl = value => { try { return new URL(String(value), location.href); } catch { return null; } };
 
@@ -246,7 +261,7 @@
       media.addEventListener('seeked', () => emit(Events.SEEK, { currentPosition: media.currentTime * 1000 }));
       media.addEventListener('ended', () => { setPlaying(false); advance(); });
       media.addEventListener('error', () => emit(Events.ERROR, { message: 'This file could not be played.' }));
-      stage.append(media);
+      if (entry.service === 'video') showInline(media); else stage.append(media);
       void samplesFor(entry);
       if (autoplay) media.play().catch(() => setPlaying(false));
     }
@@ -259,10 +274,41 @@
       external.allow = 'autoplay *; encrypted-media *; clipboard-write';
       external.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
       external.src = entry.url;
-      stage.append(external);
-      hint.textContent = 'Press play in the ' + SERVICE_NAMES[entry.service] + ' player. Use Next to move on.';
-      hint.hidden = false;
+      showInline(external, 'Press play in the ' + SERVICE_NAMES[entry.service] + ' player. Next moves on.');
     }
+
+    // Apple Music and Bandcamp players, and uploaded video, open inside their own track row.
+    let inline = null;
+    function showInline(node, message = '') {
+      inline = document.createElement('div');
+      inline.className = 'mu-queue-inline';
+      hint = document.createElement('p');
+      hint.className = 'mu-queue-hint';
+      hint.setAttribute('role', 'status');
+      hint.textContent = message;
+      hint.hidden = !message;
+      inline.append(hint, node);
+      placeInline();
+      // Make sure the row is on screen: open the tracklist if it's closed.
+      const toggle = rootOf()?.querySelector('.ssc-toggle-tracks');
+      if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+    }
+    function placeInline() {
+      if (!inline) return;
+      const row = rootOf()?.querySelectorAll('.ssc-track-list > li')[index];
+      if (row && inline.parentNode !== row) {
+        row.append(inline);
+        // Scroll the tracklist only, never the page or the room, to bring the row into view.
+        requestAnimationFrame(() => {
+          const box = row.closest('.ssc-playlist');
+          if (!box) return;
+          const offset = row.getBoundingClientRect().top - box.getBoundingClientRect().top;
+          box.scrollTo({ top: box.scrollTop + offset - 8, behavior: 'smooth' });
+        });
+      }
+      else if (!row && inline.parentNode !== stage) stage.append(inline);
+    }
+    const rootOf = () => stage?.closest('#studio-soundcloud');
     // A cross-origin player can't report playback. Focus moving into it is the listener
     // pressing its controls, which is the closest honest signal there is.
     addEventListener('blur', () => {
@@ -277,6 +323,7 @@
     // Music hear full tracks; everyone else hears Apple's previews. Without a token, Apple
     // Music falls back to its embedded player above.
     let musicKitReady = null;
+    let musicKitInstance = null;
     const MK_STATE = { playing: 2, paused: 3, stopped: 4, ended: 5, completed: 10 };
     function loadMusicKit() {
       if (window.MusicKit?.configure) return Promise.resolve();
@@ -299,6 +346,8 @@
         await loadMusicKit();
         await window.MusicKit.configure({ developerToken: token, app: { name: 'Universalis', build: '1.0.0' } });
         const music = window.MusicKit.getInstance();
+        musicKitInstance = music;
+        music.addEventListener('authorizationStatusDidChange', () => renderSources());
         const states = window.MusicKit.PlaybackStates || MK_STATE;
         music.addEventListener('playbackStateDidChange', ({ state }) => {
           if (current()?.mk !== true) return;
@@ -352,18 +401,72 @@
       try {
         await music.setQueue({ song: entry.songId, startPlaying: autoplay });
       } catch { emit(Events.ERROR, { message: 'Apple Music could not play this track.' }); return; }
+      renderSources();
       if (!music.isAuthorized) {
-        hint.innerHTML = '';
-        hint.append('Apple Music preview. ');
-        const signIn = document.createElement('button');
-        signIn.type = 'button';
-        signIn.className = 'mu-queue-signin';
-        signIn.textContent = 'Sign in to Apple Music for full tracks';
-        signIn.addEventListener('click', () => music.authorize().then(() => { hint.hidden = true; stage.closest('#studio-soundcloud')?.classList.remove('mu-queue-card'); if (current() === entry) void playApple(entry, true); }).catch(() => {}));
-        hint.append(signIn);
-        hint.hidden = false;
-        stage.closest('#studio-soundcloud')?.classList.add('mu-queue-card');
+        const status = rootOf()?.querySelector('.ssc-status');
+        setTimeout(() => { if (status && current() === entry) status.textContent = 'Apple Music preview. Sign in to Apple Music in the tracklist for full tracks.'; }, 1200);
       }
+    }
+
+    // ---------- Sources: listening free, or signed in ----------
+    let sourcesPanel = null;
+    function renderSources() {
+      const host = rootOf()?.querySelector('.ssc-playlist');
+      if (!host) return;
+      if (!sourcesPanel) {
+        sourcesPanel = document.createElement('div');
+        sourcesPanel.className = 'mu-sources';
+        sourcesPanel.addEventListener('click', event => {
+          const action = event.target.closest('[data-mu-action]')?.dataset.muAction;
+          if (!action) return;
+          void musicKitReady?.then(async music => {
+            if (!music) return;
+            try {
+              if (action === 'apple-sign-in') await music.authorize();
+              else await music.unauthorize();
+            } catch { /* The listener closed Apple's window. */ }
+            music.previewOnly = !music.isAuthorized;
+            renderSources();
+            if (current()?.mk) void playApple(current(), playing);
+          });
+        });
+      }
+      if (sourcesPanel.parentNode !== host) host.prepend(sourcesPanel);
+      const services = [...new Set(entries.map(e => e.service))];
+      const music = musicKitInstance;
+      const appleRow = () => {
+        if (!music) return ['Previews · subscribers sign in inside Apple Music’s player', ''];
+        if (music.isAuthorized) return ['Full tracks · signed in', '<button type="button" class="mu-sources-action" data-mu-action="apple-sign-out">Sign out</button>'];
+        return ['30-second previews', '<button type="button" class="mu-sources-action mu-sources-primary" data-mu-action="apple-sign-in">Sign in for full tracks</button>'];
+      };
+      const signedIn = Boolean(music?.isAuthorized);
+      sourcesPanel.innerHTML = `
+        <p class="mu-sources-title">${signedIn ? 'Listening with your Apple Music' : 'Listening free'}</p>
+        <p class="mu-sources-note">${signedIn
+          ? 'Apple Music tracks play in full with your subscription. Everything else plays free.'
+          : 'The whole programme plays free, like a radio station. If you subscribe to Apple Music, sign in to hear its tracks in full.'}</p>
+        <ul class="mu-sources-list">${services.map(service => {
+          const [state, action] = service === 'apple' ? appleRow() : [ACCESS[service], ''];
+          return `<li data-service="${service}"><span class="mu-source-icon">${icon(service)}</span><span><strong>${SERVICE_NAMES[service]}</strong><br><span class="mu-sources-state">${state}</span></span>${action}</li>`;
+        }).join('')}</ul>`;
+    }
+
+    // Each track row is marked with its source.
+    function decorateRows() {
+      const rows = rootOf()?.querySelectorAll('.ssc-track-list > li') || [];
+      rows.forEach((row, i) => {
+        const entry = entries[i];
+        if (!entry || row.dataset.service === entry.service) return;
+        row.dataset.service = entry.service;
+        const button = row.querySelector('.ssc-track-select');
+        if (!button) return;
+        const mark = document.createElement('span');
+        mark.className = 'mu-source-icon';
+        mark.title = SERVICE_NAMES[entry.service];
+        mark.innerHTML = icon(entry.service) + `<span class="mu-visually-hidden">${SERVICE_NAMES[entry.service]}: </span>`;
+        (button.querySelector('.ssc-track-artwork') || button.firstChild)?.after(mark);
+      });
+      placeInline();
     }
 
     // ---------- Selection ----------
@@ -375,7 +478,8 @@
       media = null;
       external?.remove();
       external = null;
-      if (hint) hint.hidden = true;
+      inline?.remove();
+      inline = null;
       setPlaying(false);
     }
 
@@ -385,12 +489,8 @@
       const entry = current();
       stopCurrent();
       stage.dataset.service = entry.service;
-      const root = stage.closest('#studio-soundcloud');
-      root?.classList.toggle('mu-queue-card', (external_(entry) && !entry.mk) || entry.service === 'video');
-      if (root) {
-        root.dataset.muQueueService = entry.service;
-        for (const node of root.querySelectorAll('.ssc-brand .mu-provider')) node.textContent = ' · ' + SERVICE_NAMES[entry.service];
-      }
+      const root = rootOf();
+      if (root) root.dataset.muQueueService = entry.service;
       if (entry.service === 'soundcloud') void playSoundCloud(entry, autoplay).catch(() => emit(Events.ERROR, { message: 'SoundCloud is unavailable.' }));
       else if (entry.service === 'file' || entry.service === 'video') playFile(entry, autoplay);
       else if (entry.mk) void playApple(entry, autoplay);
@@ -431,7 +531,7 @@
           });
         }
         else if (media) media.play().catch(() => {});
-        else if (external) {
+        else if (external && hint) {
           hint.hidden = false;
           hint.classList.remove('mu-queue-flash');
           void hint.offsetWidth;
@@ -478,14 +578,14 @@
       widget(placeholder) {
         stage = document.createElement('div');
         stage.className = 'mu-queue-stage';
-        hint = document.createElement('p');
-        hint.className = 'mu-queue-hint';
-        hint.hidden = true;
-        hint.setAttribute('role', 'status');
-        stage.append(hint);
         placeholder.append(stage);
-        const root = stage.closest('#studio-soundcloud');
-        if (root && entries[0]) for (const node of root.querySelectorAll('.ssc-brand .mu-provider')) node.textContent = ' · ' + SERVICE_NAMES[entries[0].service];
+        const root = rootOf();
+        if (root) {
+          // Sources are shown per track; the header carries only the MU wordmark.
+          root.dataset.muQueue = '';
+          const list = root.querySelector('.ssc-playlist');
+          if (list) new MutationObserver(decorateRows).observe(list, { childList: true, subtree: true });
+        }
         const start = Promise.all([
           groups.length ? soundCloud().then(() => expandSoundCloud()).catch(() => { entries = entries.filter(e => e.service !== 'soundcloud'); }) : null,
           entries.some(e => e.service === 'apple') ? expandApple() : null,
@@ -495,6 +595,7 @@
           ready = true;
           select(0, false);
           emit(Events.READY);
+          renderSources();
         });
         return widget;
       },
@@ -503,6 +604,11 @@
       provider() { return SERVICE_NAMES[current()?.service] || 'SoundCloud'; },
     };
   }
+
+  // With a queue, the header shows the MU wordmark alone from the start.
+  addEventListener('mu-player-ready', () => {
+    if (window.MUQueue?.active && window.StudioSoundCloudPlayer?.element) window.StudioSoundCloudPlayer.element.dataset.muQueue = '';
+  }, { once: true });
 
   const configured = window.StudioSoundCloudConfig?.queue;
   window.MUQueue = Object.freeze({

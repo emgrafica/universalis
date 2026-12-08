@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, verify } from 'node:crypto';
-import { createMusicKit } from '../server/musickit.mjs';
+import { createMusicKit, normalisePrivateKey } from '../server/musickit.mjs';
 
 test('MusicKit developer tokens are ES256 JWTs from the team key, cached until near expiry', () => {
   const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
@@ -21,4 +21,14 @@ test('MusicKit developer tokens are ES256 JWTs from the team key, cached until n
   now += 10 * 3600e3;
   assert.notEqual(kit.token().token, token);
   assert.equal(createMusicKit({ teamId: '', keyId: '', privateKey: '' }), null);
+});
+
+test('the MusicKit key is read however it was pasted', () => {
+  const { privateKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
+  const pem = privateKey.export({ type: 'pkcs8', format: 'pem' });
+  const body = pem.replace(/-----[A-Z ]+-----/g, '').replace(/\s/g, '');
+  for (const pasted of [pem, pem.replace(/\n/g, '\\n'), pem.replace(/\n/g, ' '), `"${pem}"`, body]) {
+    assert.ok(createMusicKit({ teamId: 'T', keyId: 'K', privateKey: pasted }).token().token, pasted.slice(0, 40));
+  }
+  assert.equal(normalisePrivateKey(body), pem);
 });

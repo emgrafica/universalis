@@ -2,7 +2,7 @@
 // No dependencies: node:http, node:crypto and node:sqlite (Node 22.13+).
 import { createServer as createHttpServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, readFileSync } from 'node:fs';
 import { mkdir, readFile, rename, rm, stat, unlink } from 'node:fs/promises';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -49,7 +49,9 @@ export function configFromEnvironment(env = process.env) {
     appleServicesId: env.APPLE_SERVICES_ID || '',
     appleBundleId: env.APPLE_BUNDLE_ID || 'studio.emgrafica.universalis',
     controller: env.DATA_CONTROLLER || '',
-    musicKit: { teamId: env.APPLE_MUSIC_TEAM_ID || '', keyId: env.APPLE_MUSIC_KEY_ID || '', privateKey: env.APPLE_MUSIC_PRIVATE_KEY || '' },
+    musicKit: { teamId: env.APPLE_MUSIC_TEAM_ID || '', keyId: env.APPLE_MUSIC_KEY_ID || '',
+      // The key itself, or (handy locally) the path to the downloaded .p8 file.
+      privateKey: env.APPLE_MUSIC_PRIVATE_KEY || (env.APPLE_MUSIC_PRIVATE_KEY_FILE ? readFileSync(env.APPLE_MUSIC_PRIVATE_KEY_FILE.replace(/^~(?=\/)/, process.env.HOME || '~'), 'utf8') : '') },
     production: env.NODE_ENV === 'production',
   };
   if (config.production) {

@@ -4,11 +4,22 @@ import { createPrivateKey, sign } from 'node:crypto';
 
 const base64url = value => Buffer.from(value).toString('base64url');
 
+/**
+ * Rebuilds the .p8 key however it was pasted: with its line breaks, with literal \n,
+ * on one line, in quotes, or as the bare base64 body without the BEGIN and END lines.
+ */
+export function normalisePrivateKey(text) {
+  const body = String(text)
+    .replace(/\\n/g, '\n')
+    .replace(/-----(BEGIN|END)[A-Z ]*-----/g, '')
+    .replace(/["'\s]/g, '');
+  if (!body) throw Error('The MusicKit key is empty');
+  return `-----BEGIN PRIVATE KEY-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END PRIVATE KEY-----\n`;
+}
+
 export function createMusicKit({ teamId, keyId, privateKey, now = () => Date.now() }) {
   if (!teamId || !keyId || !privateKey) return null;
-  // Railway variables may hold the .p8 with literal \n sequences instead of line breaks.
-  const pem = privateKey.includes('\\n') ? privateKey.replace(/\\n/g, '\n') : privateKey;
-  const key = createPrivateKey(pem);
+  const key = createPrivateKey(normalisePrivateKey(privateKey));
   let cached = null;
   return {
     token() {

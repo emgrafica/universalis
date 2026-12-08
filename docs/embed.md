@@ -34,7 +34,8 @@ Set three variables on the server (Railway → Variables, or a local `.env` file
 
 - `APPLE_MUSIC_TEAM_ID`: the Apple Developer team ID
 - `APPLE_MUSIC_KEY_ID`: the ID of a key with Media Services (MusicKit) enabled
-- `APPLE_MUSIC_PRIVATE_KEY`: the contents of that key's `.p8` file
+- `APPLE_MUSIC_PRIVATE_KEY`: the contents of that key's `.p8` file, pasted any way (with or without line breaks)
+- or, instead, `APPLE_MUSIC_PRIVATE_KEY_FILE`: the path to the `.p8` file, which is easiest locally
 
 The server signs 12-hour developer tokens at `/api/musickit/token`. The key never reaches browsers.
 

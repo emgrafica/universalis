@@ -72,6 +72,7 @@ export function openDatabase(path) {
   }
 
   return {
+    raw: db,
     close: () => db.close(),
     userCount: () => statements.count.get().users,
 

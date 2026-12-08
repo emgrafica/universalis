@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, createHash, sign } from 'node:crypto';
 import { test, before, after } from 'node:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { build } from '../scripts/build.mjs';
 import { createServer } from '../server/server.mjs';
 import { resetAppleKeysForTests } from '../server/apple.mjs';
@@ -23,6 +26,16 @@ const fakeFetch = async (url, options = {}) => {
     mail.push(JSON.parse(options.body));
     return Response.json({ id: 'sent' });
   }
+  if (target.startsWith('https://commons.wikimedia.org/w/api.php')) {
+    const info = (licence, mime = 'image/jpeg') => ({ imageinfo: [{ url: 'https://upload.wikimedia.org/a.jpg', thumburl: 'https://upload.wikimedia.org/a-1280.jpg',
+      descriptionurl: 'https://commons.wikimedia.org/wiki/File:A.jpg', mime, extmetadata: { LicenseShortName: { value: licence },
+      Artist: { value: '<a href="x">Alphonse Mucha</a>' }, ObjectName: { value: 'Job' }, DateTimeOriginal: { value: '1896' } } }] });
+    return Response.json({ query: { pages: {
+      1: { title: 'File:A.jpg', index: 1, ...info('Public domain') },
+      2: { title: 'File:B.jpg', index: 2, ...info('All rights reserved') },
+      3: { title: 'File:C.jpg', index: 3, ...info('CC BY-SA 4.0') },
+    } } });
+  }
   if (target.startsWith('https://api.artic.edu/')) {
     return Response.json({ data: [
       { id: 27992, title: 'A Sunday on La Grande Jatte', artist_title: 'Georges Seurat', date_display: '1884–86',
@@ -33,19 +46,20 @@ const fakeFetch = async (url, options = {}) => {
   throw Error('Unexpected fetch ' + target);
 };
 
+const mediaTemp = mkdtempSync(join(tmpdir(), 'universalis-media-'));
 let server, base;
 before(async () => {
   await build({ target: 'play' });
   resetAppleKeysForTests();
   ({ server } = createServer({
     port: 0, publicUrl: 'http://localhost', databasePath: ':memory:', resendApiKey: 'test',
-    mailFrom: 'Universalis <hello@universalis.music>', appleServicesId: 'music.universalis.web',
+    mailFrom: 'Universalis <hello@universalis.music>', mediaDir: mediaTemp, appleServicesId: 'music.universalis.web',
     appleBundleId: 'studio.emgrafica.universalis', controller: 'Test Controller', production: false,
   }, { fetchImpl: fakeFetch, log: () => {} }));
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   base = `http://127.0.0.1:${server.address().port}`;
 });
-after(() => new Promise(done => server.close(done)));
+after(() => new Promise(done => server.close(done)).then(() => rmSync(mediaTemp, { recursive: true, force: true })));
 
 const get = (path, headers = {}) => fetch(base + path, { headers, redirect: 'manual' });
 const post = (path, form, headers = {}) => fetch(base + path, {
@@ -198,4 +212,79 @@ test('the persistent-player demo is public and allows only the three services’
     assert.equal((await get(page)).status, 200, page);
   }
   assert.equal((await get('/demo')).headers.get('location'), '/demo/');
+});
+
+test('seven demo galleries are public, themed and carry the persistent player', async () => {
+  const directory = await get('/galleries/');
+  assert.equal(directory.status, 200);
+  const list = await directory.text();
+  for (const theme of ['renaissance', 'victorian', 'nouveau', 'bauhaus', 'swiss', 'psychedelic', 'memphis']) assert.match(list, new RegExp(`swatch-${theme}`));
+  const home = await get('/g/maison-mucha/');
+  assert.equal(home.status, 200);
+  assert.match(home.headers.get('content-security-policy'), /frame-src https:\/\/w\.soundcloud\.com https:\/\/embed\.music\.apple\.com https:\/\/bandcamp\.com/);
+  const page = await home.text();
+  assert.match(page, /data-theme="nouveau"/);
+  assert.match(page, /universalis-player\.js" data-source="https:\/\/(music\.apple\.com|soundcloud\.com|bandcamp\.com)\//);
+  for (const service of ['SoundCloud', 'Apple Music', 'Bandcamp']) assert.match(page, new RegExp(`>${service}</button>`));
+  const collection = page.match(/href="(\/g\/maison-mucha\/c\/[\w-]+\/)"/)[1];
+  const works = await (await get(collection)).text();
+  const work = works.match(/href="(\/g\/maison-mucha\/w\/[\w-]+\/)"/)[1];
+  const detail = await (await get(work)).text();
+  assert.match(detail, /<dt>Licence<\/dt>/);
+  assert.equal((await get('/g/nope/')).status, 404);
+});
+
+test('managers create galleries, choose a theme, music and source, and upload their own music', async () => {
+  assert.equal((await get('/manage')).headers.get('location'), '/signin?next=/manage');
+  const { cookie } = await signInByEmail('curator@example.com');
+  const auth = { Cookie: cookie };
+  const created = await post('/manage/new', { name: 'Bauhaus Archive', theme: 'bauhaus' }, auth);
+  assert.equal(created.status, 303);
+  const editor = created.headers.get('location').split('?')[0];
+  assert.equal(editor, '/manage/bauhaus-archive');
+  assert.match(await (await get('/g/bauhaus-archive/')).text(), /data-theme="bauhaus"/);
+
+  // Someone else can't edit it, and demos can't be edited.
+  const other = { Cookie: (await signInByEmail('other@example.com')).cookie };
+  assert.equal((await get(editor, other)).status, 404);
+  assert.equal((await post('/manage/raster/settings', { name: 'Mine now' }, auth)).status, 404);
+
+  const bad = await post(editor + '/settings', { name: 'Bauhaus Archive', theme: 'swiss', soundcloud: 'https://evil.example/x', listen: 'soundcloud' }, auth);
+  assert.equal(bad.status, 400);
+  const saved = await post(editor + '/settings', { name: 'Bauhaus Archive', tagline: 'Form follows function', theme: 'swiss',
+    soundcloud: 'https://soundcloud.com/a/sets/b', bandcamp: '<iframe src="https://bandcamp.com/EmbeddedPlayer/album=1/size=large/"></iframe>', listen: 'bandcamp' }, auth);
+  assert.equal(saved.status, 303);
+  const themed = await (await get('/g/bauhaus-archive/')).text();
+  assert.match(themed, /data-theme="swiss"/);
+  assert.match(themed, /data-source="https:\/\/bandcamp\.com\/EmbeddedPlayer\/album=1\/size=large\/"/);
+
+  const added = await post(editor + '/collections', { title: 'Posters', source: 'commons', query: 'Mucha' }, auth);
+  assert.equal(added.status, 303);
+  const editorPage = await (await get(editor, auth)).text();
+  assert.match(editorPage, /Posters<\/strong><br><span class="small">2 works/);
+  const aic = await post(editor + '/collections', { title: 'Paintings', source: 'aic', query: 'Seurat' }, auth);
+  assert.equal(aic.status, 303);
+
+  // Uploads: wrong type refused, audio accepted and served with ranges, then playable.
+  const put = (body, type, headers = auth) => fetch(base + editor + '/media?name=Overture.mp3', { method: 'PUT', body, headers: { 'Content-Type': type, Origin: 'http://localhost', ...headers } });
+  assert.equal((await put('x', 'text/html')).status, 415);
+  assert.equal((await put('x', 'audio/mpeg', other)).status, 404);
+  const uploaded = await put(Buffer.alloc(4000, 7), 'audio/mpeg');
+  assert.equal(uploaded.status, 201);
+  const { id, url, title } = await uploaded.json();
+  assert.equal(title, 'Overture');
+  const part = await get(url, { Range: 'bytes=0-99' });
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get('content-range'), 'bytes 0-99/4000');
+  assert.equal((await part.arrayBuffer()).byteLength, 100);
+  assert.equal((await post(editor + '/settings', { name: 'Bauhaus Archive', theme: 'swiss', soundcloud: 'https://soundcloud.com/a/sets/b', listen: 'upload', upload_id: id }, auth)).status, 303);
+  assert.match(await (await get('/g/bauhaus-archive/')).text(), new RegExp(`data-source="${url}" data-title="Overture"`));
+  await post(editor + '/media/' + id + '/delete', {}, auth);
+  assert.equal((await get(url)).status, 404);
+
+  // Starting from a demo copies its collections.
+  const copy = await post('/manage/copy', { from: 'squiggle' }, auth);
+  assert.match(copy.headers.get('location'), /^\/manage\/[a-z-]*squiggle-copy/);
+  assert.equal((await post(editor + '/delete', { confirm: 'yes' }, auth)).headers.get('location'), '/manage');
+  assert.equal((await get('/g/bauhaus-archive/')).status, 404);
 });

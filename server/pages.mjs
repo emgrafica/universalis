@@ -8,7 +8,7 @@ const mark = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">${[
   ['#1354c0', 17], ['#0b4d8c', 15], ['#0da3ff', 13], ['#06506e', 11],
 ].map(([colour, r]) => `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${colour}" stroke-width="1.1"/>`).join('')}<circle cx="32" cy="32" r="5.5" fill="#ff0d1f"/></svg>`;
 
-export function layout({ title, description, body, user, page = '' }) {
+export function layout({ title, description, body, user, page = '', styles = [], scripts = [] }) {
   const fullTitle = title ? `${title} · Universalis` : 'Universalis · Music you can see';
   return `<!doctype html>
 <html lang="en">
@@ -24,7 +24,9 @@ export function layout({ title, description, body, user, page = '' }) {
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
+${styles.map(href => `<link rel="stylesheet" href="${escape(href)}">`).join('')}
 <script defer src="/assets/site.js"></script>
+${scripts.map(src => `<script defer src="${escape(src)}"></script>`).join('')}
 </head>
 <body class="page-${escape(page)}">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +51,7 @@ ${body}
     <a href="/privacy">Privacy</a>
     <a href="mailto:hello@universalis.music">hello@universalis.music</a>
   </nav>
-  <p>Artwork images courtesy of the Art Institute of Chicago, released under CC0.</p>
+  <p>Artwork images from the Art Institute of Chicago (CC0) and Wikimedia Commons (public domain and Creative Commons), credited with each work.</p>
 </footer>
 </body>
 </html>`;
@@ -115,7 +117,7 @@ export function home({ user, appleEnabled }) {
 <section id="galleries" class="band">
   <h2>For galleries and museums</h2>
   <p class="intro">Show your collection the way a curator would, with music chosen to go with it. Universalis brings your images into its particle worlds and pairs each room with a programme of licensed music.</p>
-  <p><a class="button" href="mailto:hello@universalis.music?subject=Universalis%20for%20galleries">Talk to us</a></p>
+  <p><a class="button primary" href="/galleries/">See seven gallery styles</a> <a class="button" href="/manage">Make your gallery</a> <a class="button" href="mailto:hello@universalis.music?subject=Universalis%20for%20galleries">Talk to us</a></p>
 </section>
 
 <section class="band closing">

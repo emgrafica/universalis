@@ -1,0 +1,955 @@
+[
+ {
+  "slug": "printers-chapel",
+  "name": "The Printer's Chapel",
+  "theme": "renaissance",
+  "tagline": "Woodcuts, engravings and the first printed books, 1490–1520",
+  "music": {
+   "apple": "https://music.apple.com/us/playlist/renaissance-essentials/pl.31cc257dc688474c9654d802c14b8121",
+   "soundcloud": "https://soundcloud.com/2wioomiudg6g/sets/renaissance-music",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1823377281/size=large/bgcol=ffffff/linkcol=9b1c1c/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "apple",
+  "collections": [
+   {
+    "title": "Dürer's Woodcuts and Engravings",
+    "intro": "Albrecht Dürer turned the woodblock and the copper plate into instruments as fine as the brush.",
+    "works": [
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/D%C3%BCrer_woodcut_series_-_Apocalypse_9.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Dürer_woodcut_series_-_Apocalypse_9.jpg",
+      "title": "The Apocalypse, plate 9",
+      "creator": "Albrecht Dürer",
+      "date": "1498",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Albrecht_D%C3%BCrer%2C_Adam_and_Eve%2C_1504%2C_Engraving.jpg/1280px-Albrecht_D%C3%BCrer%2C_Adam_and_Eve%2C_1504%2C_Engraving.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer,_Adam_and_Eve,_1504,_Engraving.jpg",
+      "title": "Adam and Eve",
+      "creator": "Albrecht Dürer",
+      "date": "1504",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/Christ%27s_Descent_into_Limbo_by_D%C3%BCrer.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Christ's_Descent_into_Limbo_by_Dürer.png",
+      "title": "Christ's Descent into Limbo",
+      "creator": "Albrecht Dürer",
+      "date": "about 1510",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Albrecht_D%C3%BCrer%2C_Saint_Roch%2C_c._1500%2C_NGA_51102.jpg/1280px-Albrecht_D%C3%BCrer%2C_Saint_Roch%2C_c._1500%2C_NGA_51102.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer,_Saint_Roch,_c._1500,_NGA_51102.jpg",
+      "title": "Saint Roch",
+      "creator": "Albrecht Dürer",
+      "date": "about 1500",
+      "licence": "Public domain",
+      "credit": "National Gallery of Art, Washington · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Albrecht_D%C3%BCrer%2C_Bath_House%2C_c._1496-1497%2C_NGA_49056.jpg/1280px-Albrecht_D%C3%BCrer%2C_Bath_House%2C_c._1496-1497%2C_NGA_49056.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer,_Bath_House,_c._1496-1497,_NGA_49056.jpg",
+      "title": "The Bath House",
+      "creator": "Albrecht Dürer",
+      "date": "1496–97",
+      "licence": "CC0",
+      "credit": "National Gallery of Art, Washington · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Christus_als_Man_van_Smarten%2C_bespot_door_een_soldaat_Passio_domini_nostri_Jesu_%28..%29_%28titel_op_object%29_De_grote_Passie_%28serietitel%29%2C_RP-P-OB-1293.jpg/1280px-Christus_als_Man_van_Smarten%2C_bespot_door_een_soldaat_Passio_domini_nostri_Jesu_%28..%29_%28titel_op_object%29_De_grote_Passie_%28serietitel%29%2C_RP-P-OB-1293.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Christus_als_Man_van_Smarten,_bespot_door_een_soldaat_Passio_domini_nostri_Jesu_(..)_(titel_op_object)_De_grote_Passie_(serietitel),_RP-P-OB-1293.jpg",
+      "title": "The Great Passion: title page",
+      "creator": "Albrecht Dürer",
+      "date": "1511",
+      "licence": "CC0",
+      "credit": "Rijksmuseum · via Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Scourging_of_Christ_by_Albrecht_D%C3%BCrer.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Scourging_of_Christ_by_Albrecht_Dürer.jpg",
+      "title": "The Scourging of Christ",
+      "creator": "Albrecht Dürer",
+      "date": "1511",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   },
+   {
+    "title": "The Nuremberg Chronicle, 1493",
+    "intro": "One of the first printed books to marry type and picture on the same page: over 1,800 woodcuts.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Nuremberg_chronicles_-_Nuremberga.png/1280px-Nuremberg_chronicles_-_Nuremberga.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_-_Nuremberga.png",
+      "title": "View of Nuremberg",
+      "creator": "Michael Wolgemut and Wilhelm Pleydenwurff",
+      "date": "1493",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Nuremberg_Chronicle_woodcut_Emperor_Augustus.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nuremberg_Chronicle_woodcut_Emperor_Augustus.jpg",
+      "title": "Emperor Augustus",
+      "creator": "Michael Wolgemut and Wilhelm Pleydenwurff",
+      "date": "1493",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Nuremberg_Chronicle_-_Tiburtine_Sibyl_%28XCIIIv%29_edit.jpg/1280px-Nuremberg_Chronicle_-_Tiburtine_Sibyl_%28XCIIIv%29_edit.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nuremberg_Chronicle_-_Tiburtine_Sibyl_(XCIIIv)_edit.jpg",
+      "title": "The Tiburtine Sibyl",
+      "creator": "Michael Wolgemut and Wilhelm Pleydenwurff",
+      "date": "1493",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Solon_-_Woodcut_from_the_Nuremberg_Chronicle.jpg/1280px-Solon_-_Woodcut_from_the_Nuremberg_Chronicle.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Solon_-_Woodcut_from_the_Nuremberg_Chronicle.jpg",
+      "title": "Solon",
+      "creator": "Michael Wolgemut and Wilhelm Pleydenwurff",
+      "date": "1493",
+      "licence": "CC0",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Hegesippus_Egesippus_Nuremberg_Chronicle_cropped.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Hegesippus_Egesippus_Nuremberg_Chronicle_cropped.png",
+      "title": "Hegesippus",
+      "creator": "Workshop of Michael Wolgemut",
+      "date": "1493",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Nuremberg_chronicles_-_BVJA.png/1280px-Nuremberg_chronicles_-_BVJA.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_-_BVJA.png",
+      "title": "A city view",
+      "creator": "Michael Wolgemut and Wilhelm Pleydenwurff",
+      "date": "1493",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gaslight-rooms",
+  "name": "The Gaslight Rooms",
+  "theme": "victorian",
+  "tagline": "Chromolithographs, ornament and wallpaper from the age of steam",
+  "music": {
+   "apple": "https://music.apple.com/us/playlist/edward-elgar-essentials/pl.f1ee6be8b30d47a481e05a5347a879f1",
+   "soundcloud": "https://soundcloud.com/user-452656178/sets/victorian-music",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1543689708/size=large/bgcol=ffffff/linkcol=7a1f1f/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "soundcloud",
+  "collections": [
+   {
+    "title": "Chromolithograph Trade Cards",
+    "intro": "Colour printing made advertising a pocket-sized art form. Shops gave these cards away by the million.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Trade_Card%2C_Manhattan_Watch_Co.%2C_after_1884_%28CH_18382177%29.jpg/1280px-Trade_Card%2C_Manhattan_Watch_Co.%2C_after_1884_%28CH_18382177%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Trade_Card,_Manhattan_Watch_Co.,_after_1884_(CH_18382177).jpg",
+      "title": "Trade card, Manhattan Watch Co.",
+      "creator": "Unknown artist",
+      "date": "after 1884",
+      "licence": "Public domain",
+      "credit": "Cooper Hewitt · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Victorian_Christmas_Trade_Card.jpg/1280px-Victorian_Christmas_Trade_Card.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Victorian_Christmas_Trade_Card.jpg",
+      "title": "Christmas trade card",
+      "creator": "Unknown artist",
+      "date": "about 1900",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Die-cut_Victorian_hand_fan_advertising_card.jpg/1280px-Die-cut_Victorian_hand_fan_advertising_card.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Die-cut_Victorian_hand_fan_advertising_card.jpg",
+      "title": "Die-cut hand fan advertising card",
+      "creator": "Unknown artist",
+      "date": "1880s",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Hummingbird_Christmas_trade_card_-_circa_1890s.jpg/1280px-Hummingbird_Christmas_trade_card_-_circa_1890s.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hummingbird_Christmas_trade_card_-_circa_1890s.jpg",
+      "title": "Hummingbird Christmas card",
+      "creator": "Unknown artist",
+      "date": "1890s",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Estey_Salon_Organ_%28late_19th_century%29_clipped_from_trade_card.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Estey_Salon_Organ_(late_19th_century)_clipped_from_trade_card.jpg",
+      "title": "Estey Salon Organ",
+      "creator": "Unknown artist",
+      "date": "late 19th century",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   },
+   {
+    "title": "The Grammar of Ornament, 1868",
+    "intro": "Owen Jones gathered the world's patterns into one book, printed in up to 20 colours per plate.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_001_-_300ppi.jpg/1280px-Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_001_-_300ppi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_001_-_300ppi.jpg",
+      "title": "Plate 1",
+      "creator": "Owen Jones",
+      "date": "1868",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_035_-_300ppi.jpg/1280px-Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_035_-_300ppi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_035_-_300ppi.jpg",
+      "title": "Plate 35",
+      "creator": "Owen Jones",
+      "date": "1868",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_043_-_300ppi.jpg/1280px-Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_043_-_300ppi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_043_-_300ppi.jpg",
+      "title": "Plate 43",
+      "creator": "Owen Jones",
+      "date": "1868",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_059_-_300ppi.jpg/1280px-Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_059_-_300ppi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_059_-_300ppi.jpg",
+      "title": "Plate 59",
+      "creator": "Owen Jones",
+      "date": "1868",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_060_-_300ppi.jpg/1280px-Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_060_-_300ppi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_060_-_300ppi.jpg",
+      "title": "Plate 60",
+      "creator": "Owen Jones",
+      "date": "1868",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_062_-_300ppi.jpg/1280px-Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_062_-_300ppi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Grammar_of_Ornament_-_1868_-_plate_062_-_300ppi.jpg",
+      "title": "Plate 62",
+      "creator": "Owen Jones",
+      "date": "1868",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   },
+   {
+    "title": "William Morris Wallpapers",
+    "intro": "Hand-printed from pearwood blocks: the pattern books that set the look of the Victorian home.",
+    "works": [
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Morris_Jasmine_Wallpaper_1872.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Morris_Jasmine_Wallpaper_1872.png",
+      "title": "Jasmine",
+      "creator": "William Morris",
+      "date": "1872",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Morris_Daisy_wallpaper_1864.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Morris_Daisy_wallpaper_1864.jpg",
+      "title": "Daisy",
+      "creator": "William Morris",
+      "date": "1864",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/William_Morris_design_for_Trellis_wallpaper_1862.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:William_Morris_design_for_Trellis_wallpaper_1862.jpg",
+      "title": "Design for Trellis",
+      "creator": "William Morris",
+      "date": "1862",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Morris_Fruit_wallpaper_c_1866.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Morris_Fruit_wallpaper_c_1866.jpg",
+      "title": "Fruit",
+      "creator": "William Morris",
+      "date": "about 1866",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Morris_Powdered_wallpaper_1874.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Morris_Powdered_wallpaper_1874.jpg",
+      "title": "Powdered",
+      "creator": "William Morris",
+      "date": "1874",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Morris_Grafton_wallpaper_c_1883.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Morris_Grafton_wallpaper_c_1883.jpg",
+      "title": "Grafton",
+      "creator": "William Morris",
+      "date": "about 1883",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "maison-mucha",
+  "name": "Maison Mucha",
+  "theme": "nouveau",
+  "tagline": "Posters, whiplash curves and the art forms of nature, 1894–1904",
+  "music": {
+   "apple": "https://music.apple.com/us/playlist/erik-satie-essentials/pl.46ea308105314f3d8564d702f95d358f",
+   "soundcloud": "https://soundcloud.com/megs-marie-400649094/sets/debussy-ravel-satie",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1653747549/size=large/bgcol=ffffff/linkcol=5b6b3a/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "bandcamp",
+  "collections": [
+   {
+    "title": "Posters by Alphonse Mucha",
+    "intro": "Sarah Bernhardt, the theatre and the printer F. Champenois: the posters that made Paris stop in the street.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg/1280px-Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Poster_for_Victorien_Sardou's_Gismonda_starring_Sarah_Bernhardt.jpg",
+      "title": "Gismonda",
+      "creator": "Alphonse Mucha",
+      "date": "1894",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Alfons_Mucha_-_1896_-_La_Dame_aux_Cam%C3%A9lias_-_Sarah_Bernhardt.jpg/1280px-Alfons_Mucha_-_1896_-_La_Dame_aux_Cam%C3%A9lias_-_Sarah_Bernhardt.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1896_-_La_Dame_aux_Camélias_-_Sarah_Bernhardt.jpg",
+      "title": "The Lady of the Camellias",
+      "creator": "Alphonse Mucha",
+      "date": "1896",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Alfons_Mucha_-_Poster_for_%27Salon_des_Cent_Mucha_Exhibition_June_1897%27.jpg/1280px-Alfons_Mucha_-_Poster_for_%27Salon_des_Cent_Mucha_Exhibition_June_1897%27.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Poster_for_'Salon_des_Cent_Mucha_Exhibition_June_1897'.jpg",
+      "title": "Salon des Cent, June 1897",
+      "creator": "Alphonse Mucha",
+      "date": "1897",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Alphonse_Mucha_-_Zodiac%2C_1869.jpg/1280px-Alphonse_Mucha_-_Zodiac%2C_1869.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Zodiac,_1869.jpg",
+      "title": "Zodiac",
+      "creator": "Alphonse Mucha",
+      "date": "1896",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Reverie_1897.jpg/1280px-Reverie_1897.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg",
+      "title": "Reverie",
+      "creator": "Alphonse Mucha",
+      "date": "1897",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   },
+   {
+    "title": "Art Forms in Nature, 1904",
+    "intro": "Ernst Haeckel's plates of jellyfish, mosses and hummingbirds gave Art Nouveau architects a new vocabulary.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Haeckel_Trochilidae.jpg/1280px-Haeckel_Trochilidae.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Trochilidae.jpg",
+      "title": "Hummingbirds",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haeckel_Muscinae.jpg/1280px-Haeckel_Muscinae.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Muscinae.jpg",
+      "title": "Mosses",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Haeckel_Lichenes.jpg/1280px-Haeckel_Lichenes.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Lichenes.jpg",
+      "title": "Lichens",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Haeckel_Prosobranchia.jpg/1280px-Haeckel_Prosobranchia.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Prosobranchia.jpg",
+      "title": "Sea snails",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "werkstatt",
+  "name": "Werkstatt",
+  "theme": "bauhaus",
+  "tagline": "Form follows function: prints and studies from the Bauhaus years",
+  "music": {
+   "apple": "https://music.apple.com/us/playlist/kurt-weill-essentials/pl.9abb2e5e204b40c0949f51df674b7e15",
+   "soundcloud": "https://soundcloud.com/steve-schmersal/sets/kurt-weill",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1200461706/size=large/bgcol=ffffff/linkcol=d42a20/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "apple",
+  "collections": [
+   {
+    "title": "Kandinsky: Small Worlds, 1922",
+    "intro": "Twelve prints Wassily Kandinsky made in his first year teaching at the Bauhaus in Weimar.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Kleine_Welten_I_%28Small_Worlds_I%29_MET_DP855290.jpg/1280px-Kleine_Welten_I_%28Small_Worlds_I%29_MET_DP855290.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kleine_Welten_I_(Small_Worlds_I)_MET_DP855290.jpg",
+      "title": "Small Worlds I",
+      "creator": "Wassily Kandinsky",
+      "date": "1922",
+      "licence": "CC0",
+      "credit": "The Metropolitan Museum of Art · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Kleine_Welten_II_%28Small_Worlds_II%29_MET_DP855291.jpg/1280px-Kleine_Welten_II_%28Small_Worlds_II%29_MET_DP855291.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kleine_Welten_II_(Small_Worlds_II)_MET_DP855291.jpg",
+      "title": "Small Worlds II",
+      "creator": "Wassily Kandinsky",
+      "date": "1922",
+      "licence": "CC0",
+      "credit": "The Metropolitan Museum of Art · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Wassily_Kandinsky_Kleine_Welten_V.jpg/1280px-Wassily_Kandinsky_Kleine_Welten_V.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Kleine_Welten_V.jpg",
+      "title": "Small Worlds V",
+      "creator": "Wassily Kandinsky",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Wassily_Kandinsky_Kleine_Welten_VII.jpg/1280px-Wassily_Kandinsky_Kleine_Welten_VII.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Kleine_Welten_VII.jpg",
+      "title": "Small Worlds VII",
+      "creator": "Wassily Kandinsky",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Wassily_Kandinsky_Kleine_Welten_IX.jpg/1280px-Wassily_Kandinsky_Kleine_Welten_IX.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Kleine_Welten_IX.jpg",
+      "title": "Small Worlds IX",
+      "creator": "Wassily Kandinsky",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/1922_Kandinsky_Kleine_Welten_X.JPG/1280px-1922_Kandinsky_Kleine_Welten_X.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:1922_Kandinsky_Kleine_Welten_X.JPG",
+      "title": "Small Worlds X",
+      "creator": "Wassily Kandinsky",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   },
+   {
+    "title": "Klee, Moholy-Nagy and De Stijl",
+    "intro": "Masters of the Bauhaus workshops, and the Dutch movement that pushed them towards pure geometry.",
+    "works": [
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Garten-Plan%2C_Paul_Klee_%281922%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Garten-Plan,_Paul_Klee_(1922).jpg",
+      "title": "Garden Plan",
+      "creator": "Paul Klee",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/48/Schwankendes_Gleichgewicht%2C_Paul_Klee_%281922%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Schwankendes_Gleichgewicht,_Paul_Klee_(1922).jpg",
+      "title": "Unstable Equilibrium",
+      "creator": "Paul Klee",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Paul_Klee_-_Gespenst_eines_Genies_%28Ghost_of_a_Genius%29_-_Google_Art_Project.jpg/1280px-Paul_Klee_-_Gespenst_eines_Genies_%28Ghost_of_a_Genius%29_-_Google_Art_Project.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Paul_Klee_-_Gespenst_eines_Genies_(Ghost_of_a_Genius)_-_Google_Art_Project.jpg",
+      "title": "Ghost of a Genius",
+      "creator": "Paul Klee",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/L%C3%A1szl%C3%B3_Moholy-Nagy%2C_LIS_1922.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:László_Moholy-Nagy,_LIS_1922.jpg",
+      "title": "LIS",
+      "creator": "László Moholy-Nagy",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Collage_mit_2_Kreuzen_%28Collage_with_2_Crosses%29_by_L%C3%A1szl%C3%B3_Moholy-Nagy%2C_1922.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Collage_mit_2_Kreuzen_(Collage_with_2_Crosses)_by_László_Moholy-Nagy,_1922.jpg",
+      "title": "Collage with Two Crosses",
+      "creator": "László Moholy-Nagy",
+      "date": "1922",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Theo_van_Doesburg_Design_for_a_poster.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Theo_van_Doesburg_Design_for_a_poster.jpg",
+      "title": "Design for a Section d'Or poster",
+      "creator": "Theo van Doesburg",
+      "date": "1920",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "raster",
+  "name": "Raster",
+  "theme": "swiss",
+  "tagline": "Grid, type, clarity. A gallery of objective design",
+  "music": {
+   "apple": "https://music.apple.com/us/playlist/minimalism/pl.bb5b85902ebe413cbea8d168213739d8",
+   "soundcloud": "https://soundcloud.com/gregor-sobinkovic/sets/reich-best-of-steve-reich",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=3376465769/size=large/bgcol=ffffff/linkcol=e30613/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "bandcamp",
+  "collections": [
+   {
+    "title": "Grid Studies",
+    "intro": "Original posters made for this gallery on a strict modular grid. The Swiss masters’ own posters remain in copyright, so these follow their principles, not their works.",
+    "works": [
+     {
+      "image": "/assets/originals/swiss-1.svg",
+      "page": "",
+      "title": "Konzert",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/swiss-2.svg",
+      "page": "",
+      "title": "Raster 1",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/swiss-3.svg",
+      "page": "",
+      "title": "Form und Farbe",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/swiss-4.svg",
+      "page": "",
+      "title": "Linie",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/swiss-5.svg",
+      "page": "",
+      "title": "Ausstellung",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/swiss-6.svg",
+      "page": "",
+      "title": "Zeit",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     }
+    ]
+   },
+   {
+    "title": "The Public Poster, 1936–1940",
+    "intro": "Silkscreen posters from the US Federal Art Project: public works, in the public domain, already reaching for the modernist grid.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/WPA_Art_Poster_Albany.tif/lossy-page1-960px-WPA_Art_Poster_Albany.tif.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:WPA_Art_Poster_Albany.tif",
+      "title": "WPA art poster, Albany",
+      "creator": "Works Progress Administration",
+      "date": "1938",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/WPA_Federal_Art_Project_general_exhibition_LCCN98513158.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:WPA_Federal_Art_Project_general_exhibition_LCCN98513158.jpg",
+      "title": "Federal Art Project general exhibition",
+      "creator": "Work Projects Administration Poster Collection",
+      "date": "1936",
+      "licence": "Public domain",
+      "credit": "Library of Congress · via Wikimedia Commons"
+     },
+     {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/WPA_Federal_Art_Project_exhibition_-_mural_studies_LCCN98513156.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:WPA_Federal_Art_Project_exhibition_-_mural_studies_LCCN98513156.jpg",
+      "title": "Exhibition of mural studies",
+      "creator": "Work Projects Administration Poster Collection",
+      "date": "1936",
+      "licence": "Public domain",
+      "credit": "Library of Congress · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Exhibition_-_WPA_Federal_Art_Project_LCCN98513179.jpg/1280px-Exhibition_-_WPA_Federal_Art_Project_LCCN98513179.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Exhibition_-_WPA_Federal_Art_Project_LCCN98513179.jpg",
+      "title": "Exhibition, Federal Art Project",
+      "creator": "Work Projects Administration Poster Collection",
+      "date": "1936–41",
+      "licence": "Public domain",
+      "credit": "Library of Congress · via Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/100_Water_Colors_WPA_Art_Project_poster_1940.jpg/1280px-100_Water_Colors_WPA_Art_Project_poster_1940.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:100_Water_Colors_WPA_Art_Project_poster_1940.jpg",
+      "title": "100 Water Colors",
+      "creator": "Federal Art Project",
+      "date": "1940",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kaleidoscope",
+  "name": "The Kaleidoscope Ballroom",
+  "theme": "psychedelic",
+  "tagline": "Melting letters, vibrating colour, and the strange forms of the sea",
+  "music": {
+   "apple": "https://music.apple.com/us/playlist/best-of-60s-psychedelic-rock/pl.c4964b9e5ea542f0950d1d73d94bcab3",
+   "soundcloud": "https://soundcloud.com/david-dao-658947858/sets/60s-garage-punk-psychedelic-1",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=87057479/size=large/bgcol=ffffff/linkcol=e0218a/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "soundcloud",
+  "collections": [
+   {
+    "title": "Light Show",
+    "intro": "Original posters made for this gallery with melting lettering and clashing colour. The 1960s originals remain in copyright; the style is free to use.",
+    "works": [
+     {
+      "image": "/assets/originals/psych-1.svg",
+      "page": "",
+      "title": "Tune In",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/psych-2.svg",
+      "page": "",
+      "title": "Electric Garden",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/psych-3.svg",
+      "page": "",
+      "title": "Wavelength",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/psych-4.svg",
+      "page": "",
+      "title": "Sun Dance",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/psych-5.svg",
+      "page": "",
+      "title": "Kaleidoscope",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/psych-6.svg",
+      "page": "",
+      "title": "Far Out",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     }
+    ]
+   },
+   {
+    "title": "Kunstformen der Natur",
+    "intro": "Haeckel's 1904 plates were pinned to dormitory walls in the 1960s: symmetry so intense it seems to move.",
+    "works": [
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Haeckel_Actiniae.jpg/1280px-Haeckel_Actiniae.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Actiniae.jpg",
+      "title": "Sea anemones",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Haeckel_Stephoidea.jpg/1280px-Haeckel_Stephoidea.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea.jpg",
+      "title": "Radiolarians",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Haeckel_Discomedusae_8.jpg/1280px-Haeckel_Discomedusae_8.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg",
+      "title": "Jellyfish",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Haeckel_Chaetopoda-edit.jpg/1280px-Haeckel_Chaetopoda-edit.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Chaetopoda-edit.jpg",
+      "title": "Bristle worms",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     },
+     {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Haeckel_Chiroptera.jpg/1280px-Haeckel_Chiroptera.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Chiroptera.jpg",
+      "title": "Bats",
+      "creator": "Ernst Haeckel",
+      "date": "1904",
+      "licence": "Public domain",
+      "credit": "Wikimedia Commons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "squiggle",
+  "name": "Studio Squiggle",
+  "theme": "memphis",
+  "tagline": "Confetti, clashing pastels and serious fun, after Milan 1981",
+  "music": {
+   "apple": "https://music.apple.com/ca/playlist/italo-disco-essentials/pl.68950d94cd5e43b79f3a7cffc1c126cd",
+   "soundcloud": "https://soundcloud.com/mapnxyaha/sets/italo-disco",
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1214764995/size=large/bgcol=ffffff/linkcol=ff4f9a/tracklist=false/artwork=small/transparent=true/"
+  },
+  "listen": "bandcamp",
+  "collections": [
+   {
+    "title": "Confetti Objects",
+    "intro": "Original works made for this gallery: furniture-like stacks, squiggles and terrazzo. The Memphis Group’s designs remain in copyright, so these play by its rules instead.",
+    "works": [
+     {
+      "image": "/assets/originals/memphis-1.svg",
+      "page": "",
+      "title": "Totem",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-2.svg",
+      "page": "",
+      "title": "Squiggle Chair",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-3.svg",
+      "page": "",
+      "title": "Terrazzo",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-4.svg",
+      "page": "",
+      "title": "Pyramid Party",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-5.svg",
+      "page": "",
+      "title": "Lamp for Nobody",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-6.svg",
+      "page": "",
+      "title": "Bookcase Dream",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     }
+    ]
+   },
+   {
+    "title": "Pattern Library",
+    "intro": "Laminate patterns for an imaginary showroom: dots, zigzags and bacterio.",
+    "works": [
+     {
+      "image": "/assets/originals/memphis-7.svg",
+      "page": "",
+      "title": "Bacterio Pink",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-8.svg",
+      "page": "",
+      "title": "Zigzag Mint",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-9.svg",
+      "page": "",
+      "title": "Dots on Dots",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-10.svg",
+      "page": "",
+      "title": "Lightning",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-11.svg",
+      "page": "",
+      "title": "Grid Candy",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     },
+     {
+      "image": "/assets/originals/memphis-12.svg",
+      "page": "",
+      "title": "Wave Laminate",
+      "creator": "Universalis studio",
+      "date": "2026",
+      "licence": "Original work, CC BY 4.0",
+      "credit": "Made for Universalis in the style of the period"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -57,7 +57,10 @@
     if (url.origin === location.origin && /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i.test(url.pathname)) {
       return { service: 'file', name: 'Audio', src: url.href, height: 0, link: '' };
     }
-    return { error: 'Use a SoundCloud, Apple Music or Bandcamp link, or an audio file on this site.' };
+    if (url.origin === location.origin && /\.(mp4|m4v|webm|mov)$/i.test(url.pathname)) {
+      return { service: 'video', name: 'Video', src: url.href, height: 0, link: '' };
+    }
+    return { error: 'Use a SoundCloud, Apple Music or Bandcamp link, or an audio or video file on this site.' };
   }
 
   // ---------- Dock ----------
@@ -86,6 +89,7 @@
     button[hidden] { display: none; }
     svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .frame { padding: 0 8px 8px; }
+    .frame video { display: block; width: 100%; max-height: 40vh; border-radius: 10px; background: #000; }
     .frame iframe { display: block; width: 100%; border: 0; border-radius: 10px; background: transparent; }
     .dock.min .frame { height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; }
     .note { margin: 0; padding: 0 14px 10px; font-size: 12px; color: rgba(255,255,255,.6); }
@@ -292,14 +296,20 @@
     };
   }
 
+  // Audio and video files on the same site: the page can hear these, so the level is measured.
   function fileProvider(source) {
-    const audio = document.createElement('audio');
+    const audio = document.createElement(source.service === 'video' ? 'video' : 'audio');
     audio.src = source.src;
     audio.preload = 'metadata';
     audio.crossOrigin = 'anonymous';
+    if (source.service === 'video') {
+      audio.playsInline = true;
+      audio.controls = true;
+      audio.title = source.title || '';
+    }
     $('.frame').append(audio);
     $('.play').hidden = false;
-    $('.title').textContent = decodeURIComponent(source.src.split('/').pop().replace(/\.[^.]+$/, ''));
+    $('.title').textContent = source.title || decodeURIComponent(source.src.split('/').pop().replace(/\.[^.]+$/, ''));
     let context, analyser, data;
     audio.addEventListener('play', () => {
       if (!context) {
@@ -318,7 +328,7 @@
     audio.addEventListener('ended', () => setPlaying(false));
     note('');
     return {
-      service: 'file',
+      service: source.service,
       toggle: () => audio.paused ? audio.play().catch(() => {}) : audio.pause(),
       sample() {
         if (!analyser || audio.paused) return 0;
@@ -331,8 +341,9 @@
     };
   }
 
-  function load(raw) {
+  function load(raw, { title } = {}) {
     const source = parseSource(raw);
+    if (title) source.title = String(title).slice(0, 120);
     if (source.error) return { ok: false, error: source.error };
     current?.destroy?.();
     $('.frame').replaceChildren();
@@ -340,8 +351,8 @@
     mic?.context.close();
     mic = undefined;
     setPlaying(false);
-    $('.service').textContent = source.service === 'file' ? 'Now playing' : `Now playing · ${source.name}`;
-    current = { soundcloud: soundcloudProvider, apple: embedProvider, bandcamp: embedProvider, file: fileProvider }[source.service](source);
+    $('.service').textContent = source.service === 'file' || source.service === 'video' ? 'Now playing' : `Now playing · ${source.name}`;
+    current = { soundcloud: soundcloudProvider, apple: embedProvider, bandcamp: embedProvider, file: fileProvider, video: fileProvider }[source.service](source);
     dock.hidden = false;
     return { ok: true, service: source.service };
   }
@@ -450,7 +461,7 @@
     try { if (sessionStorage.getItem('universalis.player.min')) setMinimised(true); } catch {}
     const source = script?.dataset.source;
     if (source) {
-      const result = load(source);
+      const result = load(source, { title: script.dataset.title });
       if (!result.ok) console.warn('[Universalis player]', result.error);
     }
   }

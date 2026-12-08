@@ -14,9 +14,14 @@ const iiif = (id, width) => `https://www.artic.edu/iiif/2/${id}/full/${width},/0
 
 export function createGallery({ fetchImpl = fetch, ttl = 6 * 36e5 } = {}) {
   const cache = new Map();
-  return async function works(collectionId) {
+  async function works(collectionId) {
     const query = collections[collectionId];
     if (!query) return null;
+    return search(query);
+  }
+  // Free-text search, for gallery managers building their own collections.
+  async function search(query) {
+    const collectionId = 'q:' + String(query).toLowerCase().trim().slice(0, 120);
     const cached = cache.get(collectionId);
     if (cached && Date.now() - cached.at < ttl) return cached.works;
     const params = new URLSearchParams({
@@ -50,6 +55,9 @@ export function createGallery({ fetchImpl = fetch, ttl = 6 * 36e5 } = {}) {
       };
     });
     cache.set(collectionId, { at: Date.now(), works: list });
+    if (cache.size > 500) cache.delete(cache.keys().next().value);
     return list;
-  };
+  }
+  works.search = search;
+  return works;
 }

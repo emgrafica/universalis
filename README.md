@@ -48,3 +48,7 @@ The original idea, for any website: a SoundCloud, Apple Music or Bandcamp stream
 ## Validation
 
 Run `npm test` to check a clean standalone build with no WordPress or media import. Run `npm run build` to produce the static site.
+
+## Galleries
+
+Seven demo galleries in seven graphic-design styles, and a manager for creating your own: see [docs/galleries.md](docs/galleries.md). Locally: `PORT=3100 npm start`, then open http://localhost:3100/galleries/.

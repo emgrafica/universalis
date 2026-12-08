@@ -2,14 +2,29 @@
 // No dependencies: node:http, node:crypto and node:sqlite (Node 22.13+).
 import { createServer as createHttpServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
-import { extname, resolve, sep } from 'node:path';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { mkdir, readFile, rename, rm, stat, unlink } from 'node:fs/promises';
+import { Transform } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './db.mjs';
 import { verifyAppleToken } from './apple.mjs';
 import { createMailer } from './mail.mjs';
 import { createGallery } from './gallery.mjs';
 import * as pages from './pages.mjs';
+import { setupGalleries, fetchWorks, normaliseMusic, themeIds, SOURCES } from './galleries.mjs';
+import * as gp from './gallery-pages.mjs';
+
+// Uploads gallery managers can play in their gallery's player.
+const MEDIA_TYPES = {
+  'audio/mpeg': ['audio', 'mp3'], 'audio/mp3': ['audio', 'mp3'], 'audio/mp4': ['audio', 'm4a'], 'audio/x-m4a': ['audio', 'm4a'],
+  'audio/aac': ['audio', 'aac'], 'audio/ogg': ['audio', 'ogg'], 'audio/wav': ['audio', 'wav'], 'audio/x-wav': ['audio', 'wav'],
+  'audio/wave': ['audio', 'wav'], 'audio/flac': ['audio', 'flac'], 'audio/x-flac': ['audio', 'flac'],
+  'video/mp4': ['video', 'mp4'], 'video/webm': ['video', 'webm'],
+};
+const MEDIA_FILE_LIMIT = 250 * 1048576;
+const MEDIA_GALLERY_LIMIT = 1024 * 1048576;
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const types = {
@@ -27,6 +42,7 @@ export function configFromEnvironment(env = process.env) {
     port,
     publicUrl: (env.PUBLIC_URL || `http://localhost:${port}`).replace(/\/$/, ''),
     databasePath: env.DATABASE_PATH || resolve(root, 'data/universalis.db'),
+    mediaDir: env.MEDIA_DIR || '',
     resendApiKey: env.RESEND_API_KEY || '',
     mailFrom: env.MAIL_FROM || 'Universalis <hello@universalis.music>',
     appleServicesId: env.APPLE_SERVICES_ID || '',
@@ -45,6 +61,9 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
   const db = openDatabase(config.databasePath);
   const sendLink = createMailer({ apiKey: config.resendApiKey, from: config.mailFrom, fetchImpl, log });
   const gallery = createGallery({ fetchImpl });
+  const galleries = setupGalleries(db.raw);
+  galleries.seed();
+  const mediaDir = config.mediaDir || (config.databasePath === ':memory:' ? resolve(root, 'data/media-test') : resolve(dirname(config.databasePath), 'media'));
   const origin = new URL(config.publicUrl).origin;
   const secure = origin.startsWith('https:');
   const sessionCookie = secure ? '__Host-session' : 'session';
@@ -90,8 +109,14 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     ...(secure ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}),
     ...(mode === 'play'
       ? { 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(self), microphone=(self), fullscreen=(self)' }
-      : mode === 'demo'
+      : mode === 'demo' || mode === 'gallery'
       ? { 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(), microphone=(self)', 'Content-Security-Policy': demoPolicy }
+      : mode === 'manage'
+      ? { 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(), microphone=()',
+          'Content-Security-Policy': "default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self'; " +
+            "form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'" }
+      : mode === 'media'
+      ? { 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'none'; sandbox", 'Cross-Origin-Resource-Policy': 'same-origin' }
       : {
           'X-Frame-Options': 'DENY',
           'Permissions-Policy': 'camera=(), microphone=()',
@@ -104,10 +129,13 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     response.writeHead(status, { ...securityHeaders(), ...headers });
     response.end(body);
   }
-  function html(response, status, page, extraHeaders = {}) {
-    send(response, status, pages.layout(page), {
-      'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders,
-    });
+  function html(response, status, page, extraHeaders = {}, mode = 'site') {
+    response.writeHead(status, { ...securityHeaders(mode), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders });
+    response.end(pages.layout(page));
+  }
+  function galleryHtml(response, status, view) {
+    response.writeHead(status, { ...securityHeaders('gallery'), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    response.end(gp.galleryLayout(view));
   }
   function redirect(response, location, headers = {}) {
     send(response, 303, '', { Location: location, 'Cache-Control': 'no-store', ...headers });
@@ -158,6 +186,80 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     });
   }
 
+  // ---------- Galleries ----------
+  const owned = (slug, user) => {
+    const item = galleries.bySlug(slug);
+    return item && user && item.owner_id === user.id ? item : null;
+  };
+  function manageView(response, status, { title = 'Your galleries', body, user }) {
+    html(response, status, { title, body, user, page: 'manage', styles: ['/assets/themes.css'], scripts: ['/assets/manage.js'] }, {}, 'manage');
+  }
+  function manageGalleryView(response, user, status, item, { error = '', notice = '' } = {}) {
+    manageView(response, status, { user, title: item.name, body: gp.manageGallery({
+      gallery: item, collections: galleries.collections(item.id), media: galleries.media(item.id), error, notice,
+      usedBytes: galleries.mediaBytes(item.id), limitBytes: MEDIA_GALLERY_LIMIT,
+    }) });
+  }
+  const mediaPath = item => resolve(mediaDir, item.gallery_id, `${item.id}.${item.ext}`);
+
+  async function serveMedia(request, response, item) {
+    const file = mediaPath(item);
+    let size;
+    try { size = (await stat(file)).size; } catch { return send(response, 404, 'Not found', { 'Content-Type': 'text/plain' }); }
+    const headers = { ...securityHeaders('media'), 'Content-Type': item.mime, 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400' };
+    const range = String(request.headers.range || '').match(/^bytes=(\d*)-(\d*)$/);
+    let start = 0, end = size - 1, status = 200;
+    if (range && (range[1] || range[2])) {
+      if (range[1]) { start = Number(range[1]); if (range[2]) end = Math.min(Number(range[2]), size - 1); }
+      else start = Math.max(0, size - Number(range[2]));
+      if (start > end || start >= size) {
+        response.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+        return response.end();
+      }
+      status = 206;
+      headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+    }
+    headers['Content-Length'] = end - start + 1;
+    response.writeHead(status, headers);
+    if (request.method === 'HEAD' || size === 0) return response.end();
+    await pipeline(createReadStream(file, { start, end }), response).catch(() => {});
+  }
+
+  async function receiveUpload(request, response, item) {
+    const mime = String(request.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+    const type = MEDIA_TYPES[mime];
+    if (!type) return json(response, 415, { error: 'Upload MP3, M4A, AAC, OGG, WAV or FLAC audio, or MP4 or WebM video.' });
+    const declared = Number(request.headers['content-length'] || 0);
+    if (declared > MEDIA_FILE_LIMIT) return json(response, 413, { error: 'Files can be up to 250 MB.' });
+    const room = MEDIA_GALLERY_LIMIT - galleries.mediaBytes(item.id);
+    if (declared > room) return json(response, 413, { error: 'This gallery’s 1 GB of uploads is full. Delete something first.' });
+    const name = new URL(request.url, origin).searchParams.get('name') || 'Upload';
+    const title = name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 100) || 'Upload';
+    const directory = resolve(mediaDir, item.id);
+    await mkdir(directory, { recursive: true });
+    const temporary = resolve(directory, `.upload-${randomBytes(8).toString('hex')}`);
+    let bytes = 0;
+    const limit = Math.min(MEDIA_FILE_LIMIT, room);
+    const counter = new Transform({
+      transform(chunk, _encoding, done) {
+        bytes += chunk.length;
+        if (bytes > limit) return done(Object.assign(Error('Too large'), { status: 413 }));
+        done(null, chunk);
+      },
+    });
+    try {
+      await pipeline(request, counter, createWriteStream(temporary));
+    } catch (error) {
+      await rm(temporary, { force: true });
+      if (error.status === 413) return json(response, 413, { error: bytes > MEDIA_FILE_LIMIT ? 'Files can be up to 250 MB.' : 'This gallery’s 1 GB of uploads is full.' });
+      throw error;
+    }
+    if (!bytes) { await rm(temporary, { force: true }); return json(response, 400, { error: 'That file is empty.' }); }
+    const media = galleries.addMedia(item.id, { kind: type[0], ext: type[1], mime, bytes, title });
+    await rename(temporary, mediaPath(media));
+    return json(response, 201, { id: media.id, title: media.title, url: gp.mediaUrl(item, media) });
+  }
+
   // ---------- Routes ----------
   async function handle(request, response) {
     const url = new URL(request.url, origin);
@@ -168,7 +270,7 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     const bearer = String(request.headers.authorization || '').match(/^Bearer (\S+)$/)?.[1];
     const page = (status, name, options) => html(response, status, { ...options, user, page: name });
 
-    if (method === 'POST' && !path.startsWith('/api/') && path !== '/auth/apple/callback') {
+    if ((method === 'POST' || method === 'PUT') && !path.startsWith('/api/') && path !== '/auth/apple/callback') {
       // Forms must come from this site.
       if (request.headers.origin !== origin) return send(response, 403, 'Forbidden', { 'Content-Type': 'text/plain' });
     }
@@ -215,6 +317,56 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
           return json(response, 502, { error: 'Art Institute unavailable' });
         }
       }
+      if (path === '/galleries' || path === '/manage/') return redirect(response, path === '/galleries' ? '/galleries/' : '/manage');
+      if (path === '/galleries/') {
+        return html(response, 200, { user, page: 'galleries', title: 'Seven gallery styles', styles: ['/assets/themes.css'],
+          body: gp.directory({ demos: galleries.demos() }) });
+      }
+      const g = path.match(/^\/g\/([a-z0-9-]{1,60})(\/(?:about\/|c\/([\w-]{1,60})\/|w\/([\w-]{1,60})\/)?)?$/);
+      if (g) {
+        const item = galleries.bySlug(g[1]);
+        if (item) {
+          if (!g[2]) return redirect(response, `/g/${item.slug}/`);
+          const upload = item.upload_id ? galleries.mediaById(item.id, item.upload_id) : null;
+          const view = { gallery: item, source: gp.musicSource(item, upload), sourceTitle: item.listen === 'upload' ? upload?.title : '' };
+          if (g[2] === '/') return galleryHtml(response, 200, { ...view, body: gp.galleryHome({ gallery: item, collections: galleries.collections(item.id), upload }) });
+          if (g[2] === '/about/') return galleryHtml(response, 200, { ...view, title: 'About', body: gp.aboutPage({ gallery: item }) });
+          if (g[3]) {
+            const collection = galleries.collection(item.id, g[3]);
+            if (collection) return galleryHtml(response, 200, { ...view, title: collection.title, description: collection.intro,
+              body: gp.collectionPage({ gallery: item, collection, works: galleries.works(collection.id) }) });
+          }
+          if (g[4]) {
+            const work = galleries.work(item.id, g[4]);
+            if (work) {
+              const collection = galleries.collection(item.id, work.collection_id);
+              const list = galleries.works(collection.id);
+              const index = list.findIndex(w => w.id === work.id);
+              return galleryHtml(response, 200, { ...view, title: work.title, description: [work.title, work.creator, work.date].filter(Boolean).join(', '),
+                body: gp.workPage({ gallery: item, collection, work, previous: list[index - 1], next: list[index + 1] }) });
+            }
+          }
+        }
+        return page(404, 'auth', { title: 'Not found', body: pages.notFound() });
+      }
+      const m = path.match(/^\/media\/([\w-]{36})\/([\w-]{36})\.([a-z0-9]{2,5})$/);
+      if (m) {
+        const item = galleries.mediaById(m[1], m[2]);
+        if (item && item.ext === m[3]) return serveMedia(request, response, item);
+        return send(response, 404, 'Not found', { 'Content-Type': 'text/plain' });
+      }
+      if (path === '/manage') {
+        if (!user) return redirect(response, '/signin?next=/manage');
+        return manageView(response, 200, { user, body: gp.manageHome({ mine: galleries.mine(user.id), demos: galleries.demos(), error: url.searchParams.get('error') || '' }) });
+      }
+      const mg = path.match(/^\/manage\/([a-z0-9-]{1,60})$/);
+      if (mg) {
+        if (!user) return redirect(response, `/signin?next=${encodeURIComponent(path)}`);
+        const item = owned(mg[1], user);
+        if (!item) return page(404, 'auth', { title: 'Not found', body: pages.notFound() });
+        const notice = { saved: 'Saved.', added: 'Collection added.', deleted: 'Deleted.' }[url.searchParams.get('notice')] || '';
+        return manageGalleryView(response, user, 200, item, { notice });
+      }
       if (path === '/api/me') {
         const account = db.userForSession(bearer);
         if (!account) return json(response, 401, { error: 'Not signed in' });
@@ -223,8 +375,82 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
       return page(404, 'auth', { title: 'Not found', body: pages.notFound() });
     }
 
-    if (method !== 'POST') return send(response, 405, 'Method not allowed', { Allow: 'GET, HEAD, POST' });
+    if (method === 'PUT') {
+      const up = path.match(/^\/manage\/([a-z0-9-]{1,60})\/media$/);
+      if (!up) return send(response, 404, 'Not found', { 'Content-Type': 'text/plain' });
+      if (!user) return json(response, 401, { error: 'Sign in first' });
+      const item = owned(up[1], user);
+      if (!item) return json(response, 404, { error: 'Not found' });
+      if (!allowed('upload:' + user.id, 20, 36e5)) return json(response, 429, { error: 'Too many uploads. Try again later.' });
+      return receiveUpload(request, response, item);
+    }
+    if (method !== 'POST') return send(response, 405, 'Method not allowed', { Allow: 'GET, HEAD, POST, PUT' });
     const form = await body(request);
+
+    if (path.startsWith('/manage/')) {
+      if (!user) return redirect(response, '/signin?next=/manage');
+      if (path === '/manage/new' || path === '/manage/copy') {
+        if (galleries.mine(user.id).length >= 10) return redirect(response, '/manage?error=' + encodeURIComponent('You can have up to 10 galleries.'));
+        if (path === '/manage/copy') {
+          const source = galleries.bySlug(String(form.from || ''));
+          if (!source || !(source.demo || source.owner_id === user.id)) return redirect(response, '/manage');
+          const copy = galleries.copy(source, user.id, `${source.name} (copy)`.slice(0, 80));
+          return redirect(response, `/manage/${copy.slug}?notice=saved`);
+        }
+        const name = String(form.name || '').trim().slice(0, 80);
+        const theme = themeIds.has(form.theme) ? form.theme : 'swiss';
+        if (!name) return redirect(response, '/manage?error=' + encodeURIComponent('Give the gallery a name.'));
+        const created = galleries.createGallery({ ownerId: user.id, name, slug: galleries.freeSlug(name), theme });
+        return redirect(response, `/manage/${created.slug}?notice=saved`);
+      }
+      const route = path.match(/^\/manage\/([a-z0-9-]{1,60})\/(settings|delete|collections|collections\/([\w-]{1,60})\/(move|delete)|media\/([\w-]{1,60})\/delete)$/);
+      const item = route && owned(route[1], user);
+      if (!item) return page(404, 'auth', { title: 'Not found', body: pages.notFound() });
+      const back = `/manage/${item.slug}`;
+      if (route[2] === 'settings') {
+        const name = String(form.name || '').trim().slice(0, 80);
+        const { music, error } = normaliseMusic(form);
+        if (!name || error) return manageGalleryView(response, user, 400, item, { error: error || 'Give the gallery a name.' });
+        const listen = ['soundcloud', 'apple', 'bandcamp', 'upload'].includes(form.listen) ? form.listen : item.listen;
+        const upload = form.upload_id && galleries.mediaById(item.id, String(form.upload_id)) ? String(form.upload_id) : null;
+        if (listen === 'upload' && !upload) return manageGalleryView(response, user, 400, item, { error: 'Upload a file and choose it to play your own music first.' });
+        if (listen !== 'upload' && !music[listen]) return manageGalleryView(response, user, 400, item, { error: 'Add a link for the service you want to play first.' });
+        galleries.update(item, { name, tagline: String(form.tagline || '').trim().slice(0, 140), theme: themeIds.has(form.theme) ? form.theme : item.theme, music, listen, upload_id: upload });
+        return redirect(response, back + '?notice=saved');
+      }
+      if (route[2] === 'delete') {
+        if (form.confirm !== 'yes') return redirect(response, back);
+        galleries.deleteGallery(item.id);
+        await rm(resolve(mediaDir, item.id), { recursive: true, force: true });
+        return redirect(response, '/manage');
+      }
+      if (route[2] === 'collections') {
+        const title = String(form.title || '').trim().slice(0, 100);
+        const source = String(form.source || '');
+        if (!title || !SOURCES[source]) return manageGalleryView(response, user, 400, item, { error: 'Give the collection a title and choose a source.' });
+        if (!allowed('collect:' + user.id, 20, 36e5)) return manageGalleryView(response, user, 429, item, { error: 'Too many new collections. Try again later.' });
+        let works;
+        try {
+          works = await fetchWorks(source, String(form.query || '').slice(0, 4000), { fetchImpl, gallery });
+        } catch (error) {
+          return manageGalleryView(response, user, 400, item, { error: error.message.startsWith('Enter') || error.message.startsWith('Paste') ? error.message : 'The collection source didn’t answer. Try again shortly.' });
+        }
+        if (!works.length) return manageGalleryView(response, user, 400, item, { error: 'Nothing openly licensed matched. Try other words.' });
+        galleries.addCollection(item.id, { title, intro: String(form.intro || '').trim().slice(0, 300), source, query: String(form.query || '').slice(0, 500) }, works);
+        return redirect(response, back + '?notice=added');
+      }
+      if (route[4] === 'move') { galleries.move(item.id, route[3], form.direction); return redirect(response, back); }
+      if (route[4] === 'delete') { galleries.deleteCollection(item.id, route[3]); return redirect(response, back + '?notice=deleted'); }
+      if (route[5]) {
+        const media = galleries.mediaById(item.id, route[5]);
+        if (media) {
+          if (item.upload_id === media.id) galleries.update(item, { upload_id: null, listen: item.listen === 'upload' ? (['soundcloud', 'apple', 'bandcamp'].find(s => item.music[s]) || 'soundcloud') : item.listen });
+          galleries.deleteMedia(item.id, media.id);
+          await unlink(mediaPath(media)).catch(() => {});
+        }
+        return redirect(response, back + '?notice=deleted');
+      }
+    }
 
     if (path === '/auth/email') {
       const email = String(form.email || '').trim().toLowerCase();
@@ -302,6 +528,7 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     if (path === '/account/delete') {
       if (!user) return redirect(response, '/signin?next=/account');
       if (form.confirm !== 'yes') return redirect(response, '/account');
+      for (const item of galleries.mine(user.id)) await rm(resolve(mediaDir, item.id), { recursive: true, force: true });
       db.deleteUser(user.id);
       return html(response, 200, { title: 'Account deleted', body: pages.deleted(), page: 'auth' },
         { 'Set-Cookie': cookie(sessionCookie, '', { maxAge: 0 }) });

@@ -79,12 +79,19 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     return next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/play/';
   };
 
-  const securityHeaders = (play = false) => ({
+  // The demo site embeds the official SoundCloud, Apple Music and Bandcamp players, and nothing else.
+  const demoPolicy = "default-src 'self'; script-src 'self' https://w.soundcloud.com; " +
+    "frame-src https://w.soundcloud.com https://embed.music.apple.com https://bandcamp.com; " +
+    "connect-src 'self' https://wave.sndcdn.com https://wis.sndcdn.com; img-src 'self' data: https:; media-src 'self' blob:; " +
+    "style-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
+  const securityHeaders = (mode = 'site') => ({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     ...(secure ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}),
-    ...(play
+    ...(mode === 'play'
       ? { 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(self), microphone=(self), fullscreen=(self)' }
+      : mode === 'demo'
+      ? { 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(), microphone=(self)', 'Content-Security-Policy': demoPolicy }
       : {
           'X-Frame-Options': 'DENY',
           'Permissions-Policy': 'camera=(), microphone=()',
@@ -124,7 +131,7 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     return Object.fromEntries(new URLSearchParams(text));
   }
 
-  async function serveFile(response, base, relative, play) {
+  async function serveFile(response, base, relative, mode = 'site') {
     const directory = resolve(root, base);
     let file = resolve(directory, '.' + decodeURIComponent(relative));
     if (file !== directory && !file.startsWith(directory + sep)) return false;
@@ -132,7 +139,7 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
       if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
       const data = await readFile(file);
       response.writeHead(200, {
-        ...securityHeaders(play),
+        ...securityHeaders(mode),
         'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream',
         'Cache-Control': extname(file) === '.html' ? 'no-cache' : 'public, max-age=3600',
       });
@@ -192,9 +199,11 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
       if (path === '/support') return page(200, 'prose', { title: 'Support', body: pages.support() });
       if (path.startsWith('/assets/') && await serveFile(response, 'site/public', path.slice('/assets'.length))) return;
       if (path === '/play') return redirect(response, '/play/');
+      if (path === '/demo') return redirect(response, '/demo/');
+      if (path.startsWith('/demo/') && await serveFile(response, 'site/demo', path.slice('/demo'.length), 'demo')) return;
       if (path.startsWith('/play/')) {
         if (!user) return redirect(response, '/signin?next=/play/');
-        if (await serveFile(response, 'site/play', path.slice('/play'.length) || '/', true)) return;
+        if (await serveFile(response, 'site/play', path.slice('/play'.length) || '/', 'play')) return;
       }
       if (path.startsWith('/api/gallery/')) {
         if (!user) return json(response, 401, { error: 'Sign in first' });

@@ -184,3 +184,18 @@ test('deleting an account ends its sessions', async () => {
 test('the privacy notice names the data controller', async () => {
   assert.match(await (await get('/privacy')).text(), /The data controller is Test Controller/);
 });
+
+test('the persistent-player demo is public and allows only the three services’ players', async () => {
+  const demo = await get('/demo/');
+  assert.equal(demo.status, 200);
+  const policy = demo.headers.get('content-security-policy');
+  assert.match(policy, /frame-src https:\/\/w\.soundcloud\.com https:\/\/embed\.music\.apple\.com https:\/\/bandcamp\.com/);
+  assert.match(policy, /script-src 'self' https:\/\/w\.soundcloud\.com/);
+  const html = await demo.text();
+  assert.match(html, /universalis-player\.js/);
+  assert.doesNotMatch(html, /Dempsey|Michael/);
+  for (const page of ['/demo/exhibition/', '/demo/artists/', '/demo/visit/', '/assets/universalis-player.js', '/demo/assets/demo-pulse.wav']) {
+    assert.equal((await get(page)).status, 200, page);
+  }
+  assert.equal((await get('/demo')).headers.get('location'), '/demo/');
+});

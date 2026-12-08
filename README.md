@@ -33,6 +33,10 @@ The listening room opens with the original introduction. Close the listening roo
 
 `renderer-source/v1.18.3/` contains the newest editable GPU renderer source recovered from the original publication archive. The live renderer includes subsequent changes and runs from the shipped `gpu-evolution.js` bundle. Rebuilding the exact live bundle from equivalent unbundled source has not been verified. See the [renderer source notes](renderer-source/README.md) for scope.
 
+## Persistent player for websites
+
+The original idea, for any website: a SoundCloud, Apple Music or Bandcamp stream, or the site's own audio, keeps playing as visitors move between pages. One script tag adds it. See [docs/persistent-player.md](docs/persistent-player.md); the demo is at `/demo/`.
+
 ## universalis.music
 
 `npm start` runs the product site, accounts and the browser player (see [docs/site.md](docs/site.md)). Build the player first with `npm run build:play`.

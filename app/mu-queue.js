@@ -369,7 +369,7 @@
     // ---------- Selection ----------
     function stopCurrent() {
       if (scWidget && scLoaded >= 0) scWidget.pause();
-      if (musicKitReady) void musicKitReady.then(music => { if (music && current()?.mk !== true) music.stop?.(); });
+      if (musicKitReady) void musicKitReady.then(music => { if (music && current()?.mk !== true) Promise.resolve(music.stop?.()).catch(() => {}); });
       media?.pause();
       media?.remove();
       media = null;
@@ -420,7 +420,16 @@
         const entry = current();
         if (!entry) return;
         if (entry.service === 'soundcloud') { if (scWidget && scLoaded === entry.group) scWidget.play(); else void playSoundCloud(entry, true); }
-        else if (entry.mk) void musicKitReady?.then(music => music?.nowPlayingItem ? music.play() : playApple(entry, true));
+        else if (entry.mk) {
+          void musicKitReady?.then(music => {
+            if (!music) return;
+            // MusicKit refuses play() while it is already playing or starting.
+            const states = window.MusicKit?.PlaybackStates || MK_STATE;
+            if (music.playbackState === states.playing || music.playbackState === 1) return;
+            if (music.nowPlayingItem?.id === entry.songId) return music.play().catch(() => {});
+            return playApple(entry, true);
+          });
+        }
         else if (media) media.play().catch(() => {});
         else if (external) {
           hint.hidden = false;
@@ -435,7 +444,7 @@
       pause() {
         const entry = current();
         if (entry?.service === 'soundcloud') scWidget?.pause();
-        else if (entry?.mk) void musicKitReady?.then(music => music?.pause());
+        else if (entry?.mk) void musicKitReady?.then(music => { try { music?.pause(); } catch {} });
         else if (media) media.pause();
         else if (external && playing) {
           // The only way to quieten an embedded service from outside is to reload its player.
@@ -449,7 +458,7 @@
       seekTo(ms) {
         const entry = current();
         if (entry?.service === 'soundcloud') scWidget?.seekTo(ms);
-        else if (entry?.mk) void musicKitReady?.then(music => music?.seekToTime(Math.max(0, ms / 1000)));
+        else if (entry?.mk) void musicKitReady?.then(music => Promise.resolve(music?.seekToTime(Math.max(0, ms / 1000))).catch(() => {}));
         else if (media) media.currentTime = Math.max(0, ms / 1000);
       },
       setVolume(value) {

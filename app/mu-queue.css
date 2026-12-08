@@ -3,7 +3,11 @@
 .mu-queue-stage { position: relative; }
 .mu-queue-stage audio { display: none; }
 .mu-queue-stage .mu-queue-soundcloud { display: block; width: 100%; border: 0; }
-#studio-soundcloud:not([data-mu-queue-service="soundcloud"]) .mu-queue-soundcloud { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* SoundCloud's player stays loaded while another service plays. It keeps its real size,
+   because it draws its waveform at that size, and is simply moved out of sight. */
+#studio-soundcloud:not([data-mu-queue-service="soundcloud"]) .mu-queue-soundcloud {
+  position: absolute; top: 0; left: 0; width: 320px; height: 166px; opacity: 0; pointer-events: none;
+  clip-path: inset(50%); z-index: -1; }
 .mu-queue-external { display: block; width: 100%; border: 0; border-radius: 10px; background: #111; }
 #studio-soundcloud .mu-queue-stage .mu-queue-apple { height: 175px !important; }
 #studio-soundcloud .mu-queue-stage .mu-queue-bandcamp { height: 120px !important; }

@@ -2,20 +2,18 @@
 import { escape } from './pages.mjs';
 import { THEMES, SERVICES, SOURCES } from './galleries.mjs';
 
+let origin = '';
+export const setPublicOrigin = value => { origin = value; };
+const publicOrigin = () => origin;
 const themeOf = id => THEMES.find(t => t.id === id) || THEMES[0];
 
 export function mediaUrl(gallery, media) {
   return media ? `/media/${gallery.id}/${media.id}.${media.ext}` : '';
 }
 
-export function musicSource(gallery, upload) {
-  if (gallery.listen === 'upload') return mediaUrl(gallery, upload);
-  return gallery.music?.[gallery.listen] || gallery.music?.soundcloud || gallery.music?.apple || gallery.music?.bandcamp || '';
-}
-
 // ---------- Public gallery ----------
 
-export function galleryLayout({ gallery, title, body, source, sourceTitle, description }) {
+export function galleryLayout({ gallery, title, body, description }) {
   const theme = themeOf(gallery.theme);
   const base = `/g/${escape(gallery.slug)}/`;
   return `<!doctype html>
@@ -27,8 +25,7 @@ export function galleryLayout({ gallery, title, body, source, sourceTitle, descr
 <meta name="description" content="${escape(description || gallery.tagline || gallery.name)}">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/themes.css">
-<script defer src="/assets/gallery.js"></script>
-<script defer src="/assets/universalis-player.js"${source ? ` data-source="${escape(source)}"` : ''}${sourceTitle ? ` data-title="${escape(sourceTitle)}"` : ''}></script>
+<script defer src="/mu/mu.js" data-gallery="${escape(gallery.slug)}"></script>
 </head>
 <body class="g">
 <a class="g-skip" href="#main">Skip to content</a>
@@ -37,28 +34,18 @@ export function galleryLayout({ gallery, title, body, source, sourceTitle, descr
   <nav aria-label="Gallery">
     <a href="${base}">Collections</a>
     <a href="${base}about/">About</a>
+    <a href="${base}" data-mu-room>Listening room</a>
   </nav>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="g-foot">
-  <p>${gallery.demo ? 'A demonstration gallery. ' : ''}Works are public domain or openly licensed; each credit is shown with the work. Music plays in each service’s own player.</p>
+  <p>${gallery.demo ? 'A demonstration gallery: this site stands in for a gallery’s own website, with Musica Universalis added. ' : ''}Works are public domain or openly licensed; each credit is shown with the work.</p>
   <p><a href="/galleries/" data-universalis-reload>Seven styles</a> · <a href="/" data-universalis-reload>Made with Universalis</a></p>
 </footer>
 </body>
 </html>`;
-}
-
-function listenSwitch(gallery, upload) {
-  const options = ['soundcloud', 'apple', 'bandcamp'].filter(s => gallery.music?.[s])
-    .map(s => [s, gallery.music[s]]);
-  if (upload) options.push(['upload', mediaUrl(gallery, upload)]);
-  if (options.length < 2) return '';
-  return `<div class="g-listen" role="group" aria-label="Listen with">
-    <span>Listen with</span>
-    ${options.map(([service, url]) => `<button type="button" data-source="${escape(url)}"${service === 'upload' ? ` data-title="${escape(upload.title)}"` : ''} aria-pressed="${service === gallery.listen}">${escape(service === 'upload' ? upload.title : SERVICES[service])}</button>`).join('')}
-  </div>`;
 }
 
 export function galleryHome({ gallery, collections, upload }) {
@@ -69,7 +56,7 @@ export function galleryHome({ gallery, collections, upload }) {
   <p class="g-kicker">${escape(theme.name)} · ${escape(theme.period)}</p>
   <h1>${escape(gallery.name)}</h1>
   ${gallery.tagline ? `<p class="g-tagline">${escape(gallery.tagline)}</p>` : ''}
-  ${listenSwitch(gallery, upload)}
+  <p class="g-room"><a href="${base}" data-mu-room>Enter the listening room</a></p>
 </section>
 <section class="g-collections" aria-label="Collections">
   ${collections.length ? collections.map((c, i) => `<a class="g-card" href="${base}c/${escape(c.id)}/">
@@ -130,8 +117,8 @@ export function aboutPage({ gallery }) {
 </header>
 <section class="g-prose">
   <p>This gallery is styled after <strong>${escape(theme.name)}</strong> design (${escape(theme.period)}): ${escape(theme.blurb.toLowerCase())}</p>
-  <p>Press play and keep exploring: the music carries on as you move from room to room.</p>
-  ${services.length ? `<p>Music is available from ${services.map(s => escape(SERVICES[s])).join(', ')}, each in its own official player.</p>` : ''}
+  <p>Open Musica Universalis from the corner of any page and press play. The music carries on as you move from room to room, and the listening room turns it and this collection into moving light.</p>
+  ${services.length ? `<p>The programme draws on ${services.map(s => escape(SERVICES[s])).join(', ')}, each playing through its own official player.</p>` : ''}
   <p>Every work here is public domain or openly licensed, or an original made for the gallery. Each work’s page shows its licence and a link to its source.</p>
 </section>`;
 }
@@ -140,9 +127,9 @@ export function aboutPage({ gallery }) {
 
 export function directory({ demos }) {
   return `<section class="band">
-  <p class="eyebrow">Universalis for galleries</p>
-  <h1>Seven styles, five hundred years</h1>
-  <p class="lede">Every gallery chooses a visual style from five centuries of graphic design, a collection of open-licensed art, and a music programme that keeps playing as visitors explore. Open a demo and press play.</p>
+  <p class="eyebrow">Musica Universalis for galleries</p>
+  <h1>Seven gallery sites, one listening room</h1>
+  <p class="lede">These seven sites stand in for galleries’ own websites, each in a style from five centuries of graphic design. Each has Musica Universalis added with one line: open the player from the corner, press play and keep browsing, or enter the listening room to see the collection move with the music.</p>
   <div class="theme-grid">
     ${demos.map(g => { const t = themeOf(g.theme); return `<a class="theme-card" href="/g/${escape(g.slug)}/">
       <span class="swatch swatch-${escape(t.id)}" aria-hidden="true"><span>Aa</span></span>
@@ -194,7 +181,9 @@ export function manageHome({ mine, demos, error }) {
 </section>`;
 }
 
-export function manageGallery({ gallery, collections, media, error, notice, usedBytes, limitBytes }) {
+const SERVICE_OF = url => /soundcloud\.com/.test(url) ? 'SoundCloud' : /music\.apple\.com/.test(url) ? 'Apple Music' : /bandcamp\.com/.test(url) ? 'Bandcamp' : 'Link';
+
+export function manageGallery({ gallery, collections, media, queue, musicKit, error, notice, usedBytes, limitBytes }) {
   const base = `/manage/${escape(gallery.slug)}`;
   const music = gallery.music || {};
   const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0);
@@ -211,19 +200,34 @@ export function manageGallery({ gallery, collections, media, error, notice, used
     <label>Tagline <input name="tagline" maxlength="140" value="${escape(gallery.tagline)}"></label>
     ${themeChooser(gallery.theme)}
 
-    <h2>Music</h2>
-    <p class="small">Paste a playlist or album from any of the services. Choose which one visitors hear first; they can switch between the others.</p>
-    <label>SoundCloud link <input name="soundcloud" type="url" value="${escape(music.soundcloud || '')}" placeholder="https://soundcloud.com/…/sets/…"></label>
-    <label>Apple Music link <input name="apple" type="url" value="${escape(music.apple || '')}" placeholder="https://music.apple.com/…"></label>
-    <label>Bandcamp embed link <input name="bandcamp" value="${escape(music.bandcamp || '')}" placeholder="https://bandcamp.com/EmbeddedPlayer/album=…"></label>
-    <fieldset class="radio-row"><legend>Plays first</legend>
-      ${Object.entries(SERVICES).map(([id, label]) => `<label><input type="radio" name="listen" value="${id}"${gallery.listen === id ? ' checked' : ''}> ${escape(label)}</label>`).join('')}
-    </fieldset>
-    ${media.length ? `<fieldset class="radio-list"><legend>Upload to play</legend>
-      ${media.map(m => `<label><input type="radio" name="upload_id" value="${escape(m.id)}"${gallery.upload_id === m.id ? ' checked' : ''}> ${escape(m.title)} <span class="small">${escape(m.kind)} · ${mb(m.bytes)} MB</span></label>`).join('')}
-    </fieldset>` : ''}
-    <button class="button primary" type="submit">Save details and music</button>
+    <button class="button primary" type="submit">Save details</button>
   </form>
+
+  <section aria-labelledby="queue-title">
+    <h2 id="queue-title">Music queue</h2>
+    <p class="small">One programme, played in order in the Musica Universalis player on your website. SoundCloud playlists open into their tracks${musicKit ? ', and so do Apple Music playlists and albums' : ''}. Uploads play with their own waveform, and the particles follow them.</p>
+    ${queue.length ? `<ol class="collection-list queue-list">${queue.map((entry, i) => `<li>
+      <span class="thumb queue-service">${entry.media ? (entry.media.kind === 'video' ? 'Video' : 'Upload') : escape(SERVICE_OF(entry.url))}</span>
+      <span><strong>${escape(entry.media ? entry.media.title : entry.title || (/\/sets\//.test(entry.url) ? 'SoundCloud playlist' : SERVICE_OF(entry.url) + (/bandcamp/.test(entry.url) ? ' album' : ' link')))}</strong><br><span class="small queue-url">${escape(entry.media ? `${entry.media.kind} upload` : entry.url)}</span></span>
+      <span class="row-actions">
+        <form method="post" action="${base}/queue/${i}/move"><input type="hidden" name="direction" value="up"><button class="link" type="submit"${i === 0 ? ' disabled' : ''}>Up</button></form>
+        <form method="post" action="${base}/queue/${i}/move"><input type="hidden" name="direction" value="down"><button class="link" type="submit"${i === queue.length - 1 ? ' disabled' : ''}>Down</button></form>
+        <form method="post" action="${base}/queue/${i}/delete"><button class="link" type="submit">Remove</button></form>
+      </span></li>`).join('')}</ol>` : '<p class="small">The queue is empty. Add a playlist, an album or one of your uploads.</p>'}
+    <form method="post" action="${base}/queue" class="stack">
+      <label>SoundCloud, Apple Music or Bandcamp link <input name="url" placeholder="https://soundcloud.com/…/sets/…  ·  https://music.apple.com/…  ·  Bandcamp embed code"></label>
+      <label>Title <span class="small">(optional)</span> <input name="title" maxlength="100"></label>
+      ${media.length ? `<label>Or one of your uploads <select name="media"><option value="">Choose an upload</option>${media.map(m => `<option value="${escape(m.id)}">${escape(m.title)} (${escape(m.kind)})</option>`).join('')}</select></label>` : ''}
+      <button class="button primary" type="submit">Add to the queue</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="embed-title">
+    <h2 id="embed-title">Add it to your website</h2>
+    <p class="small">Put this line in every page of your website, before <code>&lt;/body&gt;</code>. Your site stays as it is: visitors get the Musica Universalis player in the corner, music that carries on between your pages, and a listening room built from this collection.</p>
+    <pre class="embed-code"><code>&lt;script defer src="${escape(publicOrigin())}/mu/mu.js" data-gallery="${escape(gallery.slug)}"&gt;&lt;/script&gt;</code></pre>
+    <p class="small">Add <code>data-mu-room</code> to any link or button to open the listening room from it.</p>
+  </section>
 
   <section class="uploads" aria-labelledby="uploads-title">
     <h2 id="uploads-title">Your music and video</h2>

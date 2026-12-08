@@ -199,33 +199,35 @@ test('the privacy notice names the data controller', async () => {
   assert.match(await (await get('/privacy')).text(), /The data controller is Test Controller/);
 });
 
-test('the persistent-player demo is public and allows only the three services’ players', async () => {
+test('the website demo is public and carries the Musica Universalis embed', async () => {
   const demo = await get('/demo/');
   assert.equal(demo.status, 200);
   const policy = demo.headers.get('content-security-policy');
   assert.match(policy, /frame-src https:\/\/w\.soundcloud\.com https:\/\/embed\.music\.apple\.com https:\/\/bandcamp\.com/);
-  assert.match(policy, /script-src 'self' https:\/\/w\.soundcloud\.com/);
+  assert.match(policy, /script-src 'self' 'wasm-unsafe-eval' https:\/\/w\.soundcloud\.com https:\/\/js-cdn\.music\.apple\.com/);
   const html = await demo.text();
-  assert.match(html, /universalis-player\.js/);
+  assert.match(html, /<script defer src="\/mu\/mu\.js" data-config="\{&quot;title&quot;: &quot;Meridian Hall&quot;/);
   assert.doesNotMatch(html, /Dempsey|Michael/);
-  for (const page of ['/demo/exhibition/', '/demo/artists/', '/demo/visit/', '/assets/universalis-player.js', '/demo/assets/demo-pulse.wav']) {
+  for (const page of ['/demo/exhibition/', '/demo/artists/', '/demo/visit/', '/demo/assets/demo-pulse.wav']) {
     assert.equal((await get(page)).status, 200, page);
   }
   assert.equal((await get('/demo')).headers.get('location'), '/demo/');
 });
 
-test('seven demo galleries are public, themed and carry the persistent player', async () => {
+test('seven demo galleries are themed sites that carry the Musica Universalis embed', async () => {
   const directory = await get('/galleries/');
   assert.equal(directory.status, 200);
   const list = await directory.text();
   for (const theme of ['renaissance', 'victorian', 'nouveau', 'bauhaus', 'swiss', 'psychedelic', 'memphis']) assert.match(list, new RegExp(`swatch-${theme}`));
   const home = await get('/g/maison-mucha/');
   assert.equal(home.status, 200);
-  assert.match(home.headers.get('content-security-policy'), /frame-src https:\/\/w\.soundcloud\.com https:\/\/embed\.music\.apple\.com https:\/\/bandcamp\.com/);
+  const policy = home.headers.get('content-security-policy');
+  assert.match(policy, /frame-src https:\/\/w\.soundcloud\.com https:\/\/embed\.music\.apple\.com https:\/\/bandcamp\.com/);
+  assert.match(policy, /script-src [^;]*https:\/\/js-cdn\.music\.apple\.com/);
   const page = await home.text();
   assert.match(page, /data-theme="nouveau"/);
-  assert.match(page, /universalis-player\.js" data-source="https:\/\/(music\.apple\.com|soundcloud\.com|bandcamp\.com)\//);
-  for (const service of ['SoundCloud', 'Apple Music', 'Bandcamp']) assert.match(page, new RegExp(`>${service}</button>`));
+  assert.match(page, /<script defer src="\/mu\/mu\.js" data-gallery="maison-mucha"><\/script>/);
+  assert.match(page, /data-mu-room/);
   const collection = page.match(/href="(\/g\/maison-mucha\/c\/[\w-]+\/)"/)[1];
   const works = await (await get(collection)).text();
   const work = works.match(/href="(\/g\/maison-mucha\/w\/[\w-]+\/)"/)[1];
@@ -234,7 +236,23 @@ test('seven demo galleries are public, themed and carry the persistent player', 
   assert.equal((await get('/g/nope/')).status, 404);
 });
 
-test('managers create galleries, choose a theme, music and source, and upload their own music', async () => {
+test('the embed reads a gallery queue, artwork and accent from any website', async () => {
+  const response = await get('/api/mu/maison-mucha');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('access-control-allow-origin'), '*');
+  const room = await response.json();
+  assert.deepEqual(room.queue.map(entry => new URL(entry.url).hostname), ['bandcamp.com', 'soundcloud.com', 'music.apple.com']);
+  assert.equal(room.queue[0].title, 'Dalberto plays Debussy');
+  assert.equal(room.queue[2].title, 'Erik Satie Essentials');
+  assert.ok(room.artwork.images.length > 3);
+  assert.ok(room.artwork.images.every(image => Number.isInteger(image.id) && image.url.startsWith('http')));
+  assert.equal(room.accent, '#c39a52');
+  assert.equal(room.musicKit, false);
+  assert.equal((await get('/api/mu/nope')).status, 404);
+  assert.equal((await get('/api/musickit/token')).status, 404);
+});
+
+test('managers create galleries, arrange one queue across services and uploads, and get the embed code', async () => {
   assert.equal((await get('/manage')).headers.get('location'), '/signin?next=/manage');
   const { cookie } = await signInByEmail('curator@example.com');
   const auth = { Cookie: cookie };
@@ -249,23 +267,32 @@ test('managers create galleries, choose a theme, music and source, and upload th
   assert.equal((await get(editor, other)).status, 404);
   assert.equal((await post('/manage/raster/settings', { name: 'Mine now' }, auth)).status, 404);
 
-  const bad = await post(editor + '/settings', { name: 'Bauhaus Archive', theme: 'swiss', soundcloud: 'https://evil.example/x', listen: 'soundcloud' }, auth);
-  assert.equal(bad.status, 400);
-  const saved = await post(editor + '/settings', { name: 'Bauhaus Archive', tagline: 'Form follows function', theme: 'swiss',
-    soundcloud: 'https://soundcloud.com/a/sets/b', bandcamp: '<iframe src="https://bandcamp.com/EmbeddedPlayer/album=1/size=large/"></iframe>', listen: 'bandcamp' }, auth);
-  assert.equal(saved.status, 303);
-  const themed = await (await get('/g/bauhaus-archive/')).text();
-  assert.match(themed, /data-theme="swiss"/);
-  assert.match(themed, /data-source="https:\/\/bandcamp\.com\/EmbeddedPlayer\/album=1\/size=large\/"/);
+  assert.equal((await post(editor + '/settings', { name: 'Bauhaus Archive', tagline: 'Form follows function', theme: 'swiss' }, auth)).status, 303);
+  assert.match(await (await get('/g/bauhaus-archive/')).text(), /data-theme="swiss"/);
+
+  // The queue: links from each service, checked, in the order the manager sets.
+  assert.equal((await post(editor + '/queue', { url: 'https://evil.example/x' }, auth)).status, 400);
+  assert.equal((await post(editor + '/queue', { url: 'https://someone.bandcamp.com/album/x' }, auth)).status, 400);
+  for (const url of ['https://soundcloud.com/a/sets/b', 'https://music.apple.com/us/album/kind-of-blue/268443092',
+    '<iframe src="https://bandcamp.com/EmbeddedPlayer/album=1/size=large/"></iframe>']) {
+    assert.equal((await post(editor + '/queue', { url }, auth)).status, 303);
+  }
+  await post(editor + '/queue/2/move', { direction: 'up' }, auth);
+  let room = await (await get('/api/mu/bauhaus-archive')).json();
+  assert.deepEqual(room.queue.map(e => new URL(e.url).hostname), ['soundcloud.com', 'bandcamp.com', 'music.apple.com']);
+  assert.equal(room.queue[2].title, 'Kind Of Blue');
+  assert.equal(room.accent, '#ff2a36');
+  const editorPage = await (await get(editor, auth)).text();
+  assert.match(editorPage, /src="http:\/\/localhost(:\d+)?\/mu\/mu\.js" data-gallery="bauhaus-archive"/);
 
   const added = await post(editor + '/collections', { title: 'Posters', source: 'commons', query: 'Mucha' }, auth);
   assert.equal(added.status, 303);
-  const editorPage = await (await get(editor, auth)).text();
-  assert.match(editorPage, /Posters<\/strong><br><span class="small">2 works/);
-  const aic = await post(editor + '/collections', { title: 'Paintings', source: 'aic', query: 'Seurat' }, auth);
-  assert.equal(aic.status, 303);
+  assert.match(await (await get(editor, auth)).text(), /Posters<\/strong><br><span class="small">2 works/);
+  assert.equal((await post(editor + '/collections', { title: 'Paintings', source: 'aic', query: 'Seurat' }, auth)).status, 303);
+  room = await (await get('/api/mu/bauhaus-archive')).json();
+  assert.equal(room.artwork.images[0].credit.artist, 'Alphonse Mucha');
 
-  // Uploads: wrong type refused, audio accepted and served with ranges, then playable.
+  // Uploads: wrong type refused, audio accepted, served with ranges to any site, and queued.
   const put = (body, type, headers = auth) => fetch(base + editor + '/media?name=Overture.mp3', { method: 'PUT', body, headers: { 'Content-Type': type, Origin: 'http://localhost', ...headers } });
   assert.equal((await put('x', 'text/html')).status, 415);
   assert.equal((await put('x', 'audio/mpeg', other)).status, 404);
@@ -276,15 +303,24 @@ test('managers create galleries, choose a theme, music and source, and upload th
   const part = await get(url, { Range: 'bytes=0-99' });
   assert.equal(part.status, 206);
   assert.equal(part.headers.get('content-range'), 'bytes 0-99/4000');
+  assert.equal(part.headers.get('access-control-allow-origin'), '*');
   assert.equal((await part.arrayBuffer()).byteLength, 100);
-  assert.equal((await post(editor + '/settings', { name: 'Bauhaus Archive', theme: 'swiss', soundcloud: 'https://soundcloud.com/a/sets/b', listen: 'upload', upload_id: id }, auth)).status, 303);
-  assert.match(await (await get('/g/bauhaus-archive/')).text(), new RegExp(`data-source="${url}" data-title="Overture"`));
+  room = await (await get('/api/mu/bauhaus-archive')).json();
+  assert.equal(room.queue.length, 4);
+  assert.deepEqual(room.queue[3], { url: 'http://localhost' + url, title: 'Overture', kind: 'audio' });
+  await post(editor + '/queue/0/delete', {}, auth);
   await post(editor + '/media/' + id + '/delete', {}, auth);
   assert.equal((await get(url)).status, 404);
+  room = await (await get('/api/mu/bauhaus-archive')).json();
+  assert.deepEqual(room.queue.map(e => new URL(e.url).hostname), ['bandcamp.com', 'music.apple.com']);
 
   // Starting from a demo copies its collections.
   const copy = await post('/manage/copy', { from: 'squiggle' }, auth);
   assert.match(copy.headers.get('location'), /^\/manage\/[a-z-]*squiggle-copy/);
   assert.equal((await post(editor + '/delete', { confirm: 'yes' }, auth)).headers.get('location'), '/manage');
   assert.equal((await get('/g/bauhaus-archive/')).status, 404);
+});
+
+test('performer mode needs an account', async () => {
+  assert.equal((await get('/perform/')).headers.get('location'), '/signin?next=/perform/');
 });

@@ -65,20 +65,20 @@ export function home({ user, appleEnabled }) {
 <section class="hero">
   <canvas class="hero-field" aria-hidden="true"></canvas>
   <div class="hero-copy">
-    <p class="eyebrow">Universalis</p>
+    <p class="eyebrow">Musica Universalis</p>
     <h1>Music you can see.</h1>
-    <p class="lede">Play any music, from any app or speaker. Universalis listens and answers with living particle art, drawn from galaxies, the human figure and great paintings.</p>
+    <p class="lede">A music player that stays with your visitors from page to page, and opens into a room of living particles, galaxies, the human figure and great art, all moving with the music.</p>
     <div class="actions">${cta}</div>
-    <p class="small">Free in your browser. Coming to iPhone, iPad, Mac, Apple TV and Apple Vision Pro.</p>
+    <p class="small">For websites and galleries, for performers, and for anyone listening.</p>
   </div>
 </section>
 
 <section id="how" class="band">
-  <h2>How it works</h2>
+  <h2>Three ways in</h2>
   <ol class="steps">
-    <li><span>1</span><h3>Play your music</h3><p>Use Apple Music, Spotify, SoundCloud, YouTube Music, a record player or a live band. Universalis doesn’t need your streaming accounts.</p></li>
-    <li><span>2</span><h3>Choose Listen</h3><p>Universalis hears the music through your microphone and moves every particle with it. The sound is analysed on your device and never recorded.</p></li>
-    <li><span>3</span><h3>Put it on the big screen</h3><p>Go full screen, or show it on your TV with AirPlay. Your phone becomes the remote.</p></li>
+    <li><span>1</span><h3>On your website</h3><p>Add one line to your site. Visitors get the Musica Universalis player, one queue drawn from SoundCloud, Apple Music, Bandcamp and your own recordings, and music that keeps playing as they move between your pages. Your collection becomes the listening room’s art. <a href="/galleries/">See it on seven gallery sites</a>.</p></li>
+    <li><span>2</span><h3>On stage</h3><p>Producers, bands and DJs plug in a mixer or play a mix, and the room follows every beat. Cue the five phases from the keyboard or a MIDI controller, and send the visuals to a projector from a second window. <a href="/perform/">Open performer mode</a>.</p></li>
+    <li><span>3</span><h3>At home</h3><p>Play music from any app or speaker and let Universalis listen, or open your own files. Go full screen, or show it on your TV with AirPlay. <a href="/play/">Open the player</a>.</p></li>
   </ol>
 </section>
 
@@ -116,7 +116,7 @@ export function home({ user, appleEnabled }) {
 
 <section id="galleries" class="band">
   <h2>For galleries and museums</h2>
-  <p class="intro">Show your collection the way a curator would, with music chosen to go with it. Universalis brings your images into its particle worlds and pairs each room with a programme of licensed music.</p>
+  <p class="intro">Keep your website and add a listening room to it. Musica Universalis plays your music programme across every page of your site, and turns your collection into the art and colour of its particle worlds.</p>
   <p><a class="button primary" href="/galleries/">See seven gallery styles</a> <a class="button" href="/manage">Make your gallery</a> <a class="button" href="mailto:hello@universalis.music?subject=Universalis%20for%20galleries">Talk to us</a></p>
 </section>
 

@@ -1,0 +1,24 @@
+/* Mixed queue: the official players of Apple Music and Bandcamp, and uploaded video,
+   appear as a small card above the MU controls while their entry is playing. */
+.mu-queue-stage { position: relative; }
+.mu-queue-stage audio { display: none; }
+.mu-queue-stage .mu-queue-soundcloud { display: block; width: 100%; border: 0; }
+#studio-soundcloud:not([data-mu-queue-service="soundcloud"]) .mu-queue-soundcloud { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.mu-queue-external { display: block; width: 100%; border: 0; border-radius: 10px; background: #111; }
+#studio-soundcloud .mu-queue-stage .mu-queue-apple { height: 175px !important; }
+#studio-soundcloud .mu-queue-stage .mu-queue-bandcamp { height: 120px !important; }
+.mu-queue-stage video { display: block; width: 100%; max-height: 42vh; border-radius: 10px; background: #000; }
+.mu-queue-hint { margin: 0 0 8px; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .78); }
+.mu-queue-hint.mu-queue-flash { animation: mu-queue-flash .9s ease 2; }
+@keyframes mu-queue-flash { 50% { color: #fff; text-shadow: 0 0 12px rgba(255, 255, 255, .8); } }
+
+#studio-soundcloud.mu-queue-card .ssc-embed {
+  position: fixed !important; right: 16px; top: 64px; bottom: auto !important; left: auto !important; z-index: 2147483000;
+  width: min(380px, calc(100vw - 32px)); height: auto !important; max-height: none !important;
+  display: block !important; visibility: visible !important; opacity: 1 !important; overflow: visible;
+  padding: 12px; border-radius: 16px; background: rgba(12, 12, 14, .92);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45); backdrop-filter: blur(12px);
+}
+#studio-soundcloud.mu-queue-card.ssc-small .ssc-embed { top: auto; bottom: 76px !important; }
+@media (prefers-reduced-motion: reduce) { .mu-queue-hint.mu-queue-flash { animation: none; } }
+.mu-queue-signin { margin-left: 4px; padding: 0; font: inherit; color: #fff; background: none; border: 0; text-decoration: underline; cursor: pointer; }

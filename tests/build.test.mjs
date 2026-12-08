@@ -64,3 +64,30 @@ test('the iOS target bundles the renderer with the native bridge and no third-pa
   vm.runInNewContext(await read('settings.js'), sandbox);
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.window.StudioSoundCloudConfig.artwork)), artwork);
 });
+
+test('the website embed carries the original player, patched to take tracks from the mixed queue', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'universalis-embed-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  await build({ output: temp, target: 'embed' });
+  const read = path => readFile(join(temp, path), 'utf8');
+  for (const file of ['mu.js', 'mu-queue.js', 'mu-queue.css', 'mu-embed.css', 'plugin/player.js', 'plugin/experience.js', 'plugin/gpu-evolution.js', 'plugin/assets/mu-mark.svg']) {
+    assert.ok(existsSync(join(temp, file)), file);
+  }
+  const player = await read('plugin/player.js');
+  assert.match(player, /widget=MQ\?MQ\.widget\(iframe\):window\.SC\.Widget\(iframe\)/);
+  assert.match(player, /const accent=config\.accent\|\|/);
+  assert.match(await read('plugin/waveform.js'), /sound\.waveform_samples/);
+  // The plugin itself is untouched.
+  assert.doesNotMatch(await readFile(new URL('../plugins/studio-persistent-soundcloud/player.js', import.meta.url), 'utf8'), /MUQueue/);
+});
+
+test('the browser player build includes performer mode', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'universalis-perform-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  await build({ output: temp, target: 'play' });
+  const page = await readFile(join(temp, 'perform.html'), 'utf8');
+  assert.match(page, /<base href="\/play\/">/);
+  assert.match(page, /app\/perform-host\.js/);
+  assert.doesNotMatch(page, /play-host\.js|play-config\.js/);
+  for (const match of page.matchAll(/(?:src|href)="([^"/#][^"]*)"/g)) assert.ok(existsSync(join(temp, match[1])), match[1]);
+});

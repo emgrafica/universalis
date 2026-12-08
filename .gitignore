@@ -8,4 +8,7 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 /site/play/
+/site/mu/
 /data/
+.env
+*.p8

@@ -52,3 +52,7 @@ Run `npm test` to check a clean standalone build with no WordPress or media impo
 ## Galleries
 
 Seven demo galleries in seven graphic-design styles, and a manager for creating your own: see [docs/galleries.md](docs/galleries.md). Locally: `PORT=3100 npm start`, then open http://localhost:3100/galleries/.
+
+## Musica Universalis on websites, and performer mode
+
+The original player, its mixed queue and listening room for any website, and performer mode for producers, bands and DJs: see [docs/embed.md](docs/embed.md).

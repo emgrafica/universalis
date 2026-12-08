@@ -24,6 +24,62 @@ export const SOURCES = {
 
 const OPEN_LICENCES = /^(public domain|cc0|cc by(-sa)? [0-9.]+|cc by(-sa)?|pd)/i;
 
+// Each style's accent, used to tint the MU player on that gallery's website.
+export const THEME_ACCENTS = {
+  renaissance: '#c0392b', victorian: '#b5493b', nouveau: '#c39a52', bauhaus: '#e0362b',
+  swiss: '#ff2a36', psychedelic: '#ff3d7f', memphis: '#ff4f9a',
+};
+
+const titleFromLink = url => {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean);
+    const slug = parts.length > 2 ? parts[parts.length - 2] : parts[parts.length - 1];
+    if (!slug || /^(pl\.|\d+$)/.test(slug) || slug.includes('=')) return '';
+    return slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).slice(0, 100);
+  } catch { return ''; }
+};
+
+/** Checks one link a manager adds to the queue; returns { item } or { error }. */
+export function normaliseQueueLink(text, title = '') {
+  const value = String(text || '').trim();
+  const field = value.match(/src=["']([^"']+)["']/)?.[1] || value;
+  let url;
+  try { url = new URL(field); } catch { return { error: 'Paste a SoundCloud, Apple Music or Bandcamp link.' }; }
+  if (url.protocol !== 'https:') return { error: 'Links must start https://' };
+  const name = String(title || '').trim().slice(0, 100);
+  if (/^(www\.|m\.|on\.)?soundcloud\.com$/.test(url.hostname)) return { item: { url: url.href, title: name } };
+  if (/^(embed\.)?music\.apple\.com$/.test(url.hostname)) {
+    url.hostname = 'music.apple.com';
+    return { item: { url: url.href, title: name || titleFromLink(url.href) } };
+  }
+  if (url.hostname === 'bandcamp.com' && url.pathname.startsWith('/EmbeddedPlayer/')) return { item: { url: url.href, title: name } };
+  if (/\.bandcamp\.com$/.test(url.hostname)) {
+    return { error: 'For Bandcamp, use Share / Embed on the album page and paste the embed code (it contains bandcamp.com/EmbeddedPlayer/).' };
+  }
+  return { error: 'Paste a SoundCloud, Apple Music or Bandcamp link.' };
+}
+
+/**
+ * The gallery's queue in play order: entries are { url, title } for streaming links or
+ * { media } for uploads. Galleries that haven't arranged a queue get one built from their
+ * service links (the one chosen to play first leads) followed by their uploads.
+ */
+export function queueFor(gallery, mediaList = []) {
+  const byId = new Map(mediaList.map(m => [m.id, m]));
+  const music = gallery.music || {};
+  if (Array.isArray(music.queue)) {
+    return music.queue.map(entry => entry.media ? (byId.has(entry.media) ? { media: byId.get(entry.media) } : null) : entry).filter(Boolean);
+  }
+  const titles = music.titles || {};
+  const order = [...new Set([gallery.listen, 'soundcloud', 'apple', 'bandcamp'])].filter(s => music[s]);
+  const queue = order.map(service => ({ url: music[service], title: titles[service] || (service === 'apple' ? titleFromLink(music[service]) : '') }));
+  const uploads = mediaList.map(m => ({ media: m }));
+  return gallery.listen === 'upload' ? [...uploads, ...queue] : [...queue, ...uploads];
+}
+
+/** The stored form of a queue: uploads by id. */
+export const storedQueue = queue => queue.map(entry => entry.media ? { media: entry.media.id } : { url: entry.url, title: entry.title || '' });
+
 /** Checks the music links a manager pastes; returns { music } or { error }. */
 export function normaliseMusic({ soundcloud = '', apple = '', bandcamp = '' }) {
   const music = {};

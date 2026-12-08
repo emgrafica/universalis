@@ -257,3 +257,14 @@
 .swatch-memphis { background: #ffd23f radial-gradient(#111 2px, transparent 2.5px) 0 0 / 16px 16px; color: #111; font-family: "Rubik Mono One", sans-serif; font-size: 26px; }
 .swatch span { padding: 2px 10px; }
 .swatch-memphis span { background: #ff4f9a; border: 3px solid #111; }
+
+/* ---------- The way into Musica Universalis ---------- */
+.g-room { margin: 8px 0 0; display: flex; justify-content: var(--hero-justify, flex-start); }
+.g-room a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; text-decoration: none;
+  font: var(--label-font); text-transform: var(--label-case, none); letter-spacing: var(--label-track, 0);
+  color: var(--on-accent, #fff); background: var(--accent); border-radius: var(--button-radius, 0); }
+.g-room a::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent); }
+[data-theme="swiss"] .g-hero .g-room { grid-column: 5 / span 8; }
+[data-theme="psychedelic"] .g-room a { color: #1b0a2e; background: #ffd23f; }
+[data-theme="memphis"] .g-room a { color: #111; border: 3px solid #111; box-shadow: 4px 4px 0 #111; }
+@media (max-width: 760px) { [data-theme="swiss"] .g-hero .g-room { grid-column: 1 / -1; } }

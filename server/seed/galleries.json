@@ -7,7 +7,10 @@
   "music": {
    "apple": "https://music.apple.com/us/playlist/renaissance-essentials/pl.31cc257dc688474c9654d802c14b8121",
    "soundcloud": "https://soundcloud.com/2wioomiudg6g/sets/renaissance-music",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1823377281/size=large/bgcol=ffffff/linkcol=9b1c1c/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1823377281/size=large/bgcol=ffffff/linkcol=9b1c1c/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Terra e Cielo"
+   }
   },
   "listen": "apple",
   "collections": [
@@ -150,7 +153,10 @@
   "music": {
    "apple": "https://music.apple.com/us/playlist/edward-elgar-essentials/pl.f1ee6be8b30d47a481e05a5347a879f1",
    "soundcloud": "https://soundcloud.com/user-452656178/sets/victorian-music",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1543689708/size=large/bgcol=ffffff/linkcol=7a1f1f/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1543689708/size=large/bgcol=ffffff/linkcol=7a1f1f/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Ned Goold Plays Gilbert and Sullivan"
+   }
   },
   "listen": "soundcloud",
   "collections": [
@@ -335,7 +341,10 @@
   "music": {
    "apple": "https://music.apple.com/us/playlist/erik-satie-essentials/pl.46ea308105314f3d8564d702f95d358f",
    "soundcloud": "https://soundcloud.com/megs-marie-400649094/sets/debussy-ravel-satie",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1653747549/size=large/bgcol=ffffff/linkcol=5b6b3a/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1653747549/size=large/bgcol=ffffff/linkcol=5b6b3a/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Dalberto plays Debussy"
+   }
   },
   "listen": "bandcamp",
   "collections": [
@@ -442,7 +451,10 @@
   "music": {
    "apple": "https://music.apple.com/us/playlist/kurt-weill-essentials/pl.9abb2e5e204b40c0949f51df674b7e15",
    "soundcloud": "https://soundcloud.com/steve-schmersal/sets/kurt-weill",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1200461706/size=large/bgcol=ffffff/linkcol=d42a20/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1200461706/size=large/bgcol=ffffff/linkcol=d42a20/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Kurt Weill: Betti and Maderna"
+   }
   },
   "listen": "apple",
   "collections": [
@@ -576,7 +588,10 @@
   "music": {
    "apple": "https://music.apple.com/us/playlist/minimalism/pl.bb5b85902ebe413cbea8d168213739d8",
    "soundcloud": "https://soundcloud.com/gregor-sobinkovic/sets/reich-best-of-steve-reich",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=3376465769/size=large/bgcol=ffffff/linkcol=e30613/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=3376465769/size=large/bgcol=ffffff/linkcol=e30613/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Steve Reich: Drumming, Sō Percussion"
+   }
   },
   "listen": "bandcamp",
   "collections": [
@@ -701,7 +716,10 @@
   "music": {
    "apple": "https://music.apple.com/us/playlist/best-of-60s-psychedelic-rock/pl.c4964b9e5ea542f0950d1d73d94bcab3",
    "soundcloud": "https://soundcloud.com/david-dao-658947858/sets/60s-garage-punk-psychedelic-1",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=87057479/size=large/bgcol=ffffff/linkcol=e0218a/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=87057479/size=large/bgcol=ffffff/linkcol=e0218a/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Nonagon Infinity"
+   }
   },
   "listen": "soundcloud",
   "collections": [
@@ -826,7 +844,10 @@
   "music": {
    "apple": "https://music.apple.com/ca/playlist/italo-disco-essentials/pl.68950d94cd5e43b79f3a7cffc1c126cd",
    "soundcloud": "https://soundcloud.com/mapnxyaha/sets/italo-disco",
-   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1214764995/size=large/bgcol=ffffff/linkcol=ff4f9a/tracklist=false/artwork=small/transparent=true/"
+   "bandcamp": "https://bandcamp.com/EmbeddedPlayer/album=1214764995/size=large/bgcol=ffffff/linkcol=ff4f9a/tracklist=false/artwork=small/transparent=true/",
+   "titles": {
+    "bandcamp": "Italo Disco, Evanton"
+   }
   },
   "listen": "bandcamp",
   "collections": [

@@ -135,3 +135,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent); fon
 .notice { color: #6fdc8c; }
 button.link:disabled { opacity: .35; cursor: default; }
 @media (max-width: 640px) { .gallery-list li { grid-template-columns: 64px 1fr; } .collection-list li { grid-template-columns: 48px 1fr; } .row-actions { grid-column: 1 / -1; } }
+.embed-code { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.queue-service { display: grid; place-items: center; font-size: 10px; line-height: 1.2; padding: 2px; text-align: center; color: var(--muted); border: 1px solid var(--line); }
+.queue-url { overflow-wrap: anywhere; }
+.manage select { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }

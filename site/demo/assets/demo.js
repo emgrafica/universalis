@@ -1,4 +1,4 @@
-// Meridian Hall demo: the source picker and a ring field that moves with the music.
+// Meridian Hall demo: a ring field that moves with the music.
 // Runs once (it's in <head>) and sets itself up again after each in-place page change.
 (() => {
   'use strict';
@@ -28,7 +28,7 @@
   function draw(time) {
     requestAnimationFrame(draw);
     if (!context || !width) return;
-    const level = window.UniversalisPlayer?.level ?? 0;
+    const level = window.MUAudioResponse?.displacement?.() ?? 0;
     context.clearRect(0, 0, width, height);
     const cx = width / 2, cy = height / 2;
     for (const p of particles) {
@@ -50,20 +50,6 @@
       observer = new ResizeObserver(layout);
       observer.observe(canvas);
     }
-    const form = document.querySelector('form.source');
-    if (!form) return;
-    const status = form.querySelector('.status');
-    const play = value => {
-      const result = window.UniversalisPlayer?.load(value);
-      if (!result) return;
-      status.textContent = result.ok ? 'Loaded. Press play in the player, then explore the site.' : result.error;
-      for (const button of document.querySelectorAll('.presets button')) button.setAttribute('aria-pressed', String(button.dataset.source === value));
-    };
-    for (const button of document.querySelectorAll('.presets button')) button.addEventListener('click', () => play(button.dataset.source));
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      play(form.source.value);
-    });
   }
 
   addEventListener('universalis:navigate', event => { if (event.detail.phase === 'after') bindPage(); });

@@ -1,0 +1,4 @@
+/* Musica Universalis on a gallery's own website: the player sits above the site. */
+html.mu-embedded #studio-soundcloud { z-index: 2147482000; }
+html.mu-room-open { overflow: hidden; }
+#studio-soundcloud .ssc-window { color-scheme: dark; }

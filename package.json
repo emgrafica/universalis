@@ -5,11 +5,13 @@
   "type": "module",
   "engines": {"node": ">=22.13"},
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server/server.mjs",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/server.mjs",
     "serve": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "build:ios": "node scripts/build.mjs --ios",
     "build:play": "node scripts/build.mjs --play",
+    "build:embed": "node scripts/build.mjs --embed",
+    "build:site": "node scripts/build.mjs --play && node scripts/build.mjs --embed",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
     "import:artwork": "node scripts/import-artwork.mjs"
   }

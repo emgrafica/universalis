@@ -11,6 +11,8 @@ const types = {
   '.webp':'image/webp', '.gif':'image/gif', '.woff2':'font/woff2',
   '.json':'application/json; charset=utf-8', '.bin':'application/octet-stream',
   '.txt':'text/plain; charset=utf-8', '.md':'text/plain; charset=utf-8',
+  '.mp3':'audio/mpeg', '.m4a':'audio/mp4', '.ogg':'audio/ogg', '.wav':'audio/wav', '.flac':'audio/flac',
+  '.mp4':'video/mp4', '.webm':'video/webm',
 };
 const { output } = await build();
 const port = Number(process.env.PORT ?? 4173);

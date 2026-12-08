@@ -13,8 +13,9 @@ import { verifyAppleToken } from './apple.mjs';
 import { createMailer } from './mail.mjs';
 import { createGallery } from './gallery.mjs';
 import * as pages from './pages.mjs';
-import { setupGalleries, fetchWorks, normaliseMusic, themeIds, SOURCES } from './galleries.mjs';
+import { setupGalleries, fetchWorks, themeIds, SOURCES, queueFor, storedQueue, normaliseQueueLink, THEME_ACCENTS } from './galleries.mjs';
 import * as gp from './gallery-pages.mjs';
+import { createMusicKit } from './musickit.mjs';
 
 // Uploads gallery managers can play in their gallery's player.
 const MEDIA_TYPES = {
@@ -48,6 +49,7 @@ export function configFromEnvironment(env = process.env) {
     appleServicesId: env.APPLE_SERVICES_ID || '',
     appleBundleId: env.APPLE_BUNDLE_ID || 'studio.emgrafica.universalis',
     controller: env.DATA_CONTROLLER || '',
+    musicKit: { teamId: env.APPLE_MUSIC_TEAM_ID || '', keyId: env.APPLE_MUSIC_KEY_ID || '', privateKey: env.APPLE_MUSIC_PRIVATE_KEY || '' },
     production: env.NODE_ENV === 'production',
   };
   if (config.production) {
@@ -61,10 +63,13 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
   const db = openDatabase(config.databasePath);
   const sendLink = createMailer({ apiKey: config.resendApiKey, from: config.mailFrom, fetchImpl, log });
   const gallery = createGallery({ fetchImpl });
+  let musicKit = null;
+  try { musicKit = createMusicKit(config.musicKit || {}); } catch (error) { log('MusicKit key could not be read: ' + error.message); }
   const galleries = setupGalleries(db.raw);
   galleries.seed();
   const mediaDir = config.mediaDir || (config.databasePath === ':memory:' ? resolve(root, 'data/media-test') : resolve(dirname(config.databasePath), 'media'));
   const origin = new URL(config.publicUrl).origin;
+  gp.setPublicOrigin(origin);
   const secure = origin.startsWith('https:');
   const sessionCookie = secure ? '__Host-session' : 'session';
   const appleEnabled = Boolean(config.appleServicesId);
@@ -98,25 +103,29 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     return next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/play/';
   };
 
-  // The demo site embeds the official SoundCloud, Apple Music and Bandcamp players, and nothing else.
-  const demoPolicy = "default-src 'self'; script-src 'self' https://w.soundcloud.com; " +
-    "frame-src https://w.soundcloud.com https://embed.music.apple.com https://bandcamp.com; " +
-    "connect-src 'self' https://wave.sndcdn.com https://wis.sndcdn.com; img-src 'self' data: https:; media-src 'self' blob:; " +
-    "style-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
+  // Pages that host the MU player: the three services' players and scripts, MusicKit, and
+  // artwork from anywhere over HTTPS. Inline styles are needed by the player's renderer.
+  const roomPolicy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://w.soundcloud.com https://js-cdn.music.apple.com; " +
+    "frame-src https://w.soundcloud.com https://embed.music.apple.com https://bandcamp.com https://*.apple.com; " +
+    "connect-src 'self' https://wave.sndcdn.com https://wis.sndcdn.com https://api.music.apple.com https://*.apple.com https://*.itunes.apple.com; " +
+    "img-src 'self' data: blob: https:; media-src 'self' blob: https:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; " +
+    "frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
   const securityHeaders = (mode = 'site') => ({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     ...(secure ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}),
     ...(mode === 'play'
       ? { 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(self), microphone=(self), fullscreen=(self)' }
-      : mode === 'demo' || mode === 'gallery'
-      ? { 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(), microphone=(self)', 'Content-Security-Policy': demoPolicy }
+      : mode === 'gallery' || mode === 'demo'
+      ? { 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(self), microphone=(self), fullscreen=(self)', 'Content-Security-Policy': roomPolicy }
+      : mode === 'embed'
+      ? { 'Access-Control-Allow-Origin': '*', 'Cross-Origin-Resource-Policy': 'cross-origin' }
       : mode === 'manage'
       ? { 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(), microphone=()',
           'Content-Security-Policy': "default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self'; " +
             "form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'" }
       : mode === 'media'
-      ? { 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'none'; sandbox", 'Cross-Origin-Resource-Policy': 'same-origin' }
+      ? { 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'none'; sandbox", 'Cross-Origin-Resource-Policy': 'cross-origin', 'Access-Control-Allow-Origin': '*' }
       : {
           'X-Frame-Options': 'DENY',
           'Permissions-Policy': 'camera=(), microphone=()',
@@ -140,8 +149,8 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
   function redirect(response, location, headers = {}) {
     send(response, 303, '', { Location: location, 'Cache-Control': 'no-store', ...headers });
   }
-  function json(response, status, value) {
-    send(response, status, JSON.stringify(value), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+  function json(response, status, value, headers = {}) {
+    send(response, status, JSON.stringify(value), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers });
   }
 
   async function body(request) {
@@ -197,10 +206,32 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
   function manageGalleryView(response, user, status, item, { error = '', notice = '' } = {}) {
     manageView(response, status, { user, title: item.name, body: gp.manageGallery({
       gallery: item, collections: galleries.collections(item.id), media: galleries.media(item.id), error, notice,
+      queue: queueFor(item, galleries.media(item.id)), musicKit: Boolean(musicKit),
       usedBytes: galleries.mediaBytes(item.id), limitBytes: MEDIA_GALLERY_LIMIT,
     }) });
   }
   const mediaPath = item => resolve(mediaDir, item.gallery_id, `${item.id}.${item.ext}`);
+
+  /** What the MU player on a gallery's website needs: its queue, artwork and accent. */
+  function galleryRoom(item) {
+    const absolute = path => new URL(path, config.publicUrl).href;
+    const queue = queueFor(item, galleries.media(item.id)).map(entry => entry.media
+      ? { url: absolute(gp.mediaUrl(item, entry.media)), title: entry.media.title, kind: entry.media.kind }
+      : { url: entry.url, title: entry.title || '' });
+    const images = [];
+    for (const collection of galleries.collections(item.id)) {
+      for (const work of galleries.works(collection.id)) {
+        if (images.length >= 48) break;
+        images.push({ id: images.length + 1, url: work.image, alt: work.title,
+          credit: { title: work.title, artist: work.creator || '', year: work.date || '' } });
+      }
+    }
+    return {
+      title: item.name, launcherLabel: item.name, profile: absolute(`/g/${item.slug}/`),
+      accent: THEME_ACCENTS[item.theme] || '', queue, musicKit: Boolean(musicKit),
+      artwork: { seconds: 20, rotate: true, images },
+    };
+  }
 
   async function serveMedia(request, response, item) {
     const file = mediaPath(item);
@@ -257,6 +288,7 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
     if (!bytes) { await rm(temporary, { force: true }); return json(response, 400, { error: 'That file is empty.' }); }
     const media = galleries.addMedia(item.id, { kind: type[0], ext: type[1], mime, bytes, title });
     await rename(temporary, mediaPath(media));
+    if (Array.isArray(item.music?.queue)) galleries.update(item, { music: { ...item.music, queue: [...item.music.queue, { media: media.id }] } });
     return json(response, 201, { id: media.id, title: media.title, url: gp.mediaUrl(item, media) });
   }
 
@@ -300,7 +332,27 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
       if (path === '/privacy') return page(200, 'prose', { title: 'Privacy', body: pages.privacy({ controller }) });
       if (path === '/support') return page(200, 'prose', { title: 'Support', body: pages.support() });
       if (path.startsWith('/assets/') && await serveFile(response, 'site/public', path.slice('/assets'.length))) return;
+      if (path.startsWith('/mu/') && await serveFile(response, 'site/mu', path.slice('/mu'.length), 'embed')) return;
+      const muConfig = path.match(/^\/api\/mu\/([a-z0-9-]{1,60})$/);
+      if (muConfig) {
+        const item = galleries.bySlug(muConfig[1]);
+        const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' };
+        if (!item) return json(response, 404, { error: 'Not found' }, headers);
+        return json(response, 200, galleryRoom(item), headers);
+      }
+      if (path === '/api/musickit/token') {
+        const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
+        if (!musicKit) return json(response, 404, { error: 'Apple Music is not connected' }, headers);
+        if (!allowed('musickit:' + clientIp(request), 120, 36e5)) return json(response, 429, { error: 'Try again later' }, headers);
+        const { token, expires } = musicKit.token();
+        return json(response, 200, { token, expires }, headers);
+      }
       if (path === '/play') return redirect(response, '/play/');
+      if (path === '/perform') return redirect(response, '/perform/');
+      if (path === '/perform/') {
+        if (!user) return redirect(response, '/signin?next=/perform/');
+        if (await serveFile(response, 'site/play', '/perform.html', 'play')) return;
+      }
       if (path === '/demo') return redirect(response, '/demo/');
       if (path.startsWith('/demo/') && await serveFile(response, 'site/demo', path.slice('/demo'.length), 'demo')) return;
       if (path.startsWith('/play/')) {
@@ -328,7 +380,7 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
         if (item) {
           if (!g[2]) return redirect(response, `/g/${item.slug}/`);
           const upload = item.upload_id ? galleries.mediaById(item.id, item.upload_id) : null;
-          const view = { gallery: item, source: gp.musicSource(item, upload), sourceTitle: item.listen === 'upload' ? upload?.title : '' };
+          const view = { gallery: item };
           if (g[2] === '/') return galleryHtml(response, 200, { ...view, body: gp.galleryHome({ gallery: item, collections: galleries.collections(item.id), upload }) });
           if (g[2] === '/about/') return galleryHtml(response, 200, { ...view, title: 'About', body: gp.aboutPage({ gallery: item }) });
           if (g[3]) {
@@ -403,20 +455,39 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
         const created = galleries.createGallery({ ownerId: user.id, name, slug: galleries.freeSlug(name), theme });
         return redirect(response, `/manage/${created.slug}?notice=saved`);
       }
-      const route = path.match(/^\/manage\/([a-z0-9-]{1,60})\/(settings|delete|collections|collections\/([\w-]{1,60})\/(move|delete)|media\/([\w-]{1,60})\/delete)$/);
+      const route = path.match(/^\/manage\/([a-z0-9-]{1,60})\/(settings|delete|queue|collections|collections\/([\w-]{1,60})\/(move|delete)|media\/([\w-]{1,60})\/delete|queue\/(\d{1,2})\/(move|delete))$/);
       const item = route && owned(route[1], user);
       if (!item) return page(404, 'auth', { title: 'Not found', body: pages.notFound() });
       const back = `/manage/${item.slug}`;
       if (route[2] === 'settings') {
         const name = String(form.name || '').trim().slice(0, 80);
-        const { music, error } = normaliseMusic(form);
-        if (!name || error) return manageGalleryView(response, user, 400, item, { error: error || 'Give the gallery a name.' });
-        const listen = ['soundcloud', 'apple', 'bandcamp', 'upload'].includes(form.listen) ? form.listen : item.listen;
-        const upload = form.upload_id && galleries.mediaById(item.id, String(form.upload_id)) ? String(form.upload_id) : null;
-        if (listen === 'upload' && !upload) return manageGalleryView(response, user, 400, item, { error: 'Upload a file and choose it to play your own music first.' });
-        if (listen !== 'upload' && !music[listen]) return manageGalleryView(response, user, 400, item, { error: 'Add a link for the service you want to play first.' });
-        galleries.update(item, { name, tagline: String(form.tagline || '').trim().slice(0, 140), theme: themeIds.has(form.theme) ? form.theme : item.theme, music, listen, upload_id: upload });
+        if (!name) return manageGalleryView(response, user, 400, item, { error: 'Give the gallery a name.' });
+        galleries.update(item, { name, tagline: String(form.tagline || '').trim().slice(0, 140), theme: themeIds.has(form.theme) ? form.theme : item.theme });
         return redirect(response, back + '?notice=saved');
+      }
+      if (route[2] === 'queue' || route[6]) {
+        const queue = storedQueue(queueFor(item, galleries.media(item.id)));
+        if (route[2] === 'queue') {
+          if (queue.length >= 40) return manageGalleryView(response, user, 400, item, { error: 'A queue can hold up to 40 entries.' });
+          if (form.media && !form.url) {
+            if (!galleries.mediaById(item.id, String(form.media))) return redirect(response, back);
+            queue.push({ media: String(form.media) });
+          } else {
+            const { item: entry, error } = normaliseQueueLink(form.url, form.title);
+            if (error) return manageGalleryView(response, user, 400, item, { error });
+            queue.push(entry);
+          }
+        } else {
+          const at = Number(route[6]);
+          if (!(at >= 0 && at < queue.length)) return redirect(response, back);
+          if (route[7] === 'delete') queue.splice(at, 1);
+          else {
+            const to = form.direction === 'up' ? at - 1 : at + 1;
+            if (to >= 0 && to < queue.length) [queue[at], queue[to]] = [queue[to], queue[at]];
+          }
+        }
+        galleries.update(item, { music: { ...item.music, queue } });
+        return redirect(response, back + '?notice=saved#queue-title');
       }
       if (route[2] === 'delete') {
         if (form.confirm !== 'yes') return redirect(response, back);

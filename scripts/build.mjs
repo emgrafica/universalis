@@ -14,8 +14,57 @@ const localImage = /^\d+\.(?:png|jpg|webp|gif)$/;
 // playback, and a bridge through which the app supplies audio levels and gallery artwork.
 // Target 'play' is the same bundle with a browser host in place of the app, served at
 // universalis.music/play.
+// Exact-text edits that let the original MU player take its tracks from the mixed queue
+// (app/mu-queue.js) as well as from SoundCloud. Applied to the built copy only, so the
+// plugin directory stays as deployed. A build fails if the original text has moved.
+const queuePatches = {
+  'player.js': [
+    ["if(!iframe||widget||!window.SC||!window.SC.Widget)return;",
+      "if(!iframe||widget||!(window.MUQueue?.active||window.SC&&window.SC.Widget))return;"],
+    ["widget=window.SC.Widget(iframe);const E=window.SC.Widget.Events;",
+      "const MQ=window.MUQueue?.active;widget=MQ?MQ.widget(iframe):window.SC.Widget(iframe);const E=MQ?MQ.Events:window.SC.Widget.Events;"],
+    ["widget.bind(E.ERROR,()=>fail('SoundCloud could not load this selection. See its player below.'));",
+      "widget.bind(E.ERROR,event=>MQ?(status.textContent=event?.message||'This track could not play.'):fail('SoundCloud could not load this selection. See its player below.'));"],
+    ["if(iframe||loading)return;",
+      "if(iframe||loading)return;if(window.MUQueue?.active){startRequested=true;loading=true;play.disabled=true;label(play,'Loading');status.textContent='Loading the queue…';" +
+      "iframe=document.createElement('div');iframe.id='ssc-widget';q('.ssc-embed').textContent='';q('.ssc-embed').appendChild(iframe);" +
+      "timer=setTimeout(()=>fail('The queue could not load.'),45000);connect();return;}"],
+    ["const accent=accentPalette.reduce(", "const accent=config.accent||accentPalette.reduce("],
+    ["provider.textContent=' · SoundCloud';", "provider.textContent=' · '+(window.MUQueue?.active?.provider()||'SoundCloud');"],
+    ["const marqueeLabel=name+' · Musica Universalis™ · SoundCloud';",
+      "const marqueeLabel=name+' · Musica Universalis™ · '+(window.MUQueue?.active?.provider()||'SoundCloud');"],
+  ],
+  'waveform.js': [
+    ["credit.textContent=(sound.user?.username||'Creator')+' · Listen on SoundCloud';if(safe)credit.href=href;else credit.removeAttribute('href');",
+      "const service={apple:'Apple Music',bandcamp:'Bandcamp'}[sound.service],own=sound.service==='file'||sound.service==='video';" +
+      "credit.textContent=(sound.user?.username||'Creator')+(own?'':' · Listen on '+(service||'SoundCloud'));" +
+      "if(safe||service&&/^https:\\/\\//.test(href))credit.href=href;else credit.removeAttribute('href');"],
+    ["if(next===key){progress(position);return;}",
+      "if(Array.isArray(sound.waveform_samples)&&sound.waveform_samples.length){if(key!==next&&key!==next+':s')position=0;key=next+':s';controller?.abort();" +
+      "let peak=0;for(const n of sound.waveform_samples)peak=Math.max(peak,n);data={samples:sound.waveform_samples,peak:peak||1};" +
+      "host.classList.add('ssc-waveform-ready');caption.textContent='Waveform · drag or use arrow keys to seek.';progress(position);return;}" +
+      "if(next===key||next+':s'===key){progress(position);return;}"],
+  ],
+  'playlist.js': [
+    ["(u.hostname==='sndcdn.com'||u.hostname.endsWith('.sndcdn.com'))", "(u.origin===location.origin||u.protocol==='https:')"],
+  ],
+};
+
+async function applyQueuePatches(directory) {
+  for (const [file, edits] of Object.entries(queuePatches)) {
+    const path = resolve(directory, file);
+    let code = await readFile(path, 'utf8');
+    for (const [from, to] of edits) {
+      if (code.split(from).length !== 2) throw Error(`Queue patch no longer matches ${file}: ${from.slice(0, 60)}`);
+      code = code.replace(from, () => to);
+    }
+    await writeFile(path, code);
+  }
+}
+
 export async function build({ output, optionalMedia = true, target = 'web' } = {}) {
-  if (!['web', 'ios', 'play'].includes(target)) throw Error('Unknown build target ' + target);
+  if (!['web', 'ios', 'play', 'embed'].includes(target)) throw Error('Unknown build target ' + target);
+  if (target === 'embed') return buildEmbed(output);
   const ios = target !== 'web';
   output ??= resolve(root, { web: 'dist', ios: 'ios/Web', play: 'site/play' }[target]);
   if (ios) optionalMedia = false;
@@ -42,6 +91,15 @@ export async function build({ output, optionalMedia = true, target = 'web' } = {
     resolve(output, 'landscapes/wordpress/studio-landscape/landscape-audio.js'));
   await cp(resolve(root, 'app/index.html'), resolve(output, 'index.html'));
   await rm(resolve(output, 'app/index.html'));
+  if (!ios) {
+    await applyQueuePatches(resolve(output, plugin));
+    const page = resolve(output, 'index.html');
+    const html = await readFile(page, 'utf8');
+    const tag = '<script defer src="plugins/studio-persistent-soundcloud/player.js"></script>';
+    if (!html.includes(tag)) throw Error('Host page has changed');
+    await writeFile(page, html.replace(tag, '<script defer src="app/mu-queue.js"></script>\n  ' + tag)
+      .replace('<link rel="stylesheet" href="app/standalone.css">', '<link rel="stylesheet" href="app/standalone.css">\n  <link rel="stylesheet" href="app/mu-queue.css">'));
+  }
   const bearna = resolve(output, 'landscapes/viewers/bearna-1043/dist/viewer.js');
   const bearnaCode = await readFile(bearna, 'utf8');
   await writeFile(bearna, bearnaCode.replace("event.origin !== 'https://expo.emgrafica.com'", 'event.origin !== location.origin'));
@@ -82,6 +140,20 @@ export async function build({ output, optionalMedia = true, target = 'web' } = {
   return { output, artworkCount: images.length, imported: manifest.length };
 }
 
+// Target 'embed': the original MU player, queue and visuals for other websites, loaded by
+// app/mu-embed.js (served as /mu/mu.js). Built to site/mu.
+async function buildEmbed(output = resolve(root, 'site/mu')) {
+  await rm(output, { recursive: true, force: true });
+  await mkdir(output, { recursive: true });
+  const isBrowserFile = async path => (await stat(path)).isDirectory() || browserFiles.has(extname(path).toLowerCase());
+  await cp(resolve(root, plugin), resolve(output, 'plugin'), { recursive: true, filter: isBrowserFile });
+  await rm(resolve(output, 'plugin/cassiopeia'), { recursive: true, force: true });
+  await applyQueuePatches(resolve(output, 'plugin'));
+  for (const file of ['mu-queue.js', 'mu-queue.css', 'mu-embed.css']) await cp(resolve(root, 'app', file), resolve(output, file));
+  await cp(resolve(root, 'app/mu-embed.js'), resolve(output, 'mu.js'));
+  return { output, artworkCount: 0, imported: 0 };
+}
+
 async function nativeHost(output, play) {
   const page = resolve(output, 'index.html');
   let html = await readFile(page, 'utf8');
@@ -99,6 +171,17 @@ async function nativeHost(output, play) {
   html = html.replace('</head>', bridge)
     .replace('initial-scale=1">', 'initial-scale=1, viewport-fit=cover">').replace('<body class="mu-standalone">', '<body class="mu-standalone mu-native">');
   await writeFile(page, html);
+  if (play) {
+    // Performer mode: the same renderer with the stage controls in place of the listener's.
+    const perform = html
+      .replace('<head>', '<head>\n  <base href="/play/">')
+      .replace('<script src="app/play-config.js"></script>\n  ', '')
+      .replace('<link rel="stylesheet" href="app/play.css">\n  <script defer src="app/play-host.js"></script>',
+        '<link rel="stylesheet" href="app/perform.css">\n  <script defer src="app/perform-host.js"></script>')
+      .replace('<title>Universalis · Play</title>', '<title>Universalis · Perform</title>');
+    if (!perform.includes('perform-host.js') || perform.includes('play-host.js')) throw Error('Performer page could not be built');
+    await writeFile(resolve(output, 'perform.html'), perform);
+  }
   // The app is public-facing and carries no personal bylines.
   for (const study of ['app/musica-universalis-case-study.html', 'app/cassiopeia-case-study.html']) {
     const path = resolve(output, study);
@@ -116,7 +199,7 @@ async function nativeHost(output, play) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const target = process.argv.includes('--ios') ? 'ios' : process.argv.includes('--play') ? 'play' : 'web';
+  const target = process.argv.includes('--ios') ? 'ios' : process.argv.includes('--play') ? 'play' : process.argv.includes('--embed') ? 'embed' : 'web';
   const result = await build({ target });
-  console.log(`Built ${{ web: 'standalone site', ios: 'iOS renderer bundle', play: 'browser player' }[target]} with ${result.artworkCount} selected artwork file(s).`);
+  console.log(`Built ${{ web: 'standalone site', ios: 'iOS renderer bundle', play: 'browser player', embed: 'website embed' }[target]} with ${result.artworkCount} selected artwork file(s).`);
 }

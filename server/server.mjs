@@ -180,7 +180,8 @@ export function createServer(config, { fetchImpl = fetch, log = console.log } = 
       response.writeHead(200, {
         ...securityHeaders(mode),
         'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream',
-        'Cache-Control': extname(file) === '.html' ? 'no-cache' : 'public, max-age=3600',
+        // The embed's loader is fetched fresh so every site picks up updates at once.
+        'Cache-Control': extname(file) === '.html' || (mode === 'embed' && relative === '/mu.js') ? 'no-cache' : 'public, max-age=3600',
       });
       response.end(data);
       return true;

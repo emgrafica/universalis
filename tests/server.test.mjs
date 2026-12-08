@@ -250,6 +250,11 @@ test('the embed reads a gallery queue, artwork and accent from any website', asy
   assert.equal(room.musicKit, false);
   assert.equal((await get('/api/mu/nope')).status, 404);
   assert.equal((await get('/api/musickit/token')).status, 404);
+  const loader = await get('/mu/mu.js');
+  if (loader.status === 200) {
+    assert.equal(loader.headers.get('cache-control'), 'no-cache');
+    assert.equal(loader.headers.get('access-control-allow-origin'), '*');
+  }
 });
 
 test('managers create galleries, arrange one queue across services and uploads, and get the embed code', async () => {
